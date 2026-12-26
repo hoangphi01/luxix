@@ -176,7 +176,7 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | HDMI | ![new in 0.3.1](https://img.shields.io/badge/new-0.3.1-3fae6e?style=flat-square) | With a monitor or TV connected, LUXIX stays out of the way; unplug and it comes back |
 | The camera's menus in your language | ![new in 0.3.2](https://img.shields.io/badge/new-0.3.2-3fae6e?style=flat-square) | English and Tiếng Việt built in; Japanese and Simplified Chinese as free [language packs](https://hoangphi01.github.io/luxix/pages/languages.html) on the card (SETTINGS > Language); [translate LUXIX](TRANSLATING.md) into yours |
 | Film brands | ![new in 0.3.2](https://img.shields.io/badge/new-0.3.2-3fae6e?style=flat-square) | SETTINGS > Brands: FILMS shows one brand's films; All brands shows them all again |
-| Next | ![next](https://img.shields.io/badge/next-c98a52?style=flat-square) | Recipes saved on the card too; more language packs from the community |
+| Next | ![next](https://img.shields.io/badge/next-c98a52?style=flat-square) | Recipes and the brand choice saved on the card too; more language packs from the community |
 | V-Log capture + more LUTs | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
 | Cinema video (open gate, 4K, bitrate) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
 | S9-style menu + touch | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |

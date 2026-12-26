@@ -48,6 +48,9 @@ Swept for 0.3.2 in every site language (en, vi, ja, zh, de, fr, it, ru, uk, es):
 - Home showcase (2026-12-26, owner: one flat screen per row, not tilted, the themes alternating): DETAIL Classic, FINE-TUNE Matcha Fuji,
   the colour wheel Strawberry Light, FINE-TUNE from the quick switch DARK NIGHT (`v032/showcase/`); the stacked pictures
   are removed.
+- Follow-ups (2026-12-26): What comes next (`cl-next-r2`) and the README Status "Next" row name the brand choice beside
+  recipes as the next things saved on the card; Contribute `ct-k7p-r2` says 205 golden vectors (the count in
+  `tools/novalut/vectors.json.gz`); the French guide picture text `alt-14` has a no-break space before its colon.
 
 ## 0.3.2 pictures (2026-12-26)
 
