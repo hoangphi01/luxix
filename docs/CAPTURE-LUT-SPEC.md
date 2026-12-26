@@ -1,7 +1,7 @@
 # GX9 capture-LUT interface spec
 
 > **Name:** From 2026-12-23 the project is renamed LUXIX, with a direction focused on
-> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
+> LUMIX: its own interface and bespoke features. NOVAX9 stays only where it names what builds up to 0.3.1 show.
 
 A standalone spec of the hardware 3D-LUT interface on the Panasonic LUMIX **GX9 (model MC282), firmware 1.5
 (`0x0151`)** - the contract an independent payload uses to grade live view and saved JPEGs. It is deliberately a
@@ -9,7 +9,7 @@ A standalone spec of the hardware 3D-LUT interface on the Panasonic LUMIX **GX9 
 code. All addresses are in the decrypted `program` region (load base `0x03e80000`; file offset = address -
 `0x03e80000`). Verify against your own disassembly before use.
 
-This consolidates what the GX9 reverse-engineering community (NOVAX9, [@Muyky](https://github.com/Muyky),
+This consolidates what the GX9 reverse-engineering community (LUXIX, [@Muyky](https://github.com/Muyky),
 [@FuchaZ](https://github.com/FuchaZ)) has independently converged on, so an independent project has one place to read
 it. If it disagrees with your own hardware measurement, trust the hardware.
 
@@ -73,7 +73,7 @@ at a low cadence. Do **not** touch `sec + 0x00`.
 
 ### 4.1 Which channel is which - and the mirrored-colours trap
 
-Published 2026-12-17 (NOVAX9 0.3.0, hardware-verified). This is the one colour convention NOVAX9 uses for every table
+Published 2026-12-17 (NOVAX9 0.3.0, hardware-verified). This is the one colour convention LUXIX uses for every table
 it makes or reads; it is **the same as the GX80's NOVA `lut3d_pack`**, labels included.
 
 - **Node word:** low `u16` = **Y** (6 bit), high `u16` = **Cr | Cb << 6**. In one `u32`: `y | (cr << 16) | (cb << 22)`
@@ -142,6 +142,6 @@ borderline: tolerable only if it is a transparent wrapper that is **not** on the
 
 ## Credits
 
-Converged independently by NOVAX9, [@Muyky](https://github.com/Muyky) (hardware-verified the single-funnel grade and
+Converged independently by LUXIX, [@Muyky](https://github.com/Muyky) (hardware-verified the single-funnel grade and
 the signature), and [@FuchaZ](https://github.com/FuchaZ) (the playback LR-split and the comparator detail), building
 on the original GX80 [NOVA](https://github.com/frxncyyy/nova).

@@ -1,7 +1,7 @@
 # Safe rules
 
 > **Name:** From 2026-12-23 the project is renamed LUXIX, with a direction focused on
-> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
+> LUMIX: its own interface and bespoke features. NOVAX9 stays only where it names what builds up to 0.3.1 show.
 
 The rules that keep this repository and its live site healthy. Follow them for every change. GX9 only
 (model MC282). For firmware and service-mode risk, read [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md) first.
@@ -73,7 +73,7 @@ The site is built from `site/` by GitHub Actions and served by GitHub Pages. The
   (`cube2gx3.py` is git-ignored in `tools/novalut/`). But **never publish**
   the recovered content **key**, the **firmware-signing private key**, or the
   **full loader/payload source** (nor the simulator code / build tools). Those are key material or turnkey brick
-  risk. When unsure, it stays private. See [DEVELOPER.md](DEVELOPER.md) "How NOVAX9 loads" for what is public and
+  risk. When unsure, it stays private. See [DEVELOPER.md](DEVELOPER.md) "How LUXIX loads" for what is public and
   `RESPONSIBLE_RELEASE_CONTEXT.md` (private) for the authoritative line.
 - **Strip EXIF/GPS from every photo before committing it.** Phone photos carry GPS location and device details -
   re-encode them clean (the home-page `demo/` shots were stripped this way) so publishing never leaks where or on

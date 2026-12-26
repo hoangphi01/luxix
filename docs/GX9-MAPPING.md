@@ -1,9 +1,9 @@
 # GX9 address map
 
 > **Name:** From 2026-12-23 the project is renamed LUXIX, with a direction focused on
-> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
+> LUMIX: its own interface and bespoke features. NOVAX9 stays only where it names what builds up to 0.3.1 show.
 
-The published GX9 (MC282, firmware 1.5) address map for NOVAX9, in one place: the install/loader addresses, the
+The published GX9 (MC282, firmware 1.5) address map for LUXIX, in one place: the install/loader addresses, the
 memory and boot layout, and the input/dial map. Everything here is derivable from the shipped `GX9__V15.bin` /
 `GX9LDR.BIN` or from a service-mode read, and the community (for example FuchaZ's `gx9-nova-lab`) has published the
 same layout. Verify against your own disassembly or dump.
@@ -13,7 +13,7 @@ loader/payload source. See [SAFE_RULE.md](SAFE_RULE.md) for why. The display/com
 its own map: [GX9-DISPLAY.md](GX9-DISPLAY.md).
 
 Addresses are in the decrypted `program` region unless noted; file offset = address - `0x03e80000`. See
-[DEVELOPER.md](DEVELOPER.md) for the narrative of how NOVAX9 loads and where to help.
+[DEVELOPER.md](DEVELOPER.md) for the narrative of how LUXIX loads and where to help.
 
 ## Install / loader addresses
 
@@ -30,7 +30,7 @@ map below), and reads `a:\NOVALUTS.BIN` (an `NLUT` pack).
 
 ### The `GXLD` card payload header
 
-Any payload that the NOVAX9 loader runs is the file `a:\GX9LDR.BIN`. It starts with a 12-byte little-endian header:
+Any payload that the LUXIX loader runs is the file `a:\GX9LDR.BIN`. It starts with a 12-byte little-endian header:
 
 | Offset | Size | Field | Rule the loader checks |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Any payload that the NOVAX9 loader runs is the file `a:\GX9LDR.BIN`. It starts w
 - **Link at `0x04758000` and stay below `0x047e0000`.** The file AND its `.bss` together must end at or before
   `0x047e0000` (557,056 B in total). `0x047e0000..0x047f0000` holds the loader itself, its spawn sentinel and the
   worker's stack and TCB; a `.bss` that runs into it overwrites the thread that is calling you. The 512 KiB read limit
-  is never the binding one. NOVAX9 enforces this with a linker `ASSERT`.
+  is never the binding one. LUXIX enforces this with a linker `ASSERT`.
 - **`size` must equal the file length exactly.** A header that claims more bytes than the file holds is rejected
   silently (stock boot, no crash), which looks exactly like "the mod does not work". A trailing `ALIGN` outside a
   section is the usual cause: `objcopy -O binary` does not emit that padding. Check `len(file) == size` in your build.
@@ -70,7 +70,7 @@ Any payload that the NOVAX9 loader runs is the file `a:\GX9LDR.BIN`. It starts w
   covers the core it runs on; the GX9 has four).
 - **Test a new build after a true cold boot** (battery out and back in with the card inside). A soft power-off keeps
   RAM, so the previous payload can stay resident and your new file seems to do nothing.
-- NOVAX9's own payload puts its entry right after the header (`entry_off = 0x0C`). Anything between the header and
+- LUXIX's own payload puts its entry right after the header (`entry_off = 0x0C`). Anything between the header and
   `entry_off` is ignored by this loader, which is where an optional project-ID word could go later.
 - **One package per card.** Other GX9 projects now build payloads for this same loader and use the same file names.
   The header does not identify a project, so keep only one package's files on the card at a time and replace the
@@ -78,7 +78,7 @@ Any payload that the NOVAX9 loader runs is the file `a:\GX9LDR.BIN`. It starts w
 
 ## Address spaces (three views of the same bytes)
 
-The `program` component (ThreadX, the camera's main RTOS, where NOVAX9 hooks) is viewed three ways:
+The `program` component (ThreadX, the camera's main RTOS, where LUXIX hooks) is viewed three ways:
 
 | View | Base | Used by |
 |---|---|---|
@@ -96,20 +96,20 @@ The UPD package's components load to fixed destinations (list them yourself with
 | Service addr | Component | Role |
 |---|---|---|
 | `0x80000000` | loader3 | early loader |
-| `0x83e80000` | program | ThreadX RTOS - the camera core, where NOVAX9 hooks |
+| `0x83e80000` | program | ThreadX RTOS - the camera core, where LUXIX hooks |
 | `0x83f00000` | eep_fix | the self-restoring settings bank; the policy halfword `0x83f1801a` lives here |
 | `0x847f0000` | postboot1 | the service-menu UI and ROM-backup labels (UTF-16) |
 | `0x84c30000` | postboot2 | the EEPROM backup / restore facility |
 | `0x853b0000` | postboot5 | the USB service-mode dispatcher |
 
-There is also a Linux subsystem (zimage, rootfs, apu) that NOVAX9 does not touch. The `program` region holds runtime
+There is also a Linux subsystem (zimage, rootfs, apu) that LUXIX does not touch. The `program` region holds runtime
 copies of the EEPROM banks (UPDATE / ADJUST / FIX), reloaded from NOR flash at cold boot.
 
 ## Boot flow
 
 Power-on runs the early loaders, which bring up two subsystems in parallel: the **ThreadX SMP RTOS** (`program`, on
 the Cortex-A7 cores - the camera's UI, imaging and menus) and a **Linux subsystem** (networking and apps, which
-NOVAX9 ignores). All of NOVAX9's work is on the ThreadX side.
+LUXIX ignores). All of LUXIX's work is on the ThreadX side.
 
 ## Walking the task list (RAM)
 
@@ -166,7 +166,7 @@ Q.MENU (`0x80`) and DISP (`0x800`) also appear as ADC resistor-ladder keys in SE
 ### Never write these
 
 Writing the camera's own debounced input bytes fights the firmware's scan and is a known hazard (lockups, and the
-stabiliser can twitch). NOVAX9 only ever **reads** them.
+stabiliser can twitch). LUXIX only ever **reads** them.
 
 - The debounced direction/button bytes `0x062191b4..0x062191c3` (DOWN / LEFT / UP / RIGHT / SET / ...), and the maintained LVF/EVF state byte in the same block.
 - To make the camera ignore a dial turned behind an open menu, zero the two u16 **deltas** (`0x062191d6` / `0x062191da`) inside your own hook - never the debounced bytes.

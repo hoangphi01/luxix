@@ -1,4 +1,4 @@
-# tools/novalut - make custom LUT files for NOVAX9, and check the converter
+# tools/novalut - make custom LUT files for LUXIX, and check the converter
 
 The Python tool behind the [LUT converter](https://hoangphi01.github.io/luxix/pages/convert.html), plus the golden
 vectors that keep the two in step. GX9 only (model MC282, NOVAX9 0.3.0 or later).
@@ -11,14 +11,14 @@ vectors that keep the two in step. GX9 only (model MC282, NOVAX9 0.3.0 or later)
 | `vectors.json.gz` | 205 golden cases: inline `.cube` files and the sets in [`luts/`](../../luts/), with the SHA-256 and 8.3 name of the expected output - or the fact that the camera refuses the file; plus 30 Lightroom preset cases (title, warnings, the model on the 9x9x9 grid, the outputs) - 43 refusals in all. Every accepted case also carries the colour match `meter.js` must give (`expect_meter`: the camera's 9x9x9 table, the colour count, mean / p95 / max, the tint, the grey flag) and every preset its settings count (`expect_count`). |
 | `test_vectors.py` | Replays every case through `s5l.py` (and `lr.py` for presets). Byte-identical or FAIL. |
 | `test_s5l.py` | (2026-12-20) Builds the camera's own S5L reader [`code/colour/src/s5l.c`](../../code/colour/src/s5l.c) on the host and checks it against `s5l.py` for every `luts/` set and every read-chunk size. |
-| `test_cube_push.py` | (2026-12-20) The camera's push `.cube` parser ([`code/colour/src/cube.c`](../../code/colour/src/cube.c), NOVAX9 block) builds the same table as NOVA's `cube_convert` for every chunking, fails closed, reads a last line without a newline, a BOM and the `#LUMIXPHOTOSTYLE` tag. |
+| `test_cube_push.py` | (2026-12-20) The camera's push `.cube` parser ([`code/colour/src/cube.c`](../../code/colour/src/cube.c), LUXIX block) builds the same table as NOVA's `cube_convert` for every chunking, fails closed, reads a last line without a newline, a BOM and the `#LUMIXPHOTOSTYLE` tag. |
 | `nlut.py` | (2026-12-20) Read and write the NOVALUTS film-pack format (`NOVALUTS.BIN`). |
 | `test_convert.mjs` | Replays every case through the site's [`convert.js`](../../site/assets/js/convert.js), [`preset.js`](../../site/assets/js/preset.js) and [`meter.js`](../../site/assets/js/meter.js) (the colour match). Byte-identical or FAIL; a preset's model must match within 2e-6 (float maths), and when its cube text is identical the converted files must be too; the colour match must give the same 9x9x9 table and colour count, its statistics within 1e-9. |
 
 ## You also need `cube2gx3.py` from the original NOVA
 
 `s5l.py` reads and applies `.cube` files with `cube2gx3.py` from **[NOVA by frxncyyy](https://github.com/frxncyyy/nova)**
-(the GX80 project NOVAX9 is inspired by). It is not copied here - NOVA keeps its own licence - so download it from
+(the GX80 project LUXIX is inspired by). It is not copied here - NOVA keeps its own licence - so download it from
 the source and put it beside `s5l.py`:
 
 ```sh

@@ -1,9 +1,9 @@
-# GX9 display map - how NOVAX9 draws on the GX9 screen
+# GX9 display map - how LUXIX draws on the GX9 screen
 
 > **Name:** From 2026-12-23 the project is renamed LUXIX, with a direction focused on
-> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
+> LUMIX: its own interface and bespoke features. NOVAX9 stays only where it names what builds up to 0.3.1 show.
 
-Panasonic LUMIX DC-GX9 (MC282), firmware 1.5. Published 2026-12-15. This is the reverse-engineering behind the NOVAX9
+Panasonic LUMIX DC-GX9 (MC282), firmware 1.5. Published 2026-12-15. This is the reverse-engineering behind the LUXIX
 menu: where the picture comes from, how a full-screen menu gets onto it without fighting the camera, why it froze
 with some lenses and how that was fixed, how LCD and viewfinder differ, and how the camera's own focus frame and
 overlays are kept off the menu. It is a map, not code: the payload source, the simulator and the keys stay private
@@ -23,7 +23,7 @@ Address spaces: the program image loads at `0x03e80000`, postboot1 ("pb1") at `0
 
 - The camera's own interface (menus, icons, the focus frame) is drawn by a GPU stack (OpenVG / GLES / EGL). Its draw
   calls are not something a small hook can call into.
-- In record mode the overlay NOVAX9 draws on is a **CPU-writable plane**: SetGfx mirror **slot 0** (selcode 6), a
+- In record mode the overlay LUXIX draws on is a **CPU-writable plane**: SetGfx mirror **slot 0** (selcode 6), a
   single buffer the display scans out every frame. Write ARGB pixels there and they appear.
 - **SetGfx `0x0405f850`** maps a selcode to a slot and copies a 0x44-byte entry into the mirror at
   `0x05f8d7d0 + 0xc0 + slot*0x44` (slot 0 = `0x05f8d890`): `+0x10` base (bus-tagged), `+0x14` stride/64, `+0x18`
@@ -32,11 +32,11 @@ Address spaces: the program image loads at `0x03e80000`, postboot1 ("pb1") at `0
   (section 3) and re-issues SetGfx itself. Editing the mirror base, or calling SetGfx every frame, is a race the
   firmware always wins: the menu "flashes and is gone".
 - Slots 1 / 2 / 3 (codes 0x12 / 0x13 / 0x14) are the camera's native OSD sub-layers, composited **above** slot 0.
-  The focus (AF) frame, the level gauge and the histogram live there. See section 5 for how NOVAX9 keeps them off its
+  The focus (AF) frame, the level gauge and the histogram live there. See section 5 for how LUXIX keeps them off its
   menu without touching them.
 
 Other GX9 projects draw from the EGL present path instead (a hook inside `eglSwapBuffers` at `0x047f9e0c` writing the
-incoming OSD layers). Both routes work; NOVAX9 uses the per-frame display chain below.
+incoming OSD layers). Both routes work; LUXIX uses the per-frame display chain below.
 
 ## 2. Geometry: LCD, viewfinder and the AF-lens switch
 
@@ -49,7 +49,7 @@ incoming OSD layers). Both routes work; NOVAX9 uses the per-frame display chain 
 - The origin comes from the ROM output table at **`0x03f1b640`** = {864, 480, 32, 1} {1280, 720, 32, 13} ...
 - **LCD or EVF?** Two independent discriminators agree on hardware: the plane's origin y (`posy == 13` means EVF) and
   the pb1 slot-0 plane mode **`[0x07df53f4]`** (0 = LCD, 1 = EVF; written by the output selector `0x0492085e`).
-- Because the LCD's pixels are not square, NOVAX9 draws on a 740 x 493 canvas in square "glass" pixels and resamples
+- Because the LCD's pixels are not square, LUXIX draws on a 740 x 493 canvas in square "glass" pixels and resamples
   it onto each plane by that plane's display aspect (LCD 740 -> 864 horizontally; EVF 740 x 493 -> 1080 x 720,
   centred). The 13 rows the descriptor scans past the 480 active rows must be filled too, or they show whatever the
   buffer held before.
@@ -85,10 +85,10 @@ The firmware's per-frame source of truth for slot 0 is a **fixed global descript
 ## 4. The per-frame hook and the transitions it must respect
 
 - **Where to hook:** the AVIO display (VD) chain: VD event `0x03f6f5d2` -> LCD/EVF VD sequencer `0x041d82ae` -> LCD
-  display handler `0x040613e2`. NOVAX9 hooks the sequencer's **final tail at `0x041d8348`** (`b.w 0x04061408`, stock
+  display handler `0x040613e2`. LUXIX hooks the sequencer's **final tail at `0x041d8348`** (`b.w 0x04061408`, stock
   bytes `89 f6 5e b8`), runs the original step, then does its own work, so its overlay is the last write of the frame.
   One hook covers LCD and EVF; HDMI has its own sequencer (`0x041d834c`).
-- **This chain also runs in playback and in menus,** so gate the overlay to live view (NOVAX9 uses a counter fed by the
+- **This chain also runs in playback and in menus,** so gate the overlay to live view (LUXIX uses a counter fed by the
   imaging pipeline, plus the screen-id below).
 - **Back off during a display sequence.** The VD transition flags at **`0x05ecb188`** (+0..+7) go nonzero during
   power-down, standby and mode changes; holding the plane then stalls power-off (~3 s, the firmware busy-waits in
@@ -115,17 +115,17 @@ The firmware's per-frame source of truth for slot 0 is a **fixed global descript
 - **The rule (found on hardware):** whenever the camera is on a screen that is not live view (its MENU, the Photo Style
   screen, the control panel), the firmware itself tears down the live-view overlay layer: AF frame, level gauge,
   histogram, all together. A menu opened on top of such a screen has none of them.
-- **The trick:** opened from live view, NOVAX9 first puts the camera's own MENU up by **pressing MENU/SET for the
+- **The trick:** opened from live view, LUXIX first puts the camera's own MENU up by **pressing MENU/SET for the
   user**: it ORs the SET bit (`0x1000`) into the key word **`0x062191a8`** (MAIN) for a few scans from its key-scan
   hook (`0x041b5c12` -> scanner `0x041b58a6`; the event translator runs after the hook), exactly as it already replays
   a short DISP press. It waits until the screen-id leaves `0x1001`, lets the screen settle, then opens its own menu on
   top. On close it presses a shutter **half-press** (`0x01`) to go back to live view, with Q.MENU/return (`0x80`) as a
-  fallback, pressed only while the camera is still on the screen class NOVAX9 itself put up (`0x80` is also the DELETE
+  fallback, pressed only while the camera is still on the screen class LUXIX itself put up (`0x80` is also the DELETE
   button in playback). Opened from a screen that is already not live view, it opens in place and presses nothing.
 - **Why this is safe:** zero display-register writes, no screen-id write, every injection stops the very scan the
   screen-id reports live view, never the full shutter press (`0x02`), and if the camera never leaves live view the
   menu simply opens the old way after a timeout. It works on every open, on the LCD and in the viewfinder. In 0.2.2 the
-  cost was that the camera's menu showed for a moment as NOVAX9 opened and closed; 0.2.3 prepares the menu during the
+  cost was that the camera's menu showed for a moment as LUXIX opened and closed; 0.2.3 prepares the menu during the
   DISP hold and shows it on the first frame of the camera's menu, so nothing shows in between (except with an
   autofocus lens on the LCD, where the screen size differs and the old path is used).
 
@@ -152,11 +152,11 @@ Everything below is read-only.
   ~8.3 MB: the display reads past your buffer, the same freeze class as the lens reconfigure in section 4. Rules:
   clear the captured geometry BEFORE you validate; when a geometry is refused, decline - never substitute a default
   (such as height = 480); release the descriptor at once and close the menu.
-- **What NOVAX9 does (from 0.3.1):** ext == 3 -> no live-view chip, no menu open (hold DISP. does nothing, no key
+- **What LUXIX does (from 0.3.1):** ext == 3 -> no live-view chip, no menu open (hold DISP. does nothing, no key
   injection), and a menu that is open closes; any refused geometry releases the descriptor at once and closes the
   menu about 30 frames later. Measured on a real GX9 (2026-12-18): HDMI monitor plugged at power-on -> the camera's
-  own clean HDMI picture, no NOVAX9 chip, no freeze; hold DISP. while plugged -> nothing opens; unplug -> the chip comes
-  back and hold DISP. opens the menu. Drawing NOVAX9 on the HDMI picture is not done yet (section 8).
+  own clean HDMI picture, no LUXIX chip, no freeze; hold DISP. while plugged -> nothing opens; unplug -> the chip comes
+  back and hold DISP. opens the menu. Drawing LUXIX on the HDMI picture is not done yet (section 8).
 - **GX80 for comparison:** NOVA's HUD is off on HDMI too ("different raster, not handled"); the GX80's ext == 3 means
   HDMI the same way, and a 1080p monitor gives a 1920 x 1080 / 7680 surface there as well.
 
@@ -189,4 +189,4 @@ If a test ever makes the camera click and restart over and over: take the batter
 The display work was measured on hardware by the maintainer and by testers @kaweewattt, @Ameridru, @zctorbuildsthing,
 @hxhc and @plasmasd. Cache-coherency and barrier findings that made the colour side safe came from @Muyky, @FuchaZ and
 @angelevil-code. NOVA itself is by frxncyyy (GX80); GX80 NOVA's "draw band by band, outside the display path" is
-the model NOVAX9 is moving back toward.
+the model LUXIX is moving back toward.

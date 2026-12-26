@@ -1,6 +1,6 @@
 # NOTICE - code in this repository that comes from NOVA
 
-NOVAX9 is its own firmware for the LUMIX GX9, inspired by **NOVA** by frxncyyy. Most of NOVAX9 was written for the
+LUXIX is its own firmware for the LUMIX GX9, inspired by **NOVA** by frxncyyy. Most of LUXIX was written for the
 GX9; a few files come from NOVA. Every such file says so in its first lines, and is listed here.
 
 ## Upstream: NOVA (frxncyyy/nova)
@@ -11,7 +11,7 @@ GX9; a few files come from NOVA. Every such file says so in its first lines, and
 
 The files below keep NOVA's licence terms, not the GPL. Any copy must keep this notice and NOVA's licence.
 
-| File in this repository | From NOVA | NOVAX9 changes |
+| File in this repository | From NOVA | LUXIX changes |
 |---|---|---|
 | `code/colour/src/lutc.c`, `code/colour/src/lutc.h` | `developer/src/lutc.c`, `lutc.h` | none (identical) |
 | `code/colour/src/plat.h` | `developer/src/plat.h` | the screen size can be set by the build |
@@ -22,6 +22,6 @@ NOVA (see `tools/novalut/README.md`).
 
 ## Everything else
 
-The rest of the code here is NOVAX9's own, GPLv3 or later (see `LICENSE`), Copyright (C) 2026 hoangphi01 and the
-NOVAX9 contributors. The NOVAX9 name, logo, artwork, photographs and the website's visual identity are not covered by
+The rest of the code here is LUXIX's own, GPLv3 or later (see `LICENSE`), Copyright (C) 2026 hoangphi01 and the
+NOVAX9 contributors. The LUXIX name, logo, artwork, photographs and the website's visual identity are not covered by
 any of these licences (see `LICENSE`, "Design and brand").

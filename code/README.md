@@ -1,15 +1,15 @@
-# NOVAX9 capture-path workspace (`code/`)
+# LUXIX capture-path workspace (`code/`)
 
-A small, buildable starting point for working on the NOVAX9 colour / capture path. GX9 / GX7 Mark III
+A small, buildable starting point for working on the LUXIX colour / capture path. GX9 / GX7 Mark III
 (**model MC282**) only.
 
 > **Status:** the saved-photo bug this skeleton was first built around - saved JPEGs not carrying the film look -
 > is **fixed in 0.1.3**. The skeleton stays here as the worked reference for *how* to build and verify a
 > capture-path patch (toolchain, preimage guard, offline check); the method is the same for any patch. The
 > **current** open work is the live-view **geometry / display** bugs (the autofocus half-press stretch and the
-> menu corruption/freeze) - see the [issue tracker](https://github.com/hoangphi01/novax9/issues).
+> menu corruption/freeze) - see the [issue tracker](https://github.com/hoangphi01/luxix/issues).
 
-This is **not** the full NOVAX9 firmware. It is an empty skeleton - the *shape* of a capture-path patch - so a
+This is **not** the full LUXIX firmware. It is an empty skeleton - the *shape* of a capture-path patch - so a
 new contributor can get a toolchain working, understand the target, try a candidate fix, and verify it offline
 the way the maintainer does. The project opens up in stages; this is the public capture-path slice.
 
@@ -21,8 +21,8 @@ and `verify/` holds a key-free flash-safety check anyone can run on a firmware i
 ```
 code/
   HOWTO.md              Start here. Toolchain -> build -> target -> fix -> offline check -> PR.
-  colour/               (2026-12-20) The NOVAX9 colour engine - the same C the camera build links, with host tests.
-                        Each file says whether it is NOVAX9's own or from NOVA (see colour/README.md, ../NOTICE.md).
+  colour/               (2026-12-20) The LUXIX colour engine - the same C the camera build links, with host tests.
+                        Each file says whether it is LUXIX's own or from NOVA (see colour/README.md, ../NOTICE.md).
   ui/                   (2026-12-20) The design tokens (ui_tokens.py -> nova_style.h, tokens.css, UI_TOKENS.md) and the
                         GX9 font bake (mkassets_gx9.py, fontpack.h, Barlow under the SIL OFL).
   payload-api/          (2026-12-20) The payload interface headers (looks, FINE-TUNE, recipes, quick switch, settings,
@@ -55,7 +55,7 @@ above to this folder.
 ## Before you touch a camera
 
 Read [`../docs/IMPORTANT_NOTICE.md`](../docs/IMPORTANT_NOTICE.md). Develop and verify **offline first**
-(`emu/sim_check.py`); the maintainer does, because the symptom is hard to reproduce by hand. NOVAX9 is an unofficial,
+(`emu/sim_check.py`); the maintainer does, because the symptom is hard to reproduce by hand. LUXIX is an unofficial,
 GX9-only community project, not affiliated with Panasonic, with no warranty.
 
 ## The capture-path bug, in one line (solved in 0.1.3 - kept as the worked example)

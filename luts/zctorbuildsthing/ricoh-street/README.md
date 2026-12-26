@@ -7,7 +7,7 @@ GR IIIx JPEG recipes from **The Street Collection**:
 The recipes themselves are **in-camera Ricoh settings**, not LUTs. These files
 re-create the *tone and colour* of each recipe as a device-independent LUT so the
 look can be used in Lightroom / Capture One / DaVinci / Premiere — and, once
-NOVAX9 ships user-`.cube` support, in-camera on the GX9.
+LUXIX ships user-`.cube` support, in-camera on the GX9.
 
 ## The looks
 
@@ -68,5 +68,5 @@ ricohrecipes.com, or Panasonic.
 
 The `.cube` files and `make_ricoh_cubes.py` in this folder are original work
 (a numeric colour transform derived from the published settings). If contributed
-to NOVAX9 they fall under the repo licence, **GPLv3**, per
+to LUXIX they fall under the repo licence, **GPLv3**, per
 CONTRIBUTING.md. This does not relicense ricohrecipes.com's own content.

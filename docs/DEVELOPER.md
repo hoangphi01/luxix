@@ -1,17 +1,17 @@
 # Developer guide
 
 > **Name:** From 2026-12-23 the project is renamed LUXIX, with a direction focused on
-> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
+> LUMIX: its own interface and bespoke features. NOVAX9 stays only where it names what builds up to 0.3.1 show.
 
-A developer's map of NOVAX9: how it is built, what is public today, and where you can help. GX9 only
+A developer's map of LUXIX: how it is built, what is public today, and where you can help. GX9 only
 (model MC282). Please read [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md) and the contributor-safety rules in
 [SAFE_RULE.md](SAFE_RULE.md#5-for-contributors-and-testers-keep-your-camera---and-others-safe) first - firmware
 and service-mode work carry real risk, and a few simple rules (card-out = stock, preimage-guard every patch,
 never hook a hot function) keep your camera and everyone else's safe.
 
-## How NOVAX9 is put together
+## How LUXIX is put together
 
-NOVAX9 installs in two parts:
+LUXIX installs in two parts:
 
 - **A one-time firmware step** - a tiny flash-resident loader plus one hook, applied once. It does nothing on
   its own.
@@ -29,9 +29,9 @@ the hardened, proven parts first means opening up never puts anyone's camera at 
   in 0.1.0, the latest card runtime in 0.3.1 (0.2.3 stays the stable version)) + the one-time unlock tool, the first field notes in [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md), the
   **colour/develop-path reverse-engineering for the saved-photo bug (fixed in 0.1.3)** (addresses + what we have tried),
   see "Where to start" below, the **install/boot loader map** (how the flashed firmware loads the
-  card payload), see "How NOVAX9 loads" just below, and - new on 2026-12-15 - the **display map**
+  card payload), see "How LUXIX loads" just below, and - new on 2026-12-15 - the **display map**
   ([GX9-DISPLAY.md](GX9-DISPLAY.md)): how the menu reaches the screen, the no-race descriptor patch, the lens
-  freeze/stretch reconfigure, LCD vs EVF, the focus-frame buffer-screen rule, HDMI / TV output (how to tell it apart and decline, added 2026-12-19), and the display hazards. **Source code, part 1 (2026-12-20):** the NOVAX9 colour engine in [`../code/colour/`](../code/colour/) - the same C the camera build links (look table, Strength, FINE-TUNE, recipes and the colour wheel, the `.CUB` / `.S5L` readers, the GX9 LUT packer), with host tests; each file says whether it is NOVAX9's own (GPLv3) or from NOVA ([NOTICE.md](../NOTICE.md)). Beside it: the design tokens and the GX9 font bake ([`../code/ui/`](../code/ui/)), the payload interface headers ([`../code/payload-api/`](../code/payload-api/)) and the translation tools ([`../tools/site/`](../tools/site/)). Testers are already disassembling our shipped `GX9__V15.bin`
+  freeze/stretch reconfigure, LCD vs EVF, the focus-frame buffer-screen rule, HDMI / TV output (how to tell it apart and decline, added 2026-12-19), and the display hazards. **Source code, part 1 (2026-12-20):** the LUXIX colour engine in [`../code/colour/`](../code/colour/) - the same C the camera build links (look table, Strength, FINE-TUNE, recipes and the colour wheel, the `.CUB` / `.S5L` readers, the GX9 LUT packer), with host tests; each file says whether it is LUXIX's own (GPLv3) or from NOVA ([NOTICE.md](../NOTICE.md)). Beside it: the design tokens and the GX9 font bake ([`../code/ui/`](../code/ui/)), the payload interface headers ([`../code/payload-api/`](../code/payload-api/)) and the translation tools ([`../tools/site/`](../tools/site/)). Testers are already disassembling our shipped `GX9__V15.bin`
   and `GX9LDR.BIN` themselves (and have independently published the loader addresses), so documenting them here
   matches what is already out and exposes nothing that was really hidden.
 - **Still private:** the recovered **content key**, the **firmware-signing private key**, and the **rest of the
@@ -49,9 +49,9 @@ is not included). [`tools/novalut/`](../tools/novalut/) (2026-12-17) is the cust
 `convert.js` / `preset.js` agree and refuse the same broken files. It uses `cube2gx3.py` from [NOVA by frxncyyy](https://github.com/frxncyyy/nova), which is linked,
 not copied (NOVA keeps its own licence). More tooling opens up in stages; see the Changelog.
 
-## How NOVAX9 loads (install / boot map)
+## How LUXIX loads (install / boot map)
 
-This is NOVAX9's install/boot design: a one-time **policy unlock** plus a minimal **loader shim** that runs the
+This is LUXIX's install/boot design: a one-time **policy unlock** plus a minimal **loader shim** that runs the
 engine from the SD card on every boot - the first publicly released *persistent* custom firmware for the GX9 (as
 opposed to RAM-only injection that does not survive a power cycle). It is deliberately a *map*, not a build
 recipe: the content key and the firmware-signing key are not here, and the loader source stays private. These
@@ -59,7 +59,7 @@ addresses are in the decrypted `program` region; file offset = address - `0x03e8
 disassembly. Community testers have independently reverse-engineered the same addresses from the shipped binary,
 so documenting them here just matches what is already out.
 
-Compared with Panasonic's stock 1.5, the NOVAX9 firmware changes only two components (`program` and `eep_fix`),
+Compared with Panasonic's stock 1.5, the LUXIX firmware changes only two components (`program` and `eep_fix`),
 a few hundred bytes total:
 
 - **Policy byte `0x03f1801a` (and its `eep_fix` mirror): `00 -> 01`** - lets the camera accept the update package.
@@ -96,7 +96,7 @@ The current unsolved problems, with where each stands and what would move it, ar
 | **Hardware testing** | Try the install on your own GX9 and report what worked, including recovery experiences. |
 | **Film looks** | Suggest film stocks / LUTs to add to the 96-film library. |
 | **Firmware RE: the capture path** | **Fixed in 0.1.3** - the film LUT now grades the saved JPEG. The full map, the dead ends, and the solution are kept below and in [CAPTURE-LUT-SPEC.md](CAPTURE-LUT-SPEC.md) as a reference for other projects. |
-| **Quick hardware tests (no RE)** | Two open asks anyone with a GX9 can do: on 0.3.1, check the menu's battery level against the camera's own icon with a nearly empty battery ([#11](https://github.com/hoangphi01/novax9/issues/11)); retest the autofocus stretch / menu freeze on 0.3.1 with an Olympus 12-40 or 14-150 ([#5](https://github.com/hoangphi01/novax9/issues/5)). (The white-stripes case, [#7](https://github.com/hoangphi01/novax9/issues/7), is fixed in 0.2.3.) |
+| **Quick hardware tests (no RE)** | Two open asks anyone with a GX9 can do: on 0.3.1, check the menu's battery level against the camera's own icon with a nearly empty battery ([#11](https://github.com/hoangphi01/luxix/issues/11)); retest the autofocus stretch / menu freeze on 0.3.1 with an Olympus 12-40 or 14-150 ([#5](https://github.com/hoangphi01/luxix/issues/5)). (The white-stripes case, [#7](https://github.com/hoangphi01/luxix/issues/7), is fixed in 0.2.3.) |
 | **Firmware RE: the status bar** | The menu clock is live, and since 0.2.3 so is the **battery level** (the camera's live battery voltage). The earlier leads are kept as a record - see [The status bar: clock and battery](#the-status-bar-clock-and-battery-11) below. |
 | **Firmware source (full)** | Not public yet; it opens up in stages - watch the repo and the Changelog. |
 
@@ -113,7 +113,7 @@ capture-path bug, link your PR from the pinned help-wanted issue.
 
 ## The saved-photo (capture-path) bug - FIXED in 0.1.3 (kept as a reference map)
 
-> **Resolved in [0.1.3](https://github.com/hoangphi01/novax9/releases/tag/v0.1.3)** (verified on real hardware).
+> **Resolved in [0.1.3](https://github.com/hoangphi01/luxix/releases/tag/v0.1.3)** (verified on real hardware).
 > Nothing below is deleted - the whole map, the dead ends, and the solution are kept here as a reference for anyone
 > bringing film looks to another Panasonic body or studying the GX9 capture path. The grading contract is written up in
 > [CAPTURE-LUT-SPEC.md](CAPTURE-LUT-SPEC.md). Huge thanks to [@Muyky](https://github.com/Muyky) and
@@ -205,7 +205,7 @@ develop hook, so the remaining work is finding the **non-hot** inject point on t
 
 ### Reference: the original GX80 NOVA source
 
-NOVAX9 is its own film-look firmware for the GX9 - inspired by the NOVA firmware mod for the Lumix GX80, and built on
+LUXIX is its own film-look firmware for the GX9 - inspired by the NOVA firmware mod for the Lumix GX80, and built on
 public GX9 research shared by the community ([flickering-star](https://github.com/flickering-star/lumix-firmware-research),
 [@Muyky](https://github.com/Muyky), [@FuchaZ](https://github.com/FuchaZ), [@xwx-maker](https://github.com/xwx-maker),
 [@angelevil-code](https://github.com/angelevil-code) and others). For the NOVA side, the **GX80 source is the best
@@ -219,19 +219,19 @@ encode" shape we need on GX9 - study how GX80 does it, then find the GX9 capture
 ### Other starting points
 
 - **Live-view stretch/flicker on autofocus half-press** - help-wanted issue
-  [#5](https://github.com/hoangphi01/novax9/issues/5) (original report + videos: [#1](https://github.com/hoangphi01/novax9/issues/1)).
+  [#5](https://github.com/hoangphi01/luxix/issues/5) (original report + videos: [#1](https://github.com/hoangphi01/luxix/issues/1)).
   See the dedicated section just below. **Needs an AF lens** - the maintainer only has a manual-focus lens.
 - **AF frame / level gauge / histogram drawing over the on-screen menu - fixed in 0.2.2** (kept here as a record).
-  The camera's own live-view overlays no longer show over the NOVAX9 menu in any DISP mode, with no write to any
+  The camera's own live-view overlays no longer show over the LUXIX menu in any DISP mode, with no write to any
   display or compositor register.
 - **Live view corrupts (white bars / banding) behind the film menu** - issue
-  [#7](https://github.com/hoangphi01/novax9/issues/7). Field testing tied it to switching the camera off with the film
+  [#7](https://github.com/hoangphi01/luxix/issues/7). Field testing tied it to switching the camera off with the film
   menu open and straight back on. **#7: fixed in 0.2.3 (kept as a record).** A menu-open
-  *freeze* with some Olympus zooms ([#9](https://github.com/hoangphi01/novax9/issues/9)) is a separate open issue.
+  *freeze* with some Olympus zooms ([#9](https://github.com/hoangphi01/luxix/issues/9)) is a separate open issue.
 
 ### The status bar: clock and battery (#11)
 
-The NOVAX9 menu header shows a clock and a battery icon. All addresses are runtime addresses for **firmware 1.5**.
+The LUXIX menu header shows a clock and a battery icon. All addresses are runtime addresses for **firmware 1.5**.
 
 - **Clock - live since 0.1.x (confirmed on hardware).** A broken-down date/time struct at **`0x05ec662c`**:
   `+0x00 u16 year`, `+0x02 u8 month`, `+0x03 u8 day`, `+0x04 u8 hour` (0-23), `+0x05 u8 min`, `+0x06 u8 sec` -
@@ -250,13 +250,13 @@ The NOVAX9 menu header shows a clock and a battery icon. All addresses are runti
      `0x041b25d4`). The GX80 keeps its battery byte at free-clusters minus `0x2c`; on the GX9 that byte
      (`0x05ec693c`) reads 0, so the copy has moved. Candidates that read 1 at full charge: `0x05ec6938`, `0x05ec6940`,
      `0x05ec6944`, `0x05ec6945`, `0x05ec694a`, `0x05ec6958`.
-- **The tester build (superseded by 0.2.3).** [0.2.0BATT](https://github.com/hoangphi01/novax9/releases/tag/v0.2.0-batt) adds a read-only
+- **The tester build (superseded by 0.2.3).** [0.2.0BATT](https://github.com/hoangphi01/luxix/releases/tag/v0.2.0-batt) adds a read-only
   **BATTTEST** panel to the menu. Rows `W4E20` / `W4E30` dump `0x089b4e20..0x089b4e3f` and rows `U6900`...`U6960` dump
   `0x05ec6900..0x05ec696f`, 16 bytes per row in **memory order** (each group of 8 hex digits = 4 consecutive bytes,
   not a little-endian word). So `gWlvBattState` is the third group of row `W4E20`. The byte that steps with the
   camera's own battery bars between a full and a nearly empty battery is the answer.
 - **How to help.** On 0.3.1, if the menu's battery level disagrees with the camera's own icon on a nearly empty
-  battery, post a photo of both on [#11](https://github.com/hoangphi01/novax9/issues/11). Read-only: never write these
+  battery, post a photo of both on [#11](https://github.com/hoangphi01/luxix/issues/11). Read-only: never write these
   addresses.
 
 ### The AF half-press stretch (needs an AF lens - story level)
@@ -269,7 +269,7 @@ a GX9 **and an autofocus lens**, you can move this forward in a way we currently
   correct. Per @hxhc's and @kaweewattt's testing it happens with any LUT **and with no film selected**, with peaking on
   or off, with no clear AFS vs AFC difference; only the picture stretches (the camera's icons and the NOVAX9 label stay
   put); it is lens-dependent (Olympus 12-40mm f2.8), shows in bright light or with exposure compensation lowered, and
-  does **not** happen with the card out or with pin-point AF. So it is how NOVAX9 reacts to the camera's AF
+  does **not** happen with the card out or with pin-point AF. So it is how LUXIX reacts to the camera's AF
   live-view switch, not the film look and not a focus failure. 0.2.0 fixes the related half-press freeze; retests of
   the stretch on 0.3.1 are welcome on #5 (a tester could not reproduce it on 0.3.0). A newer report (@Ameridru, Panasonic Leica DG 12-60mm, 0.2.0)
   saw the stretch only handheld, not with the camera resting on a table - a lead worth testing.
@@ -289,7 +289,7 @@ a GX9 **and an autofocus lens**, you can move this forward in a way we currently
   the live-view resolution/geometry switch happens on half-press and where our redraw needs to re-sync. Post findings
   on #5 and/or PR into `contrib/`.
 
-**This list grows.** The full, current set of open problems lives on the **[issue tracker](https://github.com/hoangphi01/novax9/issues)** -
+**This list grows.** The full, current set of open problems lives on the **[issue tracker](https://github.com/hoangphi01/luxix/issues)** -
 check it first; new reports land there. This page keeps a deep-dive "where to start" map for the bigger ones (the
 saved-photo bug above is the first); as more issues come up and warrant it, we add their starting map here too. If
 you pick up an issue, say so on the tracker so efforts don't collide, and link any work from your `contrib/` PR.

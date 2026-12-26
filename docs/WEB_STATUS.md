@@ -1,8 +1,8 @@
-# WEB_STATUS - NOVAX9 public landing site
+# WEB_STATUS - LUXIX public landing site
 
 > **Name:** From 2026-12-23 the project is renamed LUXIX, with a direction focused on
-> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written. The site itself says
-> LUXIX since 2026-12-23; NOVAX9 stays only where it names what builds up to 0.3.1 show on the camera.
+> LUMIX: its own interface and bespoke features. NOVAX9 stays only where it names what builds up to 0.3.1 show. The site itself says
+> LUXIX since 2026-12-23.
 
 Living tracker for the public site (`github.com/hoangphi01/luxix`, served at
 <https://hoangphi01.github.io/luxix/>). This is the PUBLIC repo: the landing site + the release materials.
@@ -14,9 +14,9 @@ No reverse-engineering addresses, loader/payload internals or keys live here. Wh
 stays in the 0.1.0 release.
 
 ## LUT converter: colour match (2026-12-23)
-- Each converted row shows "Colour match on NOVAX9: N% (estimated)" and a thin bar (`assets/js/meter.js`, new; two
+- Each converted row shows "Colour match on LUXIX: N% (estimated)" and a thin bar (`assets/js/meter.js`, new; two
   page-local CSS rules `.cv-row .meter`; the bar is aria-hidden, the number is in the text). The number: 4,913 test
-  colours (the 17x17x17 sRGB grid) go through NOVAX9's model of how the camera applies a LUT; it is the share within
+  colours (the 17x17x17 sRGB grid) go through LUXIX's model of how the camera applies a LUT; it is the share within
   CIEDE2000 2 of the file on a computer, a whole percent, 100 only when every colour passes. It follows the format
   buttons (.CUB / .S5L) and is worked out once per file and format (a new name keeps it). The note after the preset
   paragraph says it is an estimate, not measured on a camera.
@@ -70,7 +70,7 @@ history ("since 0.3.0", the 0.3.0 changelog, the converter's format note).
 Swept for 0.3.0 (EN + VI in step): `changelog.html` (0.3.0 Latest entry; 0.2.3 stays Stable), `install.html`
 (new-in callout, update steps, 8 new control rows, the CUSTOM LUTS section `#custom-luts`), `get-started.html`
 ("New in 0.3.0" list, v0.3.0 download link, 0.2.3 stable rollback), `faq.html` (updated answers + 5 new Q&A incl.
-"Is NOVAX9 safe for my camera?", FAQ JSON-LD in step: 24 = 24), `pages/safety.html` ("How 0.3.0 protects your
+"Is LUXIX safe for my camera?", FAQ JSON-LD in step: 24 = 24), `pages/safety.html` ("How 0.3.0 protects your
 camera", `#v030`), `documentation.html`, `pages/limitations.html` (i16 / i18 "still open in 0.3.0"; nothing closed,
 no new rows), `README.md` (badges, headline, What's new, Status rows), `luts/README.md` (how to load the sets),
 `docs/OPEN-PROBLEMS.md`, `DOCS_GUIDE.md`.
@@ -102,18 +102,18 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 
 | Page | Purpose | Status |
 |---|---|---|
-| `index.html` | Home (0.3.1): safety ribbon, the scroll tour "How it works" (a real GX9 back turns flat; 5 steps ring the buttons and swap the screen; step dots are buttons, captions name the screen), "Is this your camera?" (real front + back photos), "New in 0.3.0" showcase, "And more on the camera" carousel, "How NOVAX9 protects your camera", On real hardware (Gallery button), Open & free, credits | Live |
-| `get-started.html` | Onboarding (rebuilt 2026-12-23): Is this your camera?, What NOVAX9 adds (stock 1.5 vs NOVAX9 table, `#compare`), How it works, Is it safe?, What you need, The install in 6 steps, Downloads (`#downloads`), one help line | Live |
+| `index.html` | Home (0.3.1): safety ribbon, the scroll tour "How it works" (a real GX9 back turns flat; 5 steps ring the buttons and swap the screen; step dots are buttons, captions name the screen), "Is this your camera?" (real front + back photos), "New in 0.3.0" showcase, "And more on the camera" carousel, "How LUXIX protects your camera", On real hardware (Gallery button), Open & free, credits | Live |
+| `get-started.html` | Onboarding (rebuilt 2026-12-23): Is this your camera?, What LUXIX adds (stock 1.5 vs LUXIX table, `#compare`), How it works, Is it safe?, What you need, The install in 6 steps, Downloads (`#downloads`), one help line | Live |
 | `install.html` | Full install guide: download, back-up, Step 3 OS tabs (`gx9_setpolicy.py`), flash, card files, custom LUTs, controls, recovery | Live |
-| `documentation.html` | About the project (footer "About"): the GX9, why a community mod, what NOVAX9 is/does, how it loads, why the GX9 is harder (`#harder`), compatibility, licence | Live |
+| `documentation.html` | About the project (footer "About"): the GX9, why a community mod, what LUXIX is/does, how it loads, why the GX9 is harder (`#harder`), compatibility, licence | Live |
 | `faq.html` | 28 public-safe Q&A (every language) with `FAQPage` structured data generated from them | Live |
 | `changelog.html` | Every release and what changed (0.3.1 Latest, 0.2.3 Stable) | Live |
 | `pages/guide.html` | The user guide, screen by screen | Live |
 | `pages/convert.html` | LUT converter (.cube to 8.3-named .CUB / .S5L, in the browser, with an estimated colour match) | Live |
 | `pages/gallery.html` | Real GX9 photos, straight out of camera | Live |
 | `pages/limitations.html` | Known issues, with status and fixed-in version | Live |
-| `pages/safety.html` | Safety and anti-brick, incl. "How NOVAX9 protects your camera", Your way back, How we build and test | Live |
-| `pages/contribute.html` | Ways to help and the public toolkits; "Other LUMIX bodies" (what carries over, try the public parts, read-only first steps, never put NOVAX9 files on another camera) | Live |
+| `pages/safety.html` | Safety and anti-brick, incl. "How LUXIX protects your camera", Your way back, How we build and test | Live |
+| `pages/contribute.html` | Ways to help and the public toolkits; "Other LUMIX bodies" (what carries over, try the public parts, read-only first steps, never put LUXIX files on another camera) | Live |
 | `pages/tribute.html` | Tribute wall of everyone who helped | Live |
 
 ## What the site has
@@ -175,7 +175,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
   a camera; at your own risk.
 - GX9 only (MC282 / GX7 Mark III); explicitly NOT for GX80 / GX85 / GX7 Mark II.
 - Not affiliated with / endorsed by Panasonic. No warranty.
-- Screens show the real NOVAX9 interface; captions name the screen only.
+- Screens show the real LUXIX interface; captions name the screen only.
 - Licence: GPLv3. The starter code and the developer and contributor guides are public; the full source opens up in
   stages, for safety. Keep this wording consistent everywhere.
 - Last official GX9 firmware fact: Version 1.5, July 2020.

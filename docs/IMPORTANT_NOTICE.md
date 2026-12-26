@@ -1,15 +1,15 @@
 # IMPORTANT NOTICE
 
 > **Name:** From 2026-12-23 the project is renamed LUXIX, with a direction focused on
-> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
+> LUMIX: its own interface and bespoke features. NOVAX9 stays only where it names what builds up to 0.3.1 show.
 
-**Read this before using anything here.** NOVAX9 is an unofficial, community firmware mod for the Panasonic
+**Read this before using anything here.** LUXIX is an unofficial, community firmware mod for the Panasonic
 LUMIX **GX9 (model MC282) only**. It is experimental. Modifying camera firmware and entering service mode carry
 real risk - including a permanently bricked camera. Everything here is provided as-is, with **no warranty**; you
 use it **entirely at your own risk**, and it is **not affiliated with or endorsed by Panasonic**. Never install
 it on a GX80 / GX85 / GX7 Mark II.
 
-NOVAX9 opens up in stages, because the GX9 is far riskier to modify than the GX80. Below are the first of our
+LUXIX opens up in stages, because the GX9 is far riskier to modify than the GX80. Below are the first of our
 field notes - the low-risk, hands-on findings that help owners and other researchers - shared as the project
 goes. Deeper reverse-engineering internals stay private for now, for safety. More follows with each release.
 
@@ -17,7 +17,7 @@ goes. Deeper reverse-engineering internals stay private for now, for safety. Mor
 > interrupt a firmware flash.
 
 > [!CAUTION]
-> **`GX9__V15.bin` is NOT Panasonic's stock firmware** - it is the modified NOVAX9 build. You must **set the
+> **`GX9__V15.bin` is NOT Panasonic's stock firmware** - it is the modified LUXIX build. You must **set the
 > policy first** (the one-time unlock, Step 3 of the install guide) before flashing it; flashing it on a camera
 > that has not been unlocked can fail or throw an error. Always do the steps in order - unlock, then flash. The
 > filename has two underscores (`GX9__V15.bin`) - Panasonic's exact format, type it exactly.
@@ -42,7 +42,7 @@ goes. Deeper reverse-engineering internals stay private for now, for safety. Mor
   EGuitarStar on Reddit.)
 - **ROM BACKUP (DSC -> SD) writes three files** to the card root: `GX9F.TXT`, `GX9A.TXT` and `GX9U.TXT` (on a GX7
   Mark III the names start with `GX7M3`, for example `GX7M3F.TXT`; reported by a GX7 Mark III owner). Keep all three
-  safe on a computer. NOVAX9 only needs the `F` file: the policy tool edits one byte of it, and the restore reads that
+  safe on a computer. LUXIX only needs the `F` file: the policy tool edits one byte of it, and the restore reads that
   exact name back - in capitals, `.TXT` included; a lowercase `.txt` can give a read error (one user got one, another
   did not), and on a Mac a rename that only changes the case may not stick (rename to another name first).
 - **The restore entry is `SDALL -> DSC (ID CHECK)`**, in the same ROM BACKUP menu. We set the policy that way on our
@@ -58,7 +58,7 @@ goes. Deeper reverse-engineering internals stay private for now, for safety. Mor
 
 ## Field notes from the build (published in parts as the project opens up)
 
-Hard-won findings from building NOVAX9, shared a few at a time. These are safe, hands-on lessons - they help owners
+Hard-won findings from building LUXIX, shared a few at a time. These are safe, hands-on lessons - they help owners
 and other researchers without exposing the dangerous internals. More are added as the project opens up.
 
 - **The camera's review is not the saved file.** The on-camera review (playback right after a shot) and the saved
@@ -79,7 +79,7 @@ and other researchers without exposing the dangerous internals. More are added a
   SD card out and the camera is stock again. Keep a spare card so you can test and recover quickly, and judge each
   change on the real saved files.
 - **A card-only update needs a real cold boot.** The GX9's power switch is a soft power-off that keeps memory, so if an
-  older NOVAX9 build is still in RAM the loader skips reloading the new card file and you may see no change at all.
+  older LUXIX build is still in RAM the loader skips reloading the new card file and you may see no change at all.
   After swapping `GX9LDR.BIN`, take the battery out for 30 seconds to 1 minute, then switch on, so memory clears and the new
   build loads fresh.
 - **Prove the binary changed before blaming the code.** When something "stopped working," first rebuild the last-good
@@ -210,4 +210,4 @@ and other researchers without exposing the dangerous internals. More are added a
 
 ---
 
-Credit: the Panasonic Lumix firmware-research community - including flickering-star, @Muyky and @FuchaZ - whose shared work made NOVAX9 possible.
+Credit: the Panasonic Lumix firmware-research community - including flickering-star, @Muyky and @FuchaZ - whose shared work made LUXIX possible.

@@ -25,8 +25,8 @@ The full rules are in the [install guide](https://hoangphi01.github.io/luxix/ins
 
 | Set | Author | Looks | Notes |
 |---|---|---|---|
-| [ricoh-street/](zctorbuildsthing/ricoh-street/) | @zctorbuildsthing | Kodak Chrome, Color Film, Royal Supra, Natural Negative, Xpro Teal | Approximates the Ricoh GR "Street Collection" recipes published by ricohrecipes.com ([#13](https://github.com/hoangphi01/novax9/pull/13)) |
-| [leica/](zctorbuildsthing/leica/) | @zctorbuildsthing | Classic Color, Standard, Monochrom | An original homage to the Leica look, not derived from any Leica file ([#13](https://github.com/hoangphi01/novax9/pull/13)) |
+| [ricoh-street/](zctorbuildsthing/ricoh-street/) | @zctorbuildsthing | Kodak Chrome, Color Film, Royal Supra, Natural Negative, Xpro Teal | Approximates the Ricoh GR "Street Collection" recipes published by ricohrecipes.com ([#13](https://github.com/hoangphi01/luxix/pull/13)) |
+| [leica/](zctorbuildsthing/leica/) | @zctorbuildsthing | Classic Color, Standard, Monochrom | An original homage to the Leica look, not derived from any Leica file ([#13](https://github.com/hoangphi01/luxix/pull/13)) |
 
 Brand and film names describe the look being evoked. The sets are not affiliated with or endorsed by those companies.
 

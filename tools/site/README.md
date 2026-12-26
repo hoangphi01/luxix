@@ -1,6 +1,6 @@
-# tools/site - translation helpers for the NOVAX9 site
+# tools/site - translation helpers for the LUXIX site
 
-NOVAX9 own code (GPLv3 or later). The site keeps every language in one `window.I18N` dictionary per page
+LUXIX own code (GPLv3 or later). The site keeps every language in one `window.I18N` dictionary per page
 (see [docs/LOCALIZATION.md](../../docs/LOCALIZATION.md)). These scripts move that text out and back in for
 translators:
 

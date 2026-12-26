@@ -6,7 +6,7 @@ you should not use one until a fix passes the offline check.
 > **Note:** this HOWTO was written for the saved-photo bug, which is **fixed in 0.1.3**. It stays as the worked
 > walk-through of the method - toolchain, target, candidate fix, offline check, PR - because that method is the
 > same for any patch. For what is open now (the live-view geometry / display bugs), see the
-> [issue tracker](https://github.com/hoangphi01/novax9/issues).
+> [issue tracker](https://github.com/hoangphi01/luxix/issues).
 
 ## 0. Read the safety line first
 
@@ -32,7 +32,7 @@ cd code
 ```
 
 This should produce `payload/out/skeleton.elf` and `payload/out/skeleton.bin`. It builds the *empty* skeleton on purpose - if
-this compiles, your toolchain is good. It is not a working NOVAX9 payload (the film engine and the loader are
+this compiles, your toolchain is good. It is not a working LUXIX payload (the film engine and the loader are
 not here, by design).
 
 ## 3. Understand the target
