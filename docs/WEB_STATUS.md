@@ -40,6 +40,14 @@ Swept for 0.3.2 in every site language (en, vi, ja, zh, de, fr, it, ru, uk, es):
   changelog's 0.3.2 entry warns against Finder's "Replace" and names the greyed "needs newer LUXIX"; What LUXIX
   does has a 0.3.2 line (`d-l4c`); the install flow's card files include the `LUXIX` folder, and its editable
   diagram (`docs/install-flow.drawio`) says LUXIX; README and `docs/DEVELOPER.md` / `docs/OPEN-PROBLEMS.md` say 0.3.2.
+- Translating (2026-12-26): the .txt template is gone. Translators download one JSON file (`LUXIX-0.3.2-template.json`,
+  or `-ja` / `-zh-Hans` to improve), fill it in and send it back as it is with the Translation form (Language / Your
+  file / Anything we should know?). Contribute `#language-packs` (`ct-lang-*`), Language packs `#translate` (`lp-tr*`,
+  new), install `lg-av-more` (the first two packs came with 0.3.2; community packs get their own release), every
+  language.
+- Home showcase (2026-12-26, owner: one screen per row, the themes alternating): DETAIL Classic, FINE-TUNE Matcha Fuji,
+  the colour wheel Strawberry Light, FINE-TUNE from the quick switch DARK NIGHT (`v032/showcase/`); the stacked pictures
+  are removed.
 
 ## 0.3.2 pictures (2026-12-26)
 
