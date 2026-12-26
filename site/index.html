@@ -249,21 +249,30 @@
       </span>
     </div>
     <script>(function(){var r=document.getElementById('mix-ribbon');if(!r)return;try{if(localStorage.getItem('rbmix1')==='1')r.classList.add('rb-hidden');}catch(e){}var x=r.querySelector('.rr-x');if(x)x.addEventListener('click',function(){r.classList.add('rb-hidden');try{localStorage.setItem('rbmix1','1');}catch(e){}});})();</script>
+    <!-- 0.3.2 landing draft (2026-12-26): the hero is the layered theme picture (Classic on top; the designer's picture,
+         metadata stripped). The camera tour follows with its own title. -->
+    <section class="wrap" style="padding-top:36px">
+      <div class="tour-text">
+        <a class="tour-pill" href="#new032"><span data-i="st-pill"><b>New</b> 0.3.2 - LUXIX in your language, settings saved on the card</span></a>
+        <h1><span data-i="h1a">Film looks, </span><em data-i="h1b">live</em><span data-i="h1c">.</span></h1>
+        <p class="lead" data-i="st-lead">A free film-look mod for the LUMIX GX9 only: 96 film looks and your own LUTs, live in the viewfinder and in every JPEG. Take the card out and it is a stock GX9 again.</p>
+        <div class="cta"><span class="cta-go"><a class="button primary" href="get-started.html"><i data-lucide="rocket"></i><span data-i="cta2">Get started</span></a><span class="dl"><i data-lucide="download"></i><span data-i="st-dl">{DL} downloads</span></span></span><a class="button ghost" href="changelog.html#v032"><span data-i="st-new">What's new in 0.3.2</span></a></div>
+        <div class="cta" style="margin-top:0"><a class="button xmas-go" href="pages/christmas.html"><i data-lucide="gift"></i><span data-i="st-xmas">Christmas limited edition</span></a><a class="button primary" href="pages/theme.html"><i data-lucide="palette"></i><span data-i="st-themes">Explore themes</span></a></div>
+        <p class="tour-risk" data-i="st-risk">GX9 only. Installing flashes camera firmware - read the <a href='pages/safety.html'>safety notes</a> first.</p>
+      </div>
+      <figure class="shot yc" style="max-width:1072px;margin:26px auto 0"><picture><source type="image/webp" srcset="assets/img/v032/hero-layers.webp"><img src="assets/img/v032/hero-layers.png" width="2144" height="1440" fetchpriority="high" alt="The LUXIX HOME screen in six themes, stacked: Classic on top, then Christmas, DARK NIGHT, Strawberry Dark, Strawberry Light and Matcha Fuji" data-i-alt="alt-hero32"></picture></figure>
+    </section>
     <section class="tour" id="tour" aria-labelledby="tour-h2">
       <a class="skip" href="#gx9" data-i="st-skip">Skip the camera tour</a>
       <div class="stage" id="stage">
-        <div class="tour-text">
-          <a class="tour-pill" href="changelog.html#v031"><span data-i="st-pill"><b>New</b> 0.3.1 - film DETAIL, FINE-TUNE, a colour wheel for every look</span></a>
-          <h1><span data-i="h1a">Film looks, </span><em data-i="h1b">live</em><span data-i="h1c">.</span></h1>
-          <p class="lead" data-i="st-lead">A free film-look mod for the LUMIX GX9 only: 96 film looks and your own LUTs, live in the viewfinder and in every JPEG. Take the card out and it is a stock GX9 again.</p>
-          <div class="cta"><span class="cta-go"><a class="button primary" href="get-started.html"><i data-lucide="rocket"></i><span data-i="cta2">Get started</span></a><span class="dl"><i data-lucide="download"></i><span data-i="st-dl">{DL} downloads</span></span></span><a class="button ghost" href="changelog.html#v031"><span data-i="st-new">What's new in 0.3.1</span></a></div>
-          <div class="cta" style="margin-top:0"><a class="button xmas-go" href="pages/christmas.html"><i data-lucide="gift"></i><span data-i="st-xmas">Christmas limited edition</span></a><a class="button ghost" href="pages/theme.html"><i data-lucide="palette"></i><span data-i="st-themes">Explore themes</span></a></div>
-          <p class="tour-risk" data-i="st-risk">GX9 only. Installing flashes camera firmware - read the <a href='pages/safety.html'>safety notes</a> first.</p>
+        <div class="tour-text" aria-hidden="true">
+          <div class="kicker"><i data-lucide="camera"></i><span data-i="st-kick">How it works</span></div>
+          <h2 data-i="st-h2">A few buttons. That's all.</h2>
         </div>
         <div class="cam-wrap"><div class="cam-float">
           <div class="cam" id="cam">
             <div class="slab left"></div>
-            <img src="assets/img/v030/stage/gx9-creative.webp" data-s="creative" width="1200" height="698" fetchpriority="high" alt="A LUMIX GX9 from the back with LUXIX on its rear screen" data-i-alt="alt-1">
+            <img src="assets/img/v030/stage/gx9-creative.webp" data-s="creative" width="1200" height="698" alt="A LUMIX GX9 from the back with LUXIX on its rear screen" data-i-alt="alt-1">
             <img class="off" data-src="assets/img/v030/stage/gx9-home.webp" data-s="home" width="1200" height="698" alt="">
             <img class="off" data-src="assets/img/v030/stage/gx9-custluts.webp" data-s="custluts" width="1200" height="698" alt="">
             <img class="off" data-src="assets/img/v030/stage/gx9-homebar.webp" data-s="homebar" width="1200" height="698" alt="">
@@ -290,12 +299,8 @@
     </section>
     <section class="tour-static wrap">
       <div class="tour-text">
-        <a class="tour-pill" href="changelog.html#v031"><span data-i="st-pill"><b>New</b> 0.3.1 - film DETAIL, FINE-TUNE, a colour wheel for every look</span></a>
-        <h1><span data-i="h1a">Film looks, </span><em data-i="h1b">live</em><span data-i="h1c">.</span></h1>
-        <p class="lead" data-i="st-lead">A free film-look mod for the LUMIX GX9 only: 96 film looks and your own LUTs, live in the viewfinder and in every JPEG. Take the card out and it is a stock GX9 again.</p>
-        <div class="cta"><span class="cta-go"><a class="button primary" href="get-started.html"><i data-lucide="rocket"></i><span data-i="cta2">Get started</span></a><span class="dl"><i data-lucide="download"></i><span data-i="st-dl">{DL} downloads</span></span></span><a class="button ghost" href="changelog.html#v031"><span data-i="st-new">What's new in 0.3.1</span></a></div>
-        <div class="cta" style="margin-top:0"><a class="button xmas-go" href="pages/christmas.html"><i data-lucide="gift"></i><span data-i="st-xmas">Christmas limited edition</span></a><a class="button ghost" href="pages/theme.html"><i data-lucide="palette"></i><span data-i="st-themes">Explore themes</span></a></div>
-        <p class="tour-risk" data-i="st-risk">GX9 only. Installing flashes camera firmware - read the <a href='pages/safety.html'>safety notes</a> first.</p>
+        <div class="kicker"><i data-lucide="camera"></i><span data-i="st-kick">How it works</span></div>
+        <h2 data-i="st-h2">A few buttons. That's all.</h2>
       </div>
       <figure class="cam-flat"><div class="cam-box"><img src="assets/img/v030/stage/gx9-creative.webp" width="1200" height="698" alt="A LUMIX GX9 from the back, the LUXIX film menu on its screen" data-i-alt="alt-2"><span class="num" aria-hidden="true" style="left:84.4%;top:88.9%">1</span><span class="num" aria-hidden="true" style="left:87.7%;top:31.5%">2</span><span class="num" aria-hidden="true" style="left:75.0%;top:4.5%">3</span><span class="num" aria-hidden="true" style="left:71.7%;top:26.6%">4</span></div>
         <figcaption class="small" data-i="cap-creative">FILMS - the CREATIVE tab</figcaption></figure>
@@ -312,6 +317,20 @@
         <div class="yc-grid">
           <figure class="shot yc"><img src="assets/img/v030/stage/real-front.webp" width="1200" height="768" loading="lazy" decoding="async" alt="A silver LUMIX GX9 from the front with a small manual lens" data-i-alt="alt-3"><figcaption data-i="yc-f">Front - the flat top, the LUMIX logo, and the mode dial stacked on the exposure dial above the grip.</figcaption></figure>
           <figure class="shot yc"><img src="assets/img/v030/stage/real-back.webp" width="1200" height="708" loading="lazy" decoding="async" alt="The same GX9 from the back, LUXIX showing the CREATIVE film tab on its rear screen" data-i-alt="alt-4"><figcaption data-i="yc-b">Back - LUXIX on the rear screen, photographed on the maintainer's GX9.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="new032">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="sparkles"></i><span data-i="n32-kick">New in 0.3.2</span></div>
+        <h2 data-i="n32-h2">Your language. Your settings, kept.</h2>
+        <p class="lead narrow" data-i="n32-lead">LUXIX 0.3.2 speaks more languages, keeps your settings on the card and brings a new theme.</p>
+        <div class="grid two">
+          <div class="card"><div class="ic"><i data-lucide="languages"></i></div><h3 data-i="n32-1h">In your language</h3><p data-i="n32-1p">Vietnamese and English are built in. Japanese and Simplified Chinese are language packs that you copy to the card - <a href='pages/languages.html'>download a pack</a>.</p></div>
+          <div class="card"><div class="ic"><i data-lucide="save"></i></div><h3 data-i="n32-2h">Settings saved on the card</h3><p data-i="n32-2p">Your favourites, recipes, the film in use and your language are saved on the card, so they are still there after you take the battery out.</p></div>
+          <div class="card"><div class="ic"><i data-lucide="film"></i></div><h3 data-i="n32-3h">Films by brand</h3><p data-i="n32-3p">SETTINGS -> Brands: pick one brand and FILMS shows only its films. All brands shows every film again.</p></div>
+          <div class="card"><div class="ic"><i data-lucide="palette"></i></div><h3 data-i="n32-4h">Themes</h3><p data-i="n32-4p">Classic, plus Christmas, DARK NIGHT, Strawberry Dark, Strawberry Light and the new Matcha Fuji - <a href='pages/theme.html'>see the themes</a>.</p></div>
         </div>
       </div>
     </section>
@@ -526,9 +545,9 @@
         "meta-title":"LUXIX - The First Custom Firmware for the Panasonic LUMIX GX9", "meta-desc":"LUXIX is the first working custom firmware for the Panasonic LUMIX GX9: film looks and a film menu live in the viewfinder. Free and open source. GX9 only.", "alt-19":"Four saved JPEGs of the same scene, a lucky-cat figurine on a wooden floor, graded in the camera by LUXIX: Ultramax 400, Gold 200, Classic Negative and BW400CN", "alt-20":"A Christmas-market window with an advent wreath, green candles and a fabric advent calendar, shot on a LUMIX GX9 with the LUXIX Classic Negative look", "alt-21":"A red glitter bauble on a fir branch in front of out-of-focus market lights, shot on a LUMIX GX9 with the LUXIX Classic Negative look", "alt-22":"A lit lantern and Christmas baubles over the painted sign of a wooden market stall at night, shot on a LUMIX GX9 with the LUXIX Classic Negative look", "alt-18":"LUXIX live view on a real LUMIX GX9 with the Portra 800 film chip applied", "alt-17":"NOVAX9 0.2.0 HOME screen on a real LUMIX GX9: the active look at the top and six tiles - Films, Favorites, Custom LUTs, Recipes, Settings, About", "alt-16":"The previous NOVAX9 0.1.x film menu on a real LUMIX GX9: a list-style COLOUR tab with Kodak Portra stocks", "alt-15":"NOVAX9 0.2.0 FILMS shelf on the rear screen of a real LUMIX GX9: COLOUR tab, a grid of Kodak and Fujifilm film boxes", "alt-14":"The FILMS screen as drawn for the electronic viewfinder (16:9)", "alt-13":"The ABOUT screen, under SETTINGS: version, camera firmware, film pack, custom LUTs, credits and support", "alt-12":"The SETTINGS list: status chip, quick switch, language, reset and About NOVAX9", "alt-11":"The RECIPES list: two recipes with swatches and NEW RECIPE", "alt-10":"The FILMS screen: COLOUR tab with a grid of Kodak film boxes", "alt-9":"The live-view chip CLASSIC NEG over a red glitter bauble on a Christmas tree", "alt-8":"FINE-TUNE opened from the quick switch, LIVE VIEW > FINE-TUNE, Contrast at +2", "alt-7":"FINE-TUNE page 2: a colour wheel of twelve hues, ORANGE at +3, Pairs with AZURE", "alt-6":"The FINE-TUNE screen: Strength 80 % and Contrast, Highlight, Shadow and Saturation, each from -5 to +5", "alt-5":"The film DETAIL screen for PORTRA 160NC: the tone curve against Standard, 24 colour patches and the grain, colour, punch and warmth bars", "alt-4":"The same GX9 from the back, LUXIX showing the CREATIVE film tab on its rear screen", "alt-3":"A silver LUMIX GX9 from the front with a small manual lens", "alt-2":"A LUMIX GX9 from the back, the LUXIX film menu on its screen", "alt-1":"A LUMIX GX9 from the back with LUXIX on its rear screen", "aria-next":"Next", "aria-prev":"Previous", "aria-more":"And more on the camera", "aria-dismiss":"Dismiss",
         "og-title":"LUXIX - The First Custom Firmware for the Panasonic LUMIX GX9", "og-desc":"The first working custom firmware for the Panasonic LUMIX GX9: film looks and a film menu live in the viewfinder. Free and open source.",
       "st-skip":"Skip the camera tour",
-      "st-pill":"<b>New</b> 0.3.1 - film DETAIL, FINE-TUNE, a colour wheel for every look",
+      "st-pill":"<b>New</b> 0.3.2 - LUXIX in your language, settings saved on the card",
       "st-lead":"A free film-look mod for the LUMIX GX9 only: 96 film looks and your own LUTs, live in the viewfinder and in every JPEG. Take the card out and it is a stock GX9 again.",
-      "st-new":"What's new in 0.3.1",
+      "st-new":"What's new in 0.3.2",
       "st-xmas":"Christmas limited edition",
       "st-themes":"Explore themes",
       "st-risk":"GX9 only. Installing flashes camera firmware - read the <a href='pages/safety.html'>safety notes</a> first.", "st-dl":"{DL} downloads",
@@ -646,14 +665,26 @@
       "sv6t":"Tested before it reaches you",
       "sv6p":"109 automated checks of the real code on every build, then a real GX9 before release. 0.2.3 stays the stable fallback.",
       "road-line-r2":"What comes next - the camera's menus in more languages, and more: see the <a href='changelog.html#next'>changelog</a> and the <a href='https://github.com/hoangphi01/luxix'>project</a>.",
+      "alt-hero32":"The LUXIX HOME screen in six themes, stacked: Classic on top, then Christmas, DARK NIGHT, Strawberry Dark, Strawberry Light and Matcha Fuji",
+      "n32-kick":"New in 0.3.2",
+      "n32-h2":"Your language. Your settings, kept.",
+      "n32-lead":"LUXIX 0.3.2 speaks more languages, keeps your settings on the card and brings a new theme.",
+      "n32-1h":"In your language",
+      "n32-1p":"Vietnamese and English are built in. Japanese and Simplified Chinese are language packs that you copy to the card - <a href='pages/languages.html'>download a pack</a>.",
+      "n32-2h":"Settings saved on the card",
+      "n32-2p":"Your favourites, recipes, the film in use and your language are saved on the card, so they are still there after you take the battery out.",
+      "n32-3h":"Films by brand",
+      "n32-3p":"SETTINGS -> Brands: pick one brand and FILMS shows only its films. All brands shows every film again.",
+      "n32-4h":"Themes",
+      "n32-4p":"Classic, plus Christmas, DARK NIGHT, Strawberry Dark, Strawberry Light and the new Matcha Fuji - <a href='pages/theme.html'>see the themes</a>."
     },
     vi: {
       "meta-title":"LUXIX - Custom firmware đầu tiên cho Panasonic LUMIX GX9",
       "meta-desc":"LUXIX là custom firmware đầu tiên chạy được trên Panasonic LUMIX GX9: look phim và menu phim ngay trong khung ngắm. Miễn phí, mã nguồn mở. Chỉ dành cho GX9.",
       "st-skip":"Bỏ qua phần giới thiệu máy",
-      "st-pill":"<b>Mới</b> 0.3.1 - DETAIL cho phim, FINE-TUNE, bánh xe màu cho mọi look",
+      "st-pill":"<b>Mới</b> 0.3.2 - LUXIX bằng ngôn ngữ của bạn, cài đặt được lưu trên thẻ",
       "st-lead":"Mod màu phim miễn phí, chỉ dành cho LUMIX GX9: 96 màu phim và LUT của riêng bạn, thấy ngay trong khung ngắm và trong mọi ảnh JPEG. Rút thẻ ra là máy về nguyên bản.",
-      "st-new":"Có gì mới ở 0.3.1",
+      "st-new":"Có gì mới ở 0.3.2",
       "st-xmas":"Phiên bản giới hạn Giáng sinh",
       "st-themes":"Khám phá theme",
       "st-risk":"Chỉ dành cho GX9. Cài đặt sẽ flash firmware của máy - hãy đọc <a href='pages/safety.html'>ghi chú an toàn</a> trước.", "st-dl":"{DL} lượt tải",
@@ -792,7 +823,19 @@
       "aria-more":"Và còn nữa trên máy",
       "aria-dismiss":"Đóng",
       "og-title":"LUXIX - Custom firmware đầu tiên cho Panasonic LUMIX GX9",
-      "og-desc":"Custom firmware đầu tiên chạy được trên Panasonic LUMIX GX9: look phim và menu phim ngay trong khung ngắm. Miễn phí, mã nguồn mở."
+      "og-desc":"Custom firmware đầu tiên chạy được trên Panasonic LUMIX GX9: look phim và menu phim ngay trong khung ngắm. Miễn phí, mã nguồn mở.",
+      "alt-hero32":"Màn hình HOME của LUXIX trong sáu theme, xếp chồng lên nhau: Classic ở trên cùng, rồi đến Giáng sinh, DARK NIGHT, Strawberry Dark, Strawberry Light và Matcha Fuji",
+      "n32-kick":"Mới ở 0.3.2",
+      "n32-h2":"Ngôn ngữ của bạn. Cài đặt của bạn, được giữ nguyên.",
+      "n32-lead":"LUXIX 0.3.2 nói được nhiều ngôn ngữ hơn, giữ cài đặt của bạn trên thẻ và mang đến một theme mới.",
+      "n32-1h":"Bằng ngôn ngữ của bạn",
+      "n32-1p":"Tiếng Việt và tiếng Anh có sẵn. Tiếng Nhật và tiếng Trung giản thể là các gói ngôn ngữ bạn chép vào thẻ - <a href='pages/languages.html'>tải gói ngôn ngữ</a>.",
+      "n32-2h":"Cài đặt được lưu trên thẻ",
+      "n32-2p":"Danh sách Yêu thích, recipe, phim đang dùng và ngôn ngữ của bạn được lưu trên thẻ, nên vẫn còn nguyên sau khi bạn tháo pin.",
+      "n32-3h":"Phim theo hãng",
+      "n32-3p":"SETTINGS -> Brands: chọn một hãng, FILMS sẽ chỉ hiện phim của hãng đó. Chọn All brands để hiện lại mọi phim.",
+      "n32-4h":"Theme",
+      "n32-4p":"Classic, thêm Giáng sinh, DARK NIGHT, Strawberry Dark, Strawberry Light và theme mới Matcha Fuji - <a href='pages/theme.html'>xem các theme</a>."
     },
     de: {
       "meta-title":"LUXIX - Die erste Custom-Firmware für die Panasonic LUMIX GX9",
@@ -800,9 +843,9 @@
       "og-title":"LUXIX - Die erste Custom-Firmware für die Panasonic LUMIX GX9",
       "og-desc":"Die erste funktionierende Custom-Firmware für die Panasonic LUMIX GX9: Filmlooks und ein Filmmenü live im Sucher. Kostenlos und Open Source.",
       "st-skip":"Kamera-Rundgang überspringen",
-      "st-pill":"<b>Neu</b> 0.3.1 - Film-DETAIL, FINE-TUNE, ein Farbrad für jeden Look",
+      "st-pill":"<b>Neu</b> 0.3.2 - LUXIX in Ihrer Sprache, Einstellungen auf der Karte gespeichert",
       "st-lead":"Ein kostenloser Filmlook-Mod nur für die LUMIX GX9: 96 Filmlooks und Ihre eigenen LUTs, live im Sucher und in jedem JPEG. Nehmen Sie die Karte heraus, und sie ist wieder eine originale GX9.",
-      "st-new":"Neu in 0.3.1",
+      "st-new":"Neu in 0.3.2",
       "st-xmas":"Limitierte Weihnachtsedition",
       "st-themes":"Themes entdecken",
       "st-risk":"Nur für die GX9. Bei der Installation wird Kamera-Firmware geflasht: Lesen Sie zuerst die <a href='pages/safety.html'>Sicherheitshinweise</a>.", "st-dl":"{DL} Downloads",
@@ -939,7 +982,19 @@
       "aria-next":"Weiter",
       "aria-prev":"Zurück",
       "aria-more":"Und mehr auf der Kamera",
-      "aria-dismiss":"Ausblenden"
+      "aria-dismiss":"Ausblenden",
+      "alt-hero32":"Der HOME-Bildschirm von LUXIX in sechs Themes, übereinander gestapelt: Classic oben, dann Weihnachten, DARK NIGHT, Strawberry Dark, Strawberry Light und Matcha Fuji",
+      "n32-kick":"Neu in 0.3.2",
+      "n32-h2":"Ihre Sprache. Ihre Einstellungen bleiben.",
+      "n32-lead":"LUXIX 0.3.2 spricht mehr Sprachen, speichert Ihre Einstellungen auf der Karte und bringt ein neues Theme.",
+      "n32-1h":"In Ihrer Sprache",
+      "n32-1p":"Vietnamesisch und Englisch sind integriert. Japanisch und vereinfachtes Chinesisch sind Sprachpakete, die Sie auf die Karte kopieren - <a href='pages/languages.html'>ein Paket herunterladen</a>.",
+      "n32-2h":"Einstellungen auf der Karte gespeichert",
+      "n32-2p":"Ihre Favoriten, Rezepte, der aktive Film und Ihre Sprache werden auf der Karte gespeichert und sind so auch nach dem Herausnehmen des Akkus noch da.",
+      "n32-3h":"Filme nach Marke",
+      "n32-3p":"SETTINGS -> Brands: Wählen Sie eine Marke, und FILMS zeigt nur deren Filme. All brands zeigt wieder alle Filme.",
+      "n32-4h":"Themes",
+      "n32-4p":"Classic sowie Weihnachten, DARK NIGHT, Strawberry Dark, Strawberry Light und das neue Matcha Fuji - <a href='pages/theme.html'>Themes ansehen</a>."
     },
     zh: {
       "meta-title":"LUXIX：首个适用于松下 LUMIX GX9 的自定义固件",
@@ -947,9 +1002,9 @@
       "og-title":"LUXIX：首个适用于松下 LUMIX GX9 的自定义固件",
       "og-desc":"首个可实际运行的松下 LUMIX GX9 自定义固件：胶片风格与胶卷菜单直接在取景器中实时呈现。开源、免费。",
       "st-skip":"跳过相机导览",
-      "st-pill":"<b>新</b> 0.3.1：胶卷 DETAIL、FINE-TUNE、每种风格都有色轮",
+      "st-pill":"<b>新</b> 0.3.2：LUXIX 支持您的语言，设置保存在卡上",
       "st-lead":"一款免费的胶片风格 MOD（从 SD 卡加载的扩展），仅适用于 LUMIX GX9：96 种胶片风格和您自己的 LUT，在取景器中实时呈现，并写入每一张 JPEG。取出 SD 卡，它就又是一台原厂 GX9。",
-      "st-new":"0.3.1 新功能",
+      "st-new":"0.3.2 新功能",
       "st-xmas":"圣诞限定版",
       "st-themes":"探索主题",
       "st-risk":"仅限 GX9。安装时需要刷写相机固件，请先阅读<a href='pages/safety.html'>安全须知</a>。", "st-dl":"{DL} 次下载",
@@ -1086,7 +1141,19 @@
       "aria-next":"下一张",
       "aria-prev":"上一张",
       "aria-more":"相机上还有更多",
-      "aria-dismiss":"关闭"
+      "aria-dismiss":"关闭",
+      "alt-hero32":"六种主题下的 LUXIX HOME 界面叠放在一起：最上面是 Classic，然后是圣诞、DARK NIGHT、Strawberry Dark、Strawberry Light 和 Matcha Fuji",
+      "n32-kick":"0.3.2 新功能",
+      "n32-h2":"您的语言。您的设置，妥善保留。",
+      "n32-lead":"LUXIX 0.3.2 支持更多语言，会把您的设置保存在卡上，还带来一款新主题。",
+      "n32-1h":"以您的语言显示",
+      "n32-1p":"越南语和英语为内置语言。日语和简体中文是需要复制到卡上的语言包：<a href='pages/languages.html'>下载语言包</a>。",
+      "n32-2h":"设置保存在卡上",
+      "n32-2p":"您的收藏、配方、正在使用的胶卷和所选语言都会保存在卡上，取出电池后依然保留。",
+      "n32-3h":"按品牌筛选胶卷",
+      "n32-3p":"SETTINGS -> Brands：选择一个品牌后，FILMS 只显示该品牌的胶卷。选择 All brands 则重新显示全部胶卷。",
+      "n32-4h":"主题",
+      "n32-4p":"Classic，以及圣诞、DARK NIGHT、Strawberry Dark、Strawberry Light 和全新的 Matcha Fuji：<a href='pages/theme.html'>查看主题</a>。"
     },
     ja: {
       "meta-title":"LUXIX：LUMIX GX9／GX7MK3初のカスタムファームウェア",
@@ -1094,9 +1161,9 @@
       "og-title":"LUXIX：パナソニックLUMIX GX9初のカスタムファームウェア",
       "og-desc":"パナソニックLUMIX GX9初のカスタムファームウェア。フィルムルックとフィルムメニューがファインダーでリアルタイムに動きます。オープンソース・無料。",
       "st-skip":"カメラ紹介をスキップ",
-      "st-pill":"<b>新機能</b> 0.3.1：フィルムのDETAIL、FINE-TUNE、すべてのルックにカラーホイール",
+      "st-pill":"<b>新機能</b> 0.3.2：お使いの言語でLUXIXを表示、設定はカードに保存",
       "st-lead":"LUMIX GX9（日本名 DC-GX7MK3）専用の、無料のフィルムルックMOD（SDカードから読み込む拡張）です。96種類のフィルムルックと自分のLUTを、ファインダーでリアルタイムに確認でき、すべてのJPEGにも反映されます。カードを抜けば、純正状態のGX9に戻ります。",
-      "st-new":"0.3.1の新機能",
+      "st-new":"0.3.2の新機能",
       "st-xmas":"クリスマス限定版",
       "st-themes":"テーマを見る",
       "st-risk":"GX9専用です。インストールではカメラのファームウェアを書き換えます。必ず先に<a href='pages/safety.html'>安全上のご注意</a>をお読みください。", "st-dl":"{DL} 回ダウンロード",
@@ -1233,7 +1300,19 @@
       "aria-next":"次へ",
       "aria-prev":"前へ",
       "aria-more":"カメラでできるその他の機能",
-      "aria-dismiss":"閉じる"
+      "aria-dismiss":"閉じる",
+      "alt-hero32":"6つのテーマで表示したLUXIXのHOME画面を重ねたもの：いちばん上がClassic、続いてクリスマス、DARK NIGHT、Strawberry Dark、Strawberry Light、Matcha Fuji",
+      "n32-kick":"0.3.2の新機能",
+      "n32-h2":"お使いの言語で。設定も、そのままに。",
+      "n32-lead":"LUXIX 0.3.2では対応する言語が増え、設定がカードに保存されるようになり、新しいテーマも加わりました。",
+      "n32-1h":"お使いの言語で表示",
+      "n32-1p":"ベトナム語と英語は内蔵されています。日本語と簡体字中国語は、カードにコピーして使う言語パックです。<a href='pages/languages.html'>パックをダウンロード</a>できます。",
+      "n32-2h":"設定をカードに保存",
+      "n32-2p":"お気に入り、レシピ、使用中のフィルム、選んだ言語はカードに保存されるので、バッテリーを抜いたあともそのまま残ります。",
+      "n32-3h":"ブランド別のフィルム",
+      "n32-3p":"SETTINGS → Brands：ブランドを1つ選ぶと、FILMSにはそのブランドのフィルムだけが表示されます。All brandsを選ぶと、またすべてのフィルムが表示されます。",
+      "n32-4h":"テーマ",
+      "n32-4p":"Classicのほか、クリスマス、DARK NIGHT、Strawberry Dark、Strawberry Light、そして新しいMatcha Fujiがあります。<a href='pages/theme.html'>テーマ一覧はこちら</a>。"
     },
     fr: {
       "meta-title":"LUXIX - le premier firmware personnalisé du Panasonic LUMIX GX9",
@@ -1264,9 +1343,9 @@
       "og-title":"LUXIX - le premier firmware personnalisé du Panasonic LUMIX GX9",
       "og-desc":"Le premier firmware personnalisé fonctionnel du Panasonic LUMIX GX9 : rendus argentiques et menu pellicule en direct dans le viseur. Gratuit et open source.",
       "st-skip":"Passer la visite de l'appareil",
-      "st-pill":"<b>Nouveau</b> 0.3.1 - DETAIL des pellicules, FINE-TUNE, une roue chromatique pour chaque rendu",
+      "st-pill":"<b>Nouveau</b> 0.3.2 - LUXIX dans votre langue, réglages enregistrés sur la carte",
       "st-lead":"Un mod gratuit de rendus argentiques pour le LUMIX GX9 uniquement : 96 rendus argentiques et vos propres LUT, en direct dans le viseur et dans chaque JPEG. Retirez la carte et vous retrouvez un GX9 d'origine.",
-      "st-new":"Les nouveautés de la 0.3.1",
+      "st-new":"Les nouveautés de la 0.3.2",
       "st-xmas":"Édition limitée de Noël",
       "st-themes":"Découvrir les thèmes",
       "st-risk":"GX9 uniquement. L'installation flashe le firmware de l'appareil - lisez d'abord les <a href='pages/safety.html'>consignes de sécurité</a>.", "st-dl":"{DL} téléchargements",
@@ -1381,7 +1460,19 @@
       "sv5t":"Pas touche aux parties risquées de l'affichage",
       "sv5p":"Les parties du système d'affichage qui peuvent faire planter l'appareil ne sont jamais écrites - un contrôle du simulateur l'impose. Avec un câble HDMI branché, LUXIX se fait oublier.",
       "sv6t":"Testé avant de vous parvenir",
-      "sv6p":"109 vérifications automatiques du vrai code à chaque compilation, puis un vrai GX9 avant la publication. La 0.2.3 reste la version de repli stable.", "road-line-r2":"La suite - les menus de l'appareil dans d'autres langues, et plus encore : voir le <a href='changelog.html#next'>journal des modifications</a> et le <a href='https://github.com/hoangphi01/luxix'>projet</a>."
+      "sv6p":"109 vérifications automatiques du vrai code à chaque compilation, puis un vrai GX9 avant la publication. La 0.2.3 reste la version de repli stable.", "road-line-r2":"La suite - les menus de l'appareil dans d'autres langues, et plus encore : voir le <a href='changelog.html#next'>journal des modifications</a> et le <a href='https://github.com/hoangphi01/luxix'>projet</a>.",
+      "alt-hero32":"Six écrans HOME de LUXIX empilés, un par thème : Classic en haut, puis Noël, DARK NIGHT, Strawberry Dark, Strawberry Light et Matcha Fuji",
+      "n32-kick":"Nouveau dans la 0.3.2",
+      "n32-h2":"Votre langue. Vos réglages, conservés.",
+      "n32-lead":"LUXIX 0.3.2 parle plus de langues, conserve vos réglages sur la carte et propose un nouveau thème.",
+      "n32-1h":"Dans votre langue",
+      "n32-1p":"Le vietnamien et l'anglais sont intégrés. Le japonais et le chinois simplifié sont des packs de langue que vous copiez sur la carte - <a href='pages/languages.html'>télécharger un pack</a>.",
+      "n32-2h":"Réglages enregistrés sur la carte",
+      "n32-2p":"Vos favoris, vos recettes, la pellicule utilisée et votre langue sont enregistrés sur la carte : ils sont donc toujours là après un retrait de la batterie.",
+      "n32-3h":"Pellicules par marque",
+      "n32-3p":"SETTINGS -> Brands : choisissez une marque, et FILMS n'affiche que ses pellicules. All brands affiche de nouveau toutes les pellicules.",
+      "n32-4h":"Thèmes",
+      "n32-4p":"Classic, ainsi que Noël, DARK NIGHT, Strawberry Dark, Strawberry Light et le nouveau Matcha Fuji - <a href='pages/theme.html'>voir les thèmes</a>."
     },
     it: {
       "meta-title":"LUXIX - Il primo firmware personalizzato per la LUMIX GX9",
@@ -1412,9 +1503,9 @@
       "og-title":"LUXIX - Il primo firmware personalizzato per la LUMIX GX9",
       "og-desc":"Il primo firmware personalizzato funzionante per la Panasonic LUMIX GX9: look pellicola e un menu pellicole dal vivo nel mirino. Gratuito e open source.",
       "st-skip":"Salta il giro della fotocamera",
-      "st-pill":"<b>Novità</b> 0.3.1 - DETAIL delle pellicole, FINE-TUNE, una ruota dei colori per ogni look",
+      "st-pill":"<b>Novità</b> 0.3.2 - LUXIX nella tua lingua, impostazioni salvate sulla scheda",
       "st-lead":"Una mod gratuita di look pellicola solo per la LUMIX GX9: 96 look pellicola e le tue LUT, dal vivo nel mirino e in ogni JPEG. Togli la scheda ed è di nuovo una GX9 di serie.",
-      "st-new":"Le novità della 0.3.1",
+      "st-new":"Le novità della 0.3.2",
       "st-xmas":"Edizione limitata di Natale",
       "st-themes":"Scopri i temi",
       "st-risk":"Solo GX9. L'installazione scrive il firmware della fotocamera: leggi prima le <a href='pages/safety.html'>note sulla sicurezza</a>.", "st-dl":"{DL} download",
@@ -1529,7 +1620,19 @@
       "sv5t":"Giù le mani dalle parti rischiose del display",
       "sv5p":"Le parti del sistema di visualizzazione che possono mandare in crash la fotocamera non vengono mai scritte: un controllo del simulatore lo impone. Con l'HDMI collegato, LUXIX si fa da parte.",
       "sv6t":"Testato prima che arrivi a te",
-      "sv6p":"109 controlli automatici del codice reale a ogni build, poi una vera GX9 prima del rilascio. La 0.2.3 resta la versione stabile di riserva.", "road-line-r2":"Cosa arriva dopo - i menu della fotocamera in più lingue, e altro ancora: vedi il <a href='changelog.html#next'>registro modifiche</a> e il <a href='https://github.com/hoangphi01/luxix'>progetto</a>."
+      "sv6p":"109 controlli automatici del codice reale a ogni build, poi una vera GX9 prima del rilascio. La 0.2.3 resta la versione stabile di riserva.", "road-line-r2":"Cosa arriva dopo - i menu della fotocamera in più lingue, e altro ancora: vedi il <a href='changelog.html#next'>registro modifiche</a> e il <a href='https://github.com/hoangphi01/luxix'>progetto</a>.",
+      "alt-hero32":"Sei schermate HOME di LUXIX impilate, una per tema: Classic in cima, poi Natale, DARK NIGHT, Strawberry Dark, Strawberry Light e Matcha Fuji",
+      "n32-kick":"Novità della 0.3.2",
+      "n32-h2":"La tua lingua. Le tue impostazioni, conservate.",
+      "n32-lead":"LUXIX 0.3.2 parla più lingue, conserva le tue impostazioni sulla scheda e aggiunge un nuovo tema.",
+      "n32-1h":"Nella tua lingua",
+      "n32-1p":"Il vietnamita e l'inglese sono integrati. Il giapponese e il cinese semplificato sono pacchetti lingua che copi sulla scheda - <a href='pages/languages.html'>scarica un pacchetto</a>.",
+      "n32-2h":"Impostazioni salvate sulla scheda",
+      "n32-2p":"I tuoi preferiti, le ricette, la pellicola in uso e la tua lingua vengono salvati sulla scheda, quindi restano anche dopo che hai tolto la batteria.",
+      "n32-3h":"Pellicole per marca",
+      "n32-3p":"SETTINGS -> Brands: scegli una marca e FILMS mostra solo le sue pellicole. All brands mostra di nuovo tutte le pellicole.",
+      "n32-4h":"Temi",
+      "n32-4p":"Classic, oltre a Natale, DARK NIGHT, Strawberry Dark, Strawberry Light e il nuovo Matcha Fuji - <a href='pages/theme.html'>guarda i temi</a>."
     },
     ru: {
       "meta-title":"LUXIX - первая кастомная прошивка для Panasonic LUMIX GX9",
@@ -1560,9 +1663,9 @@
       "og-title":"LUXIX - первая кастомная прошивка для Panasonic LUMIX GX9",
       "og-desc":"Первая рабочая кастомная прошивка для Panasonic LUMIX GX9: плёночные стили и меню плёнок прямо в видоискателе. Бесплатно, открытый исходный код.",
       "st-skip":"Пропустить обзор камеры",
-      "st-pill":"<b>Новое</b> 0.3.1 - DETAIL плёнок, FINE-TUNE, цветовое колесо для каждого стиля",
+      "st-pill":"<b>Новое</b> 0.3.2 - LUXIX на вашем языке, настройки сохраняются на карте",
       "st-lead":"Бесплатный плёночный мод только для LUMIX GX9: 96 плёночных стилей и ваши собственные LUT - прямо в видоискателе и в каждом JPEG. Выньте карту, и это снова заводская GX9.",
-      "st-new":"Что нового в 0.3.1",
+      "st-new":"Что нового в 0.3.2",
       "st-xmas":"Ограниченная серия к Рождеству",
       "st-themes":"Смотреть темы",
       "st-risk":"Только GX9. При установке перепрошивается камера - сначала прочитайте <a href='pages/safety.html'>правила безопасности</a>.", "st-dl":"Загрузок: {DL}",
@@ -1677,7 +1780,19 @@
       "sv5t":"Рискованные части дисплея не трогаем",
       "sv5p":"В части системы отображения, которые могут вызвать сбой камеры, никогда ничего не записывается - это обеспечивает проверка в симуляторе. Когда подключён HDMI, LUXIX не вмешивается.",
       "sv6t":"Проверено, прежде чем попасть к вам",
-      "sv6p":"109 автоматических проверок реального кода при каждой сборке, затем проверка на настоящей GX9 перед релизом. 0.2.3 остаётся стабильным запасным вариантом.", "road-line-r2":"Что дальше - меню камеры на других языках и многое другое: смотрите <a href='changelog.html#next'>журнал изменений</a> и <a href='https://github.com/hoangphi01/luxix'>проект</a>."
+      "sv6p":"109 автоматических проверок реального кода при каждой сборке, затем проверка на настоящей GX9 перед релизом. 0.2.3 остаётся стабильным запасным вариантом.", "road-line-r2":"Что дальше - меню камеры на других языках и многое другое: смотрите <a href='changelog.html#next'>журнал изменений</a> и <a href='https://github.com/hoangphi01/luxix'>проект</a>.",
+      "alt-hero32":"Экран HOME LUXIX в шести темах, стопкой: сверху Classic, затем Рождественская, DARK NIGHT, Strawberry Dark, Strawberry Light и Matcha Fuji",
+      "n32-kick":"Новое в 0.3.2",
+      "n32-h2":"Ваш язык. Ваши настройки - в сохранности.",
+      "n32-lead":"LUXIX 0.3.2 говорит на большем числе языков, хранит ваши настройки на карте и добавляет новую тему.",
+      "n32-1h":"На вашем языке",
+      "n32-1p":"Вьетнамский и английский встроены. Японский и упрощённый китайский поставляются как языковые пакеты, которые вы копируете на карту - <a href='pages/languages.html'>скачать пакет</a>.",
+      "n32-2h":"Настройки сохраняются на карте",
+      "n32-2p":"Ваше избранное, рецепты, текущая плёнка и язык сохраняются на карте, поэтому остаются на месте и после того, как вы вынете аккумулятор.",
+      "n32-3h":"Плёнки по брендам",
+      "n32-3p":"SETTINGS -> Brands: выберите один бренд, и FILMS будет показывать только его плёнки. All brands снова показывает все плёнки.",
+      "n32-4h":"Темы",
+      "n32-4p":"Classic, а также Рождественская, DARK NIGHT, Strawberry Dark, Strawberry Light и новая Matcha Fuji - <a href='pages/theme.html'>смотреть темы</a>."
     },
     uk: {
       "meta-title":"LUXIX - перша кастомна прошивка для Panasonic LUMIX GX9",
@@ -1708,9 +1823,9 @@
       "og-title":"LUXIX - перша кастомна прошивка для Panasonic LUMIX GX9",
       "og-desc":"Перша робоча кастомна прошивка для Panasonic LUMIX GX9: плівкові стилі та меню плівок наживо у видошукачі. Безкоштовно, відкритий вихідний код.",
       "st-skip":"Пропустити огляд камери",
-      "st-pill":"<b>Нове</b> 0.3.1 - DETAIL плівок, FINE-TUNE, коло кольорів для кожного стилю",
+      "st-pill":"<b>Нове</b> 0.3.2 - LUXIX вашою мовою, налаштування зберігаються на карті",
       "st-lead":"Безкоштовний мод плівкових стилів лише для LUMIX GX9: 96 плівкових стилів і ваші власні LUT, наживо у видошукачі та в кожному JPEG. Вийміть карту - і це знову заводська GX9.",
-      "st-new":"Що нового в 0.3.1",
+      "st-new":"Що нового в 0.3.2",
       "st-xmas":"Лімітована різдвяна версія",
       "st-themes":"Переглянути теми",
       "st-risk":"Лише GX9. Встановлення перепрошиває камеру - спершу прочитайте <a href='pages/safety.html'>примітки щодо безпеки</a>.", "st-dl":"Завантажень: {DL}",
@@ -1825,7 +1940,19 @@
       "sv5t":"Ризиковані частини дисплея не чіпаємо",
       "sv5p":"Частини системи відображення, які можуть спричинити збій камери, ніколи не записуються - це забезпечує перевірка в симуляторі. Коли під’єднано HDMI, LUXIX не втручається.",
       "sv6t":"Перевірено, перш ніж потрапить до вас",
-      "sv6p":"109 автоматичних перевірок реального коду під час кожної збірки, потім справжня GX9 перед релізом. 0.2.3 залишається стабільним запасним варіантом.", "road-line-r2":"Що далі - меню камери іншими мовами та інше: дивіться <a href='changelog.html#next'>журнал змін</a> і <a href='https://github.com/hoangphi01/luxix'>проєкт</a>."
+      "sv6p":"109 автоматичних перевірок реального коду під час кожної збірки, потім справжня GX9 перед релізом. 0.2.3 залишається стабільним запасним варіантом.", "road-line-r2":"Що далі - меню камери іншими мовами та інше: дивіться <a href='changelog.html#next'>журнал змін</a> і <a href='https://github.com/hoangphi01/luxix'>проєкт</a>.",
+      "alt-hero32":"Екран HOME LUXIX у шести темах, стосом: угорі Classic, далі Різдвяна, DARK NIGHT, Strawberry Dark, Strawberry Light і Matcha Fuji",
+      "n32-kick":"Нове в 0.3.2",
+      "n32-h2":"Ваша мова. Ваші налаштування збережено.",
+      "n32-lead":"LUXIX 0.3.2 розмовляє більшою кількістю мов, зберігає ваші налаштування на карті й додає нову тему.",
+      "n32-1h":"Вашою мовою",
+      "n32-1p":"В’єтнамська та англійська вбудовані. Японська та спрощена китайська постачаються як мовні пакети, які ви копіюєте на карту - <a href='pages/languages.html'>завантажити пакет</a>.",
+      "n32-2h":"Налаштування зберігаються на карті",
+      "n32-2p":"Ваше обране, рецепти, поточна плівка й мова зберігаються на карті, тож вони залишаються й після того, як ви виймете акумулятор.",
+      "n32-3h":"Плівки за брендами",
+      "n32-3p":"SETTINGS -> Brands: виберіть один бренд, і FILMS показуватиме лише його плівки. All brands знову показує всі плівки.",
+      "n32-4h":"Теми",
+      "n32-4p":"Classic, а також Різдвяна, DARK NIGHT, Strawberry Dark, Strawberry Light і нова Matcha Fuji - <a href='pages/theme.html'>переглянути теми</a>."
     },
     es: {
       "meta-title":"LUXIX - El primer firmware personalizado para la LUMIX GX9",
@@ -1856,9 +1983,9 @@
       "og-title":"LUXIX - El primer firmware personalizado para la Panasonic LUMIX GX9",
       "og-desc":"El primer firmware personalizado funcional para la Panasonic LUMIX GX9: looks de película y un menú de películas en directo en el visor. Gratuito y de código abierto.",
       "st-skip":"Saltar el recorrido por la cámara",
-      "st-pill":"<b>Nuevo</b> 0.3.1 - DETAIL de películas, FINE-TUNE, una rueda de color para cada look",
+      "st-pill":"<b>Nuevo</b> 0.3.2 - LUXIX en su idioma, ajustes guardados en la tarjeta",
       "st-lead":"Un mod gratuito de looks de película solo para la LUMIX GX9: 96 looks de película y sus propias LUT, en directo en el visor y en cada JPEG. Retire la tarjeta y vuelve a ser una GX9 de fábrica.",
-      "st-new":"Novedades de la 0.3.1",
+      "st-new":"Novedades de la 0.3.2",
       "st-xmas":"Edición limitada de Navidad",
       "st-themes":"Descubrir temas",
       "st-risk":"Solo GX9. La instalación reescribe el firmware de la cámara - lea primero las <a href='pages/safety.html'>notas de seguridad</a>.", "st-dl":"{DL} descargas",
@@ -1973,7 +2100,19 @@
       "sv5t":"Sin tocar las partes delicadas de la pantalla",
       "sv5p":"Las partes del sistema de visualización que pueden bloquear la cámara nunca se escriben: una comprobación del simulador lo garantiza. Con HDMI conectado, LUXIX se aparta.",
       "sv6t":"Probado antes de llegar a usted",
-      "sv6p":"109 comprobaciones automáticas del código real en cada compilación y luego una GX9 real antes de publicar. La 0.2.3 sigue siendo la versión estable de respaldo.", "road-line-r2":"Lo que viene - los menús de la cámara en más idiomas, y más: consulte el <a href='changelog.html#next'>registro de cambios</a> y el <a href='https://github.com/hoangphi01/luxix'>proyecto</a>."
+      "sv6p":"109 comprobaciones automáticas del código real en cada compilación y luego una GX9 real antes de publicar. La 0.2.3 sigue siendo la versión estable de respaldo.", "road-line-r2":"Lo que viene - los menús de la cámara en más idiomas, y más: consulte el <a href='changelog.html#next'>registro de cambios</a> y el <a href='https://github.com/hoangphi01/luxix'>proyecto</a>.",
+      "alt-hero32":"La pantalla HOME de LUXIX en seis temas, una sobre otra: Classic arriba, después Navidad, DARK NIGHT, Strawberry Dark, Strawberry Light y Matcha Fuji",
+      "n32-kick":"Novedades de la 0.3.2",
+      "n32-h2":"Su idioma. Sus ajustes, guardados.",
+      "n32-lead":"LUXIX 0.3.2 habla más idiomas, guarda sus ajustes en la tarjeta y trae un tema nuevo.",
+      "n32-1h":"En su idioma",
+      "n32-1p":"El vietnamita y el inglés vienen integrados. El japonés y el chino simplificado son paquetes de idioma que usted copia en la tarjeta - <a href='pages/languages.html'>descargar un paquete</a>.",
+      "n32-2h":"Ajustes guardados en la tarjeta",
+      "n32-2p":"Sus favoritos, sus recetas, la película en uso y su idioma se guardan en la tarjeta, así que siguen ahí después de quitar la batería.",
+      "n32-3h":"Películas por marca",
+      "n32-3p":"SETTINGS -> Brands: elija una marca y FILMS muestra solo sus películas. All brands vuelve a mostrar todas las películas.",
+      "n32-4h":"Temas",
+      "n32-4p":"Classic, más Navidad, DARK NIGHT, Strawberry Dark, Strawberry Light y el nuevo Matcha Fuji - <a href='pages/theme.html'>ver los temas</a>."
     }
   };
 </script>
