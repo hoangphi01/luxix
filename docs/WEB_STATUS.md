@@ -30,6 +30,14 @@ v0.3.2 release. In every site language:
   JSON-LD ItemList (20 people) and the `<noscript>` list follow.
 - Unchanged on purpose: the 0.3.2 changelog entry (`cl-032-3`) and the "first two packs came with 0.3.2" lines
   (Contribute `ct-lang-6`, CONTRIBUTING.md, TRANSLATING.md) say what 0.3.2 shipped.
+- After the release went live: the Spanish row's SHA-256 holds the `lang-es-r1` SHA256SUMS value (checked against the
+  downloaded zip). The Spanish zip holds no `OFLNOTO.TXT` (only `LUXIX/LANGES.BIN`, `README.txt`, `SHA256SUMS`: its
+  letters come from the font of the LUXIX menus), so the font licence comes with the ja / zh-Hans zips only. Every text
+  that said each zip holds it now says so, in every language: `lp-zip`, `lp-how2-r2` (the `lg-warn` wording, "if the
+  zip has it"), `lp-font`, `install.html` `lg-5v` and the card trees' `ft-ofl` ("the font licence (ja, zh)"; zh
+  日语、中文, ja 日・中: measured at 390 px, the line is no longer than the tree's longest one in any language, so
+  no box got wider and vi, zh, ja still fit). `lg-warn`, FAQ `a-lang`, Guide `g-lang-4` / `alt-14` and TRANSLATING.md
+  already said "if the zip has it".
 
 ## Install page by task (2026-12-26)
 
@@ -299,8 +307,8 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 ## NEXT / TODO
 
 - [ ] A tiny "watch / notify" call-to-action.
-- [ ] `pages/languages.html`: the Spanish row's SHA-256 (`data-sha256="LUXIX-0.3.2-lang-es-r1.zip"`, now `-`) from the
-      published `lang-es-r1` zip.
+- [x] `pages/languages.html`: the Spanish row's SHA-256 (`data-sha256="LUXIX-0.3.2-lang-es-r1.zip"`) from the
+      published `lang-es-r1` zip, 2026-12-26.
 - [x] 0.3.1 sweep (film DETAIL screen + FINE-TUNE), 2026-12-19.
 - [x] 0.3.2 sweep (the camera's menus in Vietnamese built in, Chinese and Japanese as language packs), 2026-12-26.
 - [x] Download/release live (0.1.0 one-time firmware; card runtime 0.3.2 latest, 0.2.3 stable).
