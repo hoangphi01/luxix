@@ -17,13 +17,18 @@ stays in the 0.1.0 release.
 
 Swept for 0.3.2 in every site language (en, vi, ja, zh, de, fr, it, ru, uk, es):
 - `install.html`: the latest-release link of `in-dl-latest` points at v0.3.2 (the link text and "If 0.3.2 gives you
-  trouble" follow). The v0.1.0 links (the one-time firmware) and the v0.2.3 links (the stable rollback) stay; the
-  `releases/latest` links follow the newest release by themselves. Choose a language lists the available languages:
-  English and Tiếng Việt built in, 简体中文 and 日本語 each linked to its zip on the v0.3.2 release.
+  trouble" follow). `in-dl-latest` names the card kit `LUXIX-0.3.2.zip` (`GX9LDR.BIN`, `NOVALUTS.BIN`, the `LUXIX`
+  folder, `SHA256SUMS`) and, for an update, copying the kit's `LUXIX` folder when the card has none; the Download
+  file table has a `LUXIX\LUXIXCFG.BIN` row (`in-f6`, Step 5). The v0.1.0 links (the one-time firmware) and the
+  v0.2.3 links (the stable rollback) stay; the `releases/latest` links follow the newest release by themselves.
+  Choose a language lists the available languages: English and Tiếng Việt built in, 简体中文 and 日本語 each linked
+  to its zip on the v0.3.2 release.
 - `index.html`: the support numbers (`kofi-why`) as of 0.3.2: 12 firmware flashes, 34 test builds, over 260 hours in
   21 days.
 - `pages/languages.html` (the language packs): indexed (`index, follow`), in `SITEMAP_META`, so the sitemap lists it
   in every language.
+- `pages/limitations.html`: the AF-lens flash (`i18-notes`) is "still open in 0.3.2". `pages/contribute.html`: the
+  tester asks (`ct-n1p`, `ct-n2p`, `ct-n3t`) say "on 0.3.2" in the page markup too (the dictionaries already did).
 - Already 0.3.2 before this sweep: the changelog's 0.3.2 (Latest) entry, the home page's New in 0.3.2 and its head
   meta / JSON-LD, the Get Started card-files link (v0.3.2), the theme pages' 0.3.2 text; the pictures are in the
   next section.
