@@ -8,10 +8,38 @@ Living tracker for the public site (`github.com/hoangphi01/luxix`, served at
 <https://hoangphi01.github.io/luxix/>). This is the PUBLIC repo: the landing site + the release materials.
 No reverse-engineering addresses, loader/payload internals or keys live here. When in doubt, leave it out.
 
-**Last updated:** 2026-12-23
+**Last updated:** 2026-12-26
 
 **Current versions:** latest **0.3.1** (released 19 Dec 2026); stable **0.2.3** (the rollback). The one-time firmware
 stays in the 0.1.0 release.
+
+## 0.3.2 pictures (2026-12-26)
+
+Every camera screen on the site comes from the final 0.3.2 builds: the clock reads 09:41 and ABOUT shows the settings
+read from the card. The new files keep the names, sizes and formats of the files they replace, metadata stripped;
+captions and alt texts name the screen only, in all 10 languages. The old `v030/` and `v031/` files stay in the repo.
+
+- Classic, `assets/img/v032/` (the home page and the Guide):
+  - 720x480 png + webp: `home`, `homebar`, `films`, `detail`, `finetune` (PORTRA 160NC), `finetunew`, `finetuneq`,
+    `custluts`, `wheel`, `settings` (with the Brands and Language rows), `about`, `recipes`, and the new `language`
+    (the LANGUAGE list), `langguide` (How to add languages, page 2) and `brands` (the BRANDS list); `evf` is 1280x720.
+  - `chip` and `hero` (jpg + webp, 1440x960), the live-view chip and the quick-switch bar over the owner's photos:
+    0.3.2 draws the same pixels, so they are byte-identical copies of the `v030/` files.
+  - `stage/`: the tour's camera-back images with the 0.3.2 screens - `gx9-home`, `gx9-homebar`, `gx9-custluts`,
+    `gx9-creative` (1200x698 webp).
+  - `hero-layers.png` / `.webp` (2144x1440, transparent): the landing hero, the HOME screens of the six themes
+    layered with Classic on top, re-shot with the 09:41 clock.
+- The home page still uses four files from `v030/stage/`: `gx9-qs` and `gx9-chip` (their screens are unchanged in
+  0.3.2) and the real photos `real-front` and `real-back`. `real-back` still shows NOVAX9 0.3.0 on the rear screen
+  until a new photo is taken. No page points at `v031/` any more.
+- Guide: 13 Language and 14 Brands now have pictures (the LANGUAGE list, How to add languages page 2, the BRANDS
+  list) in the guide's showcase rows.
+- Theme pages: DARK NIGHT, Strawberry Dark, Strawberry Light (`assets/img/themes/darknight`, `sbdark`, `sblight`) and
+  Christmas (`assets/img/xmas/`) - the 10 menu screens of each (`home`, `films`, `detail`, `finetune`, `wheel`,
+  `recipes`, `custluts`, `settings`, `about` at 720x480 png + webp; `evf` 1280x720) re-rendered from that theme's final
+  0.3.2 build. Their live-view composites (`chip`, `qs`) came out byte-identical and stay. Matcha Fuji
+  (`assets/img/themes/matcha/`): `home`, `films`, the LUTS tab (`custluts`) and `about` with the 09:41 clock (only the
+  clock changed).
 
 ## LUT converter: colour match (2026-12-23)
 - Each converted row shows "Colour match on LUXIX: N% (estimated)" and a thin bar (`assets/js/meter.js`, new; two
@@ -160,7 +188,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 - **Performance (2026-12-19)**: the sticky header has no `backdrop-filter` (97 % opaque bar instead; 94 % let scrolling text show through); fonts the first
   screen needs are preloaded and Lucide icons are drawn at build time (`tools/build-site.py`); the tour's `.cam-shadow`
   moves by `transform`, not `bottom`; Gallery / home real-hardware photos have 720 px webp + `srcset`.
-- **Structure**: media under `site/assets/img/` (`banner-luxix.png` (the README banner and the og / twitter / JSON-LD preview image since 2026-12-23), `banner.png` (old, unreferenced), favicons, `v030/` home-page screens, `v030/stage/` the tour camera, `gallery/`, `shots/`)
+- **Structure**: media under `site/assets/img/` (`banner-luxix.png` (the README banner and the og / twitter / JSON-LD preview image since 2026-12-23), `banner.png` (old, unreferenced), favicons, `v032/` the 0.3.2 Classic screens (home page and Guide; `v032/stage/` the tour's screen images, `hero-layers` the landing hero), `v030/stage/` the real front / back photos and the quick-switch and chip stage images, `v031/` and the rest of `v030/` kept for history, `themes/<id>/` and `xmas/` the theme screens, `gallery/`, `shots/`)
   and `demo/` (real GX9 photos); shared CSS/JS under `assets/css` + `assets/js` (Lucide icons self-hosted in
   `assets/js/icons.js`).
 - **"Why the GX9 is harder" explainer** (About the project `documentation.html#harder`, mirrored in README): the concrete GX80-vs-GX9 difference
