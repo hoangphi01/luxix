@@ -45,7 +45,7 @@ Swept for 0.3.2 in every site language (en, vi, ja, zh, de, fr, it, ru, uk, es):
   file / Anything we should know?). Contribute `#language-packs` (`ct-lang-*`), Language packs `#translate` (`lp-tr*`,
   new), install `lg-av-more` (the first two packs came with 0.3.2; community packs get their own release), every
   language.
-- Home showcase (2026-12-26, owner: one screen per row, the themes alternating): DETAIL Classic, FINE-TUNE Matcha Fuji,
+- Home showcase (2026-12-26, owner: one flat screen per row, not tilted, the themes alternating): DETAIL Classic, FINE-TUNE Matcha Fuji,
   the colour wheel Strawberry Light, FINE-TUNE from the quick switch DARK NIGHT (`v032/showcase/`); the stacked pictures
   are removed.
 
