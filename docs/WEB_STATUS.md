@@ -10,8 +10,23 @@ No reverse-engineering addresses, loader/payload internals or keys live here. Wh
 
 **Last updated:** 2026-12-26
 
-**Current versions:** latest **0.3.1** (released 19 Dec 2026); stable **0.2.3** (the rollback). The one-time firmware
+**Current versions:** latest **0.3.2** (released 26 Dec 2026); stable **0.2.3** (the rollback). The one-time firmware
 stays in the 0.1.0 release.
+
+## 0.3.2 sweep (2026-12-26)
+
+Swept for 0.3.2 in every site language (en, vi, ja, zh, de, fr, it, ru, uk, es):
+- `install.html`: the latest-release link of `in-dl-latest` points at v0.3.2 (the link text and "If 0.3.2 gives you
+  trouble" follow). The v0.1.0 links (the one-time firmware) and the v0.2.3 links (the stable rollback) stay; the
+  `releases/latest` links follow the newest release by themselves. Choose a language lists the available languages:
+  English and Tiếng Việt built in, 简体中文 and 日本語 each linked to its zip on the v0.3.2 release.
+- `index.html`: the support numbers (`kofi-why`) as of 0.3.2: 12 firmware flashes, 34 test builds, over 260 hours in
+  21 days.
+- `pages/languages.html` (the language packs): indexed (`index, follow`), in `SITEMAP_META`, so the sitemap lists it
+  in every language.
+- Already 0.3.2 before this sweep: the changelog's 0.3.2 (Latest) entry, the home page's New in 0.3.2 and its head
+  meta / JSON-LD, the Get Started card-files link (v0.3.2), the theme pages' 0.3.2 text; the pictures are in the
+  next section.
 
 ## 0.3.2 pictures (2026-12-26)
 
@@ -130,13 +145,14 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 
 | Page | Purpose | Status |
 |---|---|---|
-| `index.html` | Home (0.3.1): safety ribbon, the scroll tour "How it works" (a real GX9 back turns flat; 5 steps ring the buttons and swap the screen; step dots are buttons, captions name the screen), "Is this your camera?" (real front + back photos), "New in 0.3.0" showcase, "And more on the camera" carousel, "How LUXIX protects your camera", On real hardware (Gallery button), Open & free, credits | Live |
+| `index.html` | Home (0.3.2): safety ribbon, the hero (What's new in 0.3.2, Explore themes, the layered theme picture), the scroll tour "How it works" (a real GX9 back turns flat; 5 steps ring the buttons and swap the screen; step dots are buttons, captions name the screen), "Is this your camera?" (real front + back photos), New in 0.3.2 (`#new032`), the "Since 0.3.1" showcase, "And more on the camera" carousel, "How LUXIX protects your camera", On real hardware (Gallery button), Open & free, credits | Live |
 | `get-started.html` | Onboarding (rebuilt 2026-12-23): Is this your camera?, What LUXIX adds (stock 1.5 vs LUXIX table, `#compare`), How it works, Is it safe?, What you need, The install in 6 steps, Downloads (`#downloads`), one help line | Live |
 | `install.html` | Full install guide: download, back-up, Step 3 OS tabs (`gx9_setpolicy.py`), flash, card files, custom LUTs, controls, recovery | Live |
 | `documentation.html` | About the project (footer "About"): the GX9, why a community mod, what LUXIX is/does, how it loads, why the GX9 is harder (`#harder`), compatibility, licence | Live |
 | `faq.html` | 28 public-safe Q&A (every language) with `FAQPage` structured data generated from them | Live |
-| `changelog.html` | Every release and what changed (0.3.1 Latest, 0.2.3 Stable) | Live |
+| `changelog.html` | Every release and what changed (0.3.2 Latest, 0.2.3 Stable) | Live |
 | `pages/guide.html` | The user guide, screen by screen | Live |
+| `pages/languages.html` | Language packs: one tab per LUXIX version, each pack with its code, file, the version it is made for, the zip on the GitHub release and its SHA-256; Install a pack | Live (indexed since 0.3.2) |
 | `pages/convert.html` | LUT converter (.cube to 8.3-named .CUB / .S5L, in the browser, with an estimated colour match) | Live |
 | `pages/gallery.html` | Real GX9 photos, straight out of camera | Live |
 | `pages/limitations.html` | Known issues, with status and fixed-in version | Live |
@@ -161,9 +177,9 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
   the visitor picks the amount; it replaced Ko-fi on 2026-12-20 to skip Ko-fi's fee. Key names stay `kofi` / `faq-kofi`.
   The same support box (callout, `kofi-line` + the Coffee button) also sits on the home page, after the
   "second life" story in A gift to the community (2026-12-20, after a look at how M-Film asks).
-  On the home page only, `kofi-why` adds what a coffee pays for, with numbers as of 0.3.1: 12 firmware flashes on
-  the maintainer's GX9, 27 test builds on the camera (numbered card swaps), nearly 200 hours in 16 days (clock hours
-  with a commit, 2026-12-05..20). Sources: the private TALLY + git log; refresh the figures at each release.
+  On the home page only, `kofi-why` adds what a coffee pays for, with numbers as of 0.3.2: 12 firmware flashes on
+  the maintainer's GX9, 34 test builds on the camera (numbered card swaps), over 260 hours in 21 days (clock hours
+  with a commit, days counted from 2026-12-05). Sources: the private TALLY + git log; refresh the figures at each release.
   Every support box (home, Install Step 6, Changelog) ends with `kofi-pay` (site/_foot.js): the Stripe checkout
   shows the account name Fotollection, the maintainer's other project, so the box says so (owner 2026-12-20).
   The home and Changelog boxes also have a Star button (the nav's `nav-btn` + `star` key) next to Coffee (owner 2026-12-20).
@@ -181,8 +197,8 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
   runs only with JS, at >=900px and without `prefers-reduced-motion`; otherwise `.tour-static` shows the flat camera
   with numbered dots and the step list. Screen images after the first load on first scroll (`data-src`).
 - **SEO / social**: per-page title/description/canonical/OG/Twitter/theme-color. `WebSite` JSON-LD on home,
-  `SoftwareApplication` JSON-LD on home (0.3.0), `FAQPage` JSON-LD on the FAQ (generated from the visible Q&A, per language).
-  `robots.txt` + a generated `sitemap.xml` (listed in the host root robots.txt of hoangphi01.github.io, the one crawlers read; 13 pages x 10 languages less the changelogs still mostly English, with `xhtml:link` alternates); `hreflang` on every page.
+  `SoftwareApplication` JSON-LD on home (0.3.2), `FAQPage` JSON-LD on the FAQ (generated from the visible Q&A, per language).
+  `robots.txt` + a generated `sitemap.xml` (listed in the host root robots.txt of hoangphi01.github.io, the one crawlers read; 20 pages x 10 languages less the changelogs still mostly English = 192 URLs, with `xhtml:link` alternates); `hreflang` on every page.
 - **Analytics**: GA4 tag `G-6S9X5DN7GL` on every page. The `dataLayer` queue (page view) runs in `<head>`; the gtag library is
   fetched only after the page's `load`, when the browser is idle (2026-12-19: it was the largest file and two long tasks on a phone).
 - **Performance (2026-12-19)**: the sticky header has no `backdrop-filter` (97 % opaque bar instead; 94 % let scrolling text show through); fonts the first
@@ -199,7 +215,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 
 ## Honesty guardrails (keep)
 
-- 0.3.1 is the latest release (0.2.3 stays the stable version): download + install guide are live; experimental; firmware flashing can brick
+- 0.3.2 is the latest release (0.2.3 stays the stable version): download + install guide are live; experimental; firmware flashing can brick
   a camera; at your own risk.
 - GX9 only (MC282 / GX7 Mark III); explicitly NOT for GX80 / GX85 / GX7 Mark II.
 - Not affiliated with / endorsed by Panasonic. No warranty.
@@ -212,8 +228,8 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 
 - [ ] A tiny "watch / notify" call-to-action.
 - [x] 0.3.1 sweep (film DETAIL screen + FINE-TUNE), 2026-12-19.
-- [ ] 0.3.2 sweep (the camera's menus in Vietnamese, then Chinese and Japanese) when it ships.
-- [x] Download/release live (0.1.0 one-time firmware; card runtime 0.3.1 latest, 0.2.3 stable).
+- [x] 0.3.2 sweep (the camera's menus in Vietnamese built in, Chinese and Japanese as language packs), 2026-12-26.
+- [x] Download/release live (0.1.0 one-time firmware; card runtime 0.3.2 latest, 0.2.3 stable).
 - [x] Gallery is real GX9 photos (`pages/gallery.html`).
 - [x] Get Started + Install pages + OS tabs.
 
