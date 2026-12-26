@@ -1,45 +1,35 @@
 name: Translation (camera language pack)
-description: Send your translated LUXIX template, for a camera language pack
+description: Send the LUXIX translation file (.json) you filled in, for a camera language pack
 title: "Translation: <language>"
 labels: ["translation"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for translating LUXIX. The steps are in [TRANSLATING.md](https://github.com/hoangphi01/luxix/blob/main/TRANSLATING.md): fill in the template for your LUXIX version and save it as `<code>.txt` in UTF-8, for example `pl.txt`.
+        Thank you for translating LUXIX. Send the `.json` file you filled in as it is - no renaming, no converting. The steps are in [TRANSLATING.md](https://github.com/hoangphi01/luxix/blob/main/TRANSLATING.md).
         By sending the file you agree that it is published under the GPLv3 with LUXIX.
 
   - type: input
     id: language
     attributes:
       label: Language
-      description: Its name, written in your language (the file's `@name` line).
-      placeholder: "Polski"
-    validations:
-      required: true
-
-  - type: input
-    id: code
-    attributes:
-      label: Language code
-      description: The file's `@code` line.
-      placeholder: "pl"
-    validations:
-      required: true
-
-  - type: input
-    id: version
-    attributes:
-      label: LUXIX version
-      description: The version of the template you translated, as in `LUXIX-<version>-template.txt`.
-      placeholder: "0.3.2"
+      description: Its name and code, for example "Deutsch (de)".
+      placeholder: "Deutsch (de)"
     validations:
       required: true
 
   - type: textarea
     id: file
     attributes:
-      label: The file
-      description: Attach your `<code>.txt` - drag it into this box, or paste it.
+      label: Your file
+      description: Drag your .json file into this box.
     validations:
       required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything we should know?
+      description: Optional.
+    validations:
+      required: false
