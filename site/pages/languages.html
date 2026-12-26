@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<!--
+  Language packs (2026-12-26, LUXIX 0.3.2 draft): in PAGES, every language; linked from install.html#language,
+  get-started.html#downloads and the home page's New in 0.3.2 block (nav: its parent, Install).
+  noindex until 0.3.2 ships (pages/README.md rule 6): the zips are assets of the GitHub release v0.3.2, live at release.
+  One tab per LUXIX version: the .ostab-* tab component of install.html, without the .ostabs wrapper and with data-ver
+  (not data-os), so site.js's operating-system memory never hides these panels. Add a version = a button + a panel.
+  The SHA-256 cells (data-sha256 = the zip name) are filled from the release's SHA256SUMS when the zips are published.
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google Analytics 4: the queue below records the page view now; the gtag library (the largest file of every page,
+     two long tasks on a phone) is fetched only after the page has loaded, when the browser is idle. Same tag, same events. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6S9X5DN7GL');
+  addEventListener('load', function(){
+    function ga(){ var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL'; document.head.appendChild(s); }
+    if (window.requestIdleCallback) requestIdleCallback(ga, { timeout: 2000 }); else setTimeout(ga, 200);
+  });
+</script>
+<title>Language packs - LUXIX for the LUMIX GX9</title>
+<meta name="description" content="LUXIX language packs for the LUMIX GX9: Japanese and Simplified Chinese, one zip per language and LUXIX version. English and Vietnamese are built in." />
+<link rel="canonical" href="https://hoangphi01.github.io/luxix/pages/languages.html" />
+<meta name="theme-color" content="#1c1712" />
+<meta name="author" content="hoangphi01" />
+<meta name="robots" content="noindex, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="LUXIX" />
+<meta property="og:title" content="Language packs - LUXIX for the LUMIX GX9" />
+<meta property="og:description" content="LUXIX language packs for the LUMIX GX9: Japanese and Simplified Chinese, one zip per language and LUXIX version. English and Vietnamese are built in." />
+<meta property="og:url" content="https://hoangphi01.github.io/luxix/pages/languages.html" />
+<meta property="og:image" content="https://hoangphi01.github.io/luxix/assets/img/banner-luxix.png" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://hoangphi01.github.io/luxix/assets/img/banner-luxix.png" />
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=3" />
+<link rel="icon" type="image/png" sizes="256x256" href="../assets/img/favicon-256.png?v=3" />
+<link rel="apple-touch-icon" href="../assets/img/favicon-256.png?v=3" />
+<link rel="stylesheet" href="../assets/css/site.css?v=25" />
+<script src="../assets/js/icons.js?v=1"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="../"><img class="m" src="../assets/img/favicon.svg?v=3" alt="" width="30" height="30" /><span>LUX<span class="brand">IX</span></span></a>
+      <button type="button" class="hamburger" aria-label="Menu" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
+        <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
+      </button>
+      <nav class="nav-right" id="nav">
+        <a class="nav-link" href="../get-started.html" data-i="nav-start">Get Started</a>
+        <a class="nav-link active" href="../install.html" data-i="nav-install">Install</a>
+        <a class="nav-link" href="guide.html" data-i="nav-guide">Guide</a>
+        <a class="nav-link" href="contribute.html" data-i="nav-contribute">Contribute</a>
+        <a class="nav-link" href="../faq.html" data-i="nav-faq">FAQ</a>
+        <a class="nav-btn" href="https://github.com/hoangphi01/luxix" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a>
+        <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
+        <a class="nav-btn tip" href="https://buy.stripe.com/7sYbJ10gI6Id1Ujf22es000" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Coffee</span></a>
+        <!--lang-menu-->
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="languages"></i><span data-i="lp-kicker">Languages</span></div>
+        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="lp-title">Language packs</h1>
+        <p class="lead" data-i="lp-lead">LUXIX has English and Vietnamese built in. For another language, download its pack for your LUXIX version and copy it to the card.</p>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:28px">
+      <div class="wrap">
+          <div class="prose" style="max-width:none;margin:0 0 26px">
+            <div class="ostab-bar" role="tablist" aria-label="LUXIX version" data-i-aria-label="lp-aria-ver">
+              <button class="ostab-btn active" type="button" role="tab" id="vertab-032" aria-controls="verpanel-032" aria-selected="true" data-ver="032">LUXIX 0.3.2</button>
+            </div>
+            <div class="ostab-panel" role="tabpanel" id="verpanel-032" aria-labelledby="vertab-032" data-ver="032">
+              <div class="tablewrap">
+                <table class="dtable">
+                  <colgroup><col style="width:16%"><col style="width:9%"><col style="width:13%"><col style="width:11%"><col style="width:27%"><col style="width:24%"></colgroup>
+                  <thead><tr><th data-i="lp-th-lang">Language</th><th data-i="lp-th-code">Code</th><th data-i="lp-th-file">File</th><th data-i="lp-th-made">Made for</th><th data-i="lp-th-dl">Download</th><th data-i="lp-th-sha">SHA-256</th></tr></thead>
+                  <tbody>
+                    <tr><td><span lang="en">English</span><span class="muted small" style="display:block" data-i="lp-n-en"></span></td><td><code>en</code></td><td data-i="lp-builtin">Built in</td><td>-</td><td>-</td><td>-</td></tr>
+                    <tr><td><span lang="vi">Tiếng Việt</span><span class="muted small" style="display:block" data-i="lp-n-vi">Vietnamese</span></td><td><code>vi</code></td><td data-i="lp-builtin">Built in</td><td>-</td><td>-</td><td>-</td></tr>
+                    <tr><td><span lang="ja">日本語</span><span class="muted small" style="display:block" data-i="lp-n-ja">Japanese</span></td><td><code>ja</code></td><td><code>LANGJA.BIN</code></td><td>0.3.2 r1</td><td><a href="https://github.com/hoangphi01/luxix/releases/download/v0.3.2/LUXIX-0.3.2-lang-ja-r1.zip">LUXIX-0.3.2-lang-ja-r1.zip</a></td><td><code data-sha256="LUXIX-0.3.2-lang-ja-r1.zip">-</code></td></tr>
+                    <tr><td><span lang="zh-Hans">简体中文</span><span class="muted small" style="display:block" data-i="lp-n-zh">Simplified Chinese</span></td><td><code>zh-Hans</code></td><td><code>LANGZHS.BIN</code></td><td>0.3.2 r1</td><td><a href="https://github.com/hoangphi01/luxix/releases/download/v0.3.2/LUXIX-0.3.2-lang-zh-Hans-r1.zip">LUXIX-0.3.2-lang-zh-Hans-r1.zip</a></td><td><code data-sha256="LUXIX-0.3.2-lang-zh-Hans-r1.zip">-</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="small muted" style="margin-top:12px" data-i="lp-sha-note">The SHA-256 is the checksum of the zip. Inside each zip, <code>SHA256SUMS</code> lists the checksum of every file.</p>
+              <p data-i="lp-zip">Each zip holds the pack (<code>LUXIX/LANGJA.BIN</code> or <code>LUXIX/LANGZHS.BIN</code>), the font licence <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> and <code>SHA256SUMS</code>.</p>
+            </div>
+          </div>
+        <div class="prose">
+
+          <h2 data-i="lp-how-h">Install a pack</h2>
+          <ol>
+            <li data-i="lp-how1">Unzip the file on your computer.</li>
+            <li data-i="lp-how2">Copy the files from its <code>LUXIX</code> folder into the <code>LUXIX</code> folder at the root of the card, next to <code>LUXIXCFG.BIN</code>. Keep the file names.</li>
+            <li data-i="lp-how3">Put the card back in the camera, hold <b>DISP.</b> to open LUXIX, go to <b>SETTINGS</b> -> <b>Language</b>, press <b>SET</b>, pick the language and press <b>SET</b>.</li>
+          </ol>
+          <p data-i="lp-how-more">Every step, with the card layout: <a href='../install.html#language'>Choose a language</a> in the install guide.</p>
+          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="lp-ver"><b>Which pack?</b> The one made for your LUXIX version. A pack made for an older LUXIX still works on a newer one; anything it does not translate shows in English. A pack that needs a newer LUXIX is greyed out in the LANGUAGE list: update LUXIX first.</p></div>
+          <div class="callout"><i data-lucide="info"></i><p data-i="lp-font"><b>No font file needed.</b> Each pack carries its own letters. <code>OFLNOTO.TXT</code> is the licence (SIL Open Font License 1.1) of the Noto Sans CJK font inside the packs. The camera never reads it; keep it next to the packs, because the licence travels with the font.</p></div>
+          <div class="callout"><i data-lucide="info"></i><p data-i="lg-10s"><b>English for about 10 seconds after power-on is normal.</b> When you switch the camera on, LUXIX shows English for about 10 seconds, then changes to your language by itself. This is a safe delay, not a fault: LUXIX reads your saved settings only once the camera has settled.</p></div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- footer:start (generated from assets/_footer.html by tools/build-site.py - do not edit inline) -->
+  <!-- support:start (the end-of-page support box; build-site.py drops it on pages that carry their own: SUPPORT_OWN) -->
+  <div class="wrap" style="margin-top:-16px;padding-bottom:40px"><div class="callout" style="max-width:46rem"><i data-lucide="coffee"></i><p><span data-i="kofi-line">Did LUXIX bring your GX9 back to life? It is free and always will be - a coffee helps keep it going.</span><br><a class="nav-btn tip" style="margin-top:12px" href="https://buy.stripe.com/7sYbJ10gI6Id1Ujf22es000" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Coffee</span></a> <a class="nav-btn" style="margin-top:12px;margin-left:6px" href="https://github.com/hoangphi01/luxix" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a><span style="display:block;margin-top:10px;font-size:13px;color:var(--muted)" data-i="kofi-pay">The checkout shows Fotollection - my other project, same maker.</span></p></div></div>
+  <!-- support:end -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <div class="logo"><img class="m" src="../assets/img/favicon.svg?v=3" alt="" width="30" height="30" /><span>LUX<span class="brand">IX</span></span></div>
+          <p class="footer-tag" data-i="foot">A community film-firmware project for the LUMIX GX9</p>
+          <a class="promo-btn" href="../get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">Get Started</span></a>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <div class="footer-head" data-i="foot-explore">Explore</div>
+            <ul class="footer-links">
+              <li><a href="../index.html" data-i="nav-home">Home</a></li>
+              <li><a href="../get-started.html" data-i="nav-start">Get Started</a></li>
+              <li><a href="../install.html" data-i="nav-install">Install</a></li>
+              <li><a href="../pages/guide.html" data-i="nav-guide">Guide</a></li>
+              <li><a href="../faq.html" data-i="nav-faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-res">Resources</div>
+            <ul class="footer-links">
+              <li><a href="../pages/convert.html" data-i="nav-convert">LUT converter</a></li>
+              <li><a href="../documentation.html" data-i="nav-about">About</a></li>
+              <li><a href="../pages/gallery.html" data-i="nav-gallery">Gallery</a></li>
+              <li><a href="../changelog.html" data-i="nav-changelog">Changelog</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-project">Project</div>
+            <ul class="footer-links">
+              <li><a href="../pages/theme.html" data-i="nav-themes">Themes</a></li>
+              <li><a href="../pages/limitations.html" data-i="nav-known">Known issues</a></li>
+              <li><a href="../pages/safety.html" data-i="nav-safety">Safety</a></li>
+              <li><a href="../pages/contribute.html" data-i="nav-contribute">Contribute</a></li>
+              <li><a href="../pages/tribute.html" data-i="nav-tribute">Tribute</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-connect">Community</div>
+            <ul class="footer-links">
+              <li><a href="https://github.com/hoangphi01/luxix" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/hoangphi01/luxix/issues" target="_blank" rel="noopener">Issues</a></li>
+              <li><a href="https://github.com/hoangphi01/luxix/discussions" target="_blank" rel="noopener">Discussions</a></li>
+              <li><a href="https://fotollection.org" target="_blank" rel="noopener" data-i="promo-cta">Open Fotollection</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <a class="footer-lic" href="https://github.com/hoangphi01/luxix/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 licence" data-i-aria-label="foot-lic"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
+        <span class="footer-based" data-i="foot-based">GPLv3, free and always will be.</span>
+        <span class="footer-disc" data-i="cr5">Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.</span>
+        <span class="footer-copy">&copy; <span id="yr"></span> LUXIX</span>
+      </div>
+    </div>
+  </footer>
+  <!-- The NOVAX9 -> LUXIX notice (owner 2026-12-23): a popover that site.js opens when a visitor arrives, until "Don't show again" -->
+  <div id="rename-note" class="card rename-note" popover role="dialog" aria-labelledby="rename-title">
+    <div class="ic"><i data-lucide="megaphone"></i></div>
+    <h3 id="rename-title" data-i="rn-title">NOVAX9 is now LUXIX</h3>
+    <p data-i="rn-body">The same free film-firmware project for the LUMIX GX9, with a new name. Releases up to 0.3.1 keep the name NOVAX9 on the camera; LUXIX starts at 0.3.2.</p>
+    <div class="cta"><button class="nav-btn tip" type="button" data-rn="ok"><span data-i="rn-ok">Got it</span></button><button class="nav-btn" type="button" data-rn="never"><span data-i="rn-never">Don't show again</span></button></div>
+  </div>
+<!-- footer:end -->
+
+  <script>
+    window.I18N = {
+      en: {
+        "meta-title":"Language packs - LUXIX for the LUMIX GX9",
+        "meta-desc":"LUXIX language packs for the LUMIX GX9: Japanese and Simplified Chinese, one zip per language and LUXIX version. English and Vietnamese are built in.",
+        "nav-home":"Home",
+        "nav-start":"Get Started",
+        "nav-install":"Install",
+        "nav-faq":"FAQ",
+        "nav-changelog":"Changelog",
+        "nav-safety":"Safety",
+        "nav-contribute":"Contribute",
+        "nav-tribute":"Tribute",
+        "star":"Star",
+        "sponsor":"Sponsor",
+        "kofi":"Coffee",
+        "foot":"A community film-firmware project for the LUMIX GX9",
+        "cr5":"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
+        "lp-kicker":"Languages",
+        "lp-title":"Language packs",
+        "lp-lead":"LUXIX has English and Vietnamese built in. For another language, download its pack for your LUXIX version and copy it to the card.",
+        "lp-aria-ver":"LUXIX version",
+        "lp-th-lang":"Language",
+        "lp-th-code":"Code",
+        "lp-th-file":"File",
+        "lp-th-made":"Made for",
+        "lp-th-dl":"Download",
+        "lp-th-sha":"SHA-256",
+        "lp-n-en":"",
+        "lp-n-vi":"Vietnamese",
+        "lp-n-ja":"Japanese",
+        "lp-n-zh":"Simplified Chinese",
+        "lp-builtin":"Built in",
+        "lp-sha-note":"The SHA-256 is the checksum of the zip. Inside each zip, <code>SHA256SUMS</code> lists the checksum of every file.",
+        "lp-zip":"Each zip holds the pack (<code>LUXIX/LANGJA.BIN</code> or <code>LUXIX/LANGZHS.BIN</code>), the font licence <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> and <code>SHA256SUMS</code>.",
+        "lp-how-h":"Install a pack",
+        "lp-how1":"Unzip the file on your computer.",
+        "lp-how2":"Copy the files from its <code>LUXIX</code> folder into the <code>LUXIX</code> folder at the root of the card, next to <code>LUXIXCFG.BIN</code>. Keep the file names.",
+        "lp-how3":"Put the card back in the camera, hold <b>DISP.</b> to open LUXIX, go to <b>SETTINGS</b> -> <b>Language</b>, press <b>SET</b>, pick the language and press <b>SET</b>.",
+        "lp-how-more":"Every step, with the card layout: <a href='../install.html#language'>Choose a language</a> in the install guide.",
+        "lp-ver":"<b>Which pack?</b> The one made for your LUXIX version. A pack made for an older LUXIX still works on a newer one; anything it does not translate shows in English. A pack that needs a newer LUXIX is greyed out in the LANGUAGE list: update LUXIX first.",
+        "lp-font":"<b>No font file needed.</b> Each pack carries its own letters. <code>OFLNOTO.TXT</code> is the licence (SIL Open Font License 1.1) of the Noto Sans CJK font inside the packs. The camera never reads it; keep it next to the packs, because the licence travels with the font.",
+        "lg-10s":"<b>English for about 10 seconds after power-on is normal.</b> When you switch the camera on, LUXIX shows English for about 10 seconds, then changes to your language by itself. This is a safe delay, not a fault: LUXIX reads your saved settings only once the camera has settled."
+      },
+      vi: {
+        "meta-title":"Gói ngôn ngữ - LUXIX cho LUMIX GX9",
+        "meta-desc":"Gói ngôn ngữ LUXIX cho LUMIX GX9: tiếng Nhật và tiếng Trung giản thể, mỗi ngôn ngữ và mỗi phiên bản LUXIX một file zip. Tiếng Anh và tiếng Việt có sẵn.",
+        "nav-home":"Trang chủ",
+        "nav-start":"Bắt đầu",
+        "nav-install":"Cài đặt",
+        "nav-faq":"Hỏi đáp",
+        "nav-changelog":"Changelog",
+        "nav-safety":"An toàn",
+        "nav-contribute":"Đóng góp",
+        "nav-tribute":"Tri ân",
+        "star":"Star",
+        "sponsor":"Ủng hộ",
+        "kofi":"Cà phê",
+        "foot":"Dự án firmware phim cộng đồng cho LUMIX GX9",
+        "cr5":"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
+        "lp-kicker":"Ngôn ngữ",
+        "lp-title":"Gói ngôn ngữ",
+        "lp-lead":"LUXIX có sẵn tiếng Anh và tiếng Việt. Muốn dùng ngôn ngữ khác, hãy tải gói của ngôn ngữ đó cho phiên bản LUXIX của bạn rồi chép vào thẻ.",
+        "lp-aria-ver":"Phiên bản LUXIX",
+        "lp-th-lang":"Ngôn ngữ",
+        "lp-th-code":"Mã",
+        "lp-th-file":"File",
+        "lp-th-made":"Dành cho",
+        "lp-th-dl":"Tải về",
+        "lp-th-sha":"SHA-256",
+        "lp-n-en":"tiếng Anh",
+        "lp-n-vi":"",
+        "lp-n-ja":"tiếng Nhật",
+        "lp-n-zh":"tiếng Trung giản thể",
+        "lp-builtin":"Có sẵn",
+        "lp-sha-note":"SHA-256 là checksum của file zip. Bên trong mỗi file zip, <code>SHA256SUMS</code> liệt kê checksum của từng file.",
+        "lp-zip":"Mỗi file zip gồm gói ngôn ngữ (<code>LUXIX/LANGJA.BIN</code> hoặc <code>LUXIX/LANGZHS.BIN</code>), giấy phép phông chữ <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> và <code>SHA256SUMS</code>.",
+        "lp-how-h":"Cài gói ngôn ngữ",
+        "lp-how1":"Giải nén file trên máy tính.",
+        "lp-how2":"Chép các file trong thư mục <code>LUXIX</code> vừa giải nén vào thư mục <code>LUXIX</code> ở gốc thẻ, cạnh <code>LUXIXCFG.BIN</code>. Giữ nguyên tên file.",
+        "lp-how3":"Cắm thẻ lại vào máy, giữ <b>DISP.</b> để mở LUXIX, vào <b>SETTINGS</b> (CÀI ĐẶT) -> <b>Language</b> (Ngôn ngữ), bấm <b>SET</b>, chọn ngôn ngữ rồi bấm <b>SET</b>.",
+        "lp-how-more":"Đầy đủ các bước, kèm sơ đồ file trên thẻ: <a href='../install.html#language'>Chọn ngôn ngữ</a> trong hướng dẫn cài đặt.",
+        "lp-ver":"<b>Chọn gói nào?</b> Gói dành cho phiên bản LUXIX của bạn. Gói dành cho LUXIX cũ hơn vẫn chạy trên bản mới hơn; phần nào gói chưa dịch sẽ hiện bằng tiếng Anh. Gói cần LUXIX mới hơn sẽ bị làm mờ trong danh sách LANGUAGE: hãy cập nhật LUXIX trước.",
+        "lp-font":"<b>Không cần file phông chữ.</b> Mỗi gói đã mang sẵn bộ chữ riêng. <code>OFLNOTO.TXT</code> là giấy phép (SIL Open Font License 1.1) của phông Noto Sans CJK bên trong các gói. Máy không bao giờ đọc file này; hãy để nó cạnh các gói, vì giấy phép luôn đi kèm phông chữ.",
+        "lg-10s":"<b>Sau khi bật máy, hiện tiếng Anh khoảng 10 giây là bình thường.</b> Khi bạn bật máy, LUXIX hiện tiếng Anh khoảng 10 giây, rồi tự chuyển sang ngôn ngữ của bạn. Đây là một khoảng chờ an toàn, không phải lỗi: LUXIX chỉ đọc cài đặt đã lưu của bạn sau khi máy đã khởi động ổn định."
+      },
+      de: {
+        "meta-title":"Sprachpakete - LUXIX für die LUMIX GX9",
+        "meta-desc":"LUXIX-Sprachpakete für die LUMIX GX9: Japanisch und vereinfachtes Chinesisch, als ZIP je Sprache und LUXIX-Version. Englisch und Vietnamesisch sind integriert.",
+        "nav-home":"Start",
+        "nav-start":"Erste Schritte",
+        "nav-install":"Installation",
+        "nav-faq":"FAQ",
+        "nav-changelog":"Änderungsprotokoll",
+        "nav-safety":"Sicherheit",
+        "nav-contribute":"Mitmachen",
+        "nav-tribute":"Danksagung",
+        "star":"Star",
+        "sponsor":"Sponsern",
+        "kofi":"Kaffee",
+        "foot":"Ein Community-Filmfirmware-Projekt für die LUMIX GX9",
+        "cr5":"Inoffizielles Community-Projekt. Nicht mit Panasonic verbunden und nicht von Panasonic unterstützt. Keine Gewährleistung. Nutzung auf eigene Gefahr.",
+        "lp-kicker":"Sprachen",
+        "lp-title":"Sprachpakete",
+        "lp-lead":"In LUXIX sind Englisch und Vietnamesisch integriert. Für eine andere Sprache laden Sie deren Paket für Ihre LUXIX-Version herunter und kopieren es auf die Karte.",
+        "lp-aria-ver":"LUXIX-Version",
+        "lp-th-lang":"Sprache",
+        "lp-th-code":"Code",
+        "lp-th-file":"Datei",
+        "lp-th-made":"Erstellt für",
+        "lp-th-dl":"Download",
+        "lp-th-sha":"SHA-256",
+        "lp-n-en":"Englisch",
+        "lp-n-vi":"Vietnamesisch",
+        "lp-n-ja":"Japanisch",
+        "lp-n-zh":"Vereinfachtes Chinesisch",
+        "lp-builtin":"Integriert",
+        "lp-sha-note":"Der SHA-256-Wert ist die Prüfsumme der ZIP-Datei. In jeder ZIP-Datei listet <code>SHA256SUMS</code> die Prüfsumme jeder Datei auf.",
+        "lp-zip":"Jede ZIP-Datei enthält das Paket (<code>LUXIX/LANGJA.BIN</code> oder <code>LUXIX/LANGZHS.BIN</code>), die Schriftlizenz <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> und <code>SHA256SUMS</code>.",
+        "lp-how-h":"Ein Paket installieren",
+        "lp-how1":"Entpacken Sie die ZIP-Datei auf Ihrem Computer.",
+        "lp-how2":"Kopieren Sie die Dateien aus dem darin enthaltenen Ordner <code>LUXIX</code> in den Ordner <code>LUXIX</code> im Stammverzeichnis der Karte, neben <code>LUXIXCFG.BIN</code>. Lassen Sie die Dateinamen unverändert.",
+        "lp-how3":"Setzen Sie die Karte wieder in die Kamera ein, halten Sie <b>DISP.</b> gedrückt, um LUXIX zu öffnen, gehen Sie zu <b>SETTINGS</b> -> <b>Language</b> (Sprache), drücken Sie <b>SET</b>, wählen Sie die Sprache und drücken Sie <b>SET</b>.",
+        "lp-how-more":"Alle Schritte, mit der Ordnerstruktur der Karte: <a href='../install.html#language'>Sprache auswählen</a> in der Installationsanleitung.",
+        "lp-ver":"<b>Welches Paket?</b> Das für Ihre LUXIX-Version erstellte. Ein Paket, das für ein älteres LUXIX erstellt wurde, funktioniert auch mit einem neueren; was es nicht übersetzt, erscheint auf Englisch. Ein Paket, das ein neueres LUXIX braucht, ist in der Liste LANGUAGE ausgegraut: Aktualisieren Sie zuerst LUXIX.",
+        "lp-font":"<b>Keine Schriftdatei nötig.</b> Jedes Paket bringt seine eigenen Schriftzeichen mit. <code>OFLNOTO.TXT</code> ist die Lizenz (SIL Open Font License 1.1) der Schrift Noto Sans CJK in den Paketen. Die Kamera liest sie nie; lassen Sie die Datei neben den Paketen liegen, denn die Lizenz begleitet die Schrift.",
+        "lg-10s":"<b>Etwa 10 Sekunden lang Englisch nach dem Einschalten ist normal.</b> Wenn Sie die Kamera einschalten, zeigt LUXIX etwa 10 Sekunden lang Englisch und wechselt dann von selbst in Ihre Sprache. Das ist eine Sicherheitsverzögerung, kein Fehler: LUXIX liest Ihre gespeicherten Einstellungen erst, wenn die Kamera vollständig gestartet ist."
+      },
+      zh: {
+        "meta-title":"语言包 - 适用于 LUMIX GX9 的 LUXIX",
+        "meta-desc":"适用于 LUMIX GX9 的 LUXIX 语言包：日语和简体中文，每种语言、每个 LUXIX 版本各一个 zip 文件。英语和越南语为内置语言。",
+        "nav-home":"首页",
+        "nav-start":"快速上手",
+        "nav-install":"安装",
+        "nav-faq":"常见问题",
+        "nav-changelog":"更新日志",
+        "nav-safety":"安全",
+        "nav-contribute":"参与贡献",
+        "nav-tribute":"致谢",
+        "star":"Star",
+        "sponsor":"赞助",
+        "kofi":"咖啡",
+        "foot":"面向 LUMIX GX9 的社区胶片风格固件项目",
+        "cr5":"非官方社区项目。与松下无任何关联，亦未获其认可。不提供任何担保。使用风险由您自行承担。",
+        "lp-kicker":"语言",
+        "lp-title":"语言包",
+        "lp-lead":"LUXIX 内置英语和越南语。如需其他语言，请下载该语言适用于您的 LUXIX 版本的语言包，并复制到卡上。",
+        "lp-aria-ver":"LUXIX 版本",
+        "lp-th-lang":"语言",
+        "lp-th-code":"代码",
+        "lp-th-file":"文件",
+        "lp-th-made":"适用版本",
+        "lp-th-dl":"下载",
+        "lp-th-sha":"SHA-256",
+        "lp-n-en":"英语",
+        "lp-n-vi":"越南语",
+        "lp-n-ja":"日语",
+        "lp-n-zh":"",
+        "lp-builtin":"内置",
+        "lp-sha-note":"SHA-256 是 zip 文件的校验和。每个 zip 中的 <code>SHA256SUMS</code> 列出了其中每个文件的校验和。",
+        "lp-zip":"每个 zip 中包含语言包（<code>LUXIX/LANGJA.BIN</code> 或 <code>LUXIX/LANGZHS.BIN</code>）、字体许可证 <code>LUXIX/OFLNOTO.TXT</code>、<code>README.txt</code> 和 <code>SHA256SUMS</code>。",
+        "lp-how-h":"安装语言包",
+        "lp-how1":"请在电脑上解压该文件。",
+        "lp-how2":"请将解压出的 <code>LUXIX</code> 文件夹中的文件复制到卡的根目录下的 <code>LUXIX</code> 文件夹中，与 <code>LUXIXCFG.BIN</code> 放在一起。请保持文件名不变。",
+        "lp-how3":"请把卡插回相机，按住 <b>DISP.</b> 打开 LUXIX，进入 <b>SETTINGS</b>（设置） -> <b>Language</b>（语言），按 <b>SET</b>，选择语言后再按 <b>SET</b>。",
+        "lp-how-more":"完整步骤及卡上的文件布局，请见安装指南中的<a href='../install.html#language'>选择语言</a>。",
+        "lp-ver":"<b>选哪个语言包？</b>为您的 LUXIX 版本制作的那个。为旧版 LUXIX 制作的语言包在新版上仍可使用；未翻译的内容会以英文显示。需要更新版 LUXIX 的语言包在 LANGUAGE 列表中显示为灰色：请先更新 LUXIX。",
+        "lp-font":"<b>无需字体文件。</b>每个语言包都自带所需的字符。<code>OFLNOTO.TXT</code> 是语言包内 Noto Sans CJK 字体的许可证（SIL Open Font License 1.1）。相机从不读取它；请把它和语言包放在一起，因为许可证要随字体一起提供。",
+        "lg-10s":"<b>开机后约 10 秒内显示英文是正常的。</b>打开相机后，LUXIX 会先显示约 10 秒英文，然后自动切换为您的语言。这是一种安全的延迟，并非故障：LUXIX 要等相机稳定下来后才会读取您保存的设置。"
+      },
+      ja: {
+        "meta-title":"言語パック - LUMIX GX9用LUXIX",
+        "meta-desc":"LUMIX GX9用LUXIXの言語パック：日本語と簡体字中国語。zipファイルは言語とLUXIXのバージョンごとに1つです。英語とベトナム語は内蔵されています。",
+        "nav-home":"ホーム",
+        "nav-start":"はじめに",
+        "nav-install":"インストール",
+        "nav-faq":"よくあるご質問",
+        "nav-changelog":"更新履歴",
+        "nav-safety":"安全",
+        "nav-contribute":"参加・協力",
+        "nav-tribute":"謝辞",
+        "star":"スター",
+        "sponsor":"スポンサー",
+        "kofi":"コーヒー",
+        "foot":"LUMIX GX9のためのコミュニティ製フィルムファームウェアプロジェクト",
+        "cr5":"非公式のコミュニティプロジェクトです。パナソニックとは提携しておらず、承認も受けていません。無保証です。ご自身の責任でご使用ください。",
+        "lp-kicker":"言語",
+        "lp-title":"言語パック",
+        "lp-lead":"LUXIXには英語とベトナム語が内蔵されています。ほかの言語を使うには、お使いのLUXIXのバージョンに合ったその言語のパックをダウンロードし、カードにコピーしてください。",
+        "lp-aria-ver":"LUXIXのバージョン",
+        "lp-th-lang":"言語",
+        "lp-th-code":"コード",
+        "lp-th-file":"ファイル",
+        "lp-th-made":"対応バージョン",
+        "lp-th-dl":"ダウンロード",
+        "lp-th-sha":"SHA-256",
+        "lp-n-en":"英語",
+        "lp-n-vi":"ベトナム語",
+        "lp-n-ja":"",
+        "lp-n-zh":"簡体字中国語",
+        "lp-builtin":"内蔵",
+        "lp-sha-note":"SHA-256はzipファイルのチェックサムです。各zipの中の<code>SHA256SUMS</code>には、すべてのファイルのチェックサムが記載されています。",
+        "lp-zip":"各zipには、言語パック（<code>LUXIX/LANGJA.BIN</code>または<code>LUXIX/LANGZHS.BIN</code>）、フォントのライセンス<code>LUXIX/OFLNOTO.TXT</code>、<code>README.txt</code>、<code>SHA256SUMS</code>が入っています。",
+        "lp-how-h":"言語パックのインストール",
+        "lp-how1":"パソコンでzipファイルを解凍してください。",
+        "lp-how2":"解凍してできた<code>LUXIX</code>フォルダー内のファイルを、カードのルートにある<code>LUXIX</code>フォルダーに、<code>LUXIXCFG.BIN</code>と並べてコピーしてください。ファイル名は変更しないでください。",
+        "lp-how3":"カードをカメラに戻し、<b>DISP.</b>を長押ししてLUXIXを開き、<b>SETTINGS</b>（設定） → <b>Language</b>（言語）で<b>SET</b>を押してから、言語を選んで<b>SET</b>を押してください。",
+        "lp-how-more":"すべての手順とカード内のファイル構成は、インストールガイドの<a href='../install.html#language'>言語の選択</a>をご覧ください。",
+        "lp-ver":"<b>どのパックを使う？</b>お使いのLUXIXのバージョン向けに作られたパックです。古いLUXIX向けのパックも新しいLUXIXで使えます。翻訳されていない部分は英語で表示されます。より新しいLUXIXが必要なパックは、LANGUAGE一覧でグレー表示になります。先にLUXIXをアップデートしてください。",
+        "lp-font":"<b>フォントファイルは不要です。</b>各パックには、表示用の文字が入っています。<code>OFLNOTO.TXT</code>は、パックに含まれるNoto Sans CJKフォントのライセンス（SIL Open Font License 1.1）です。カメラがこのファイルを読むことはありません。ライセンスはフォントと一緒に配布するものなので、パックと同じ場所に置いておいてください。",
+        "lg-10s":"<b>電源を入れてから約10秒間、英語で表示されるのは正常です。</b>カメラの電源を入れると、LUXIXは約10秒間英語で表示され、そのあと自動的に設定した言語に切り換わります。これは安全のための待ち時間で、故障ではありません。LUXIXが保存された設定を読み込むのは、カメラの動作が落ち着いてからです。"
+      },
+      fr: {
+        "meta-title":"Packs de langue - LUXIX pour le LUMIX GX9",
+        "meta-desc":"Packs de langue LUXIX pour le LUMIX GX9 : japonais et chinois simplifié, un ZIP par langue et par version de LUXIX. L'anglais et le vietnamien sont intégrés.",
+        "nav-home":"Accueil",
+        "nav-start":"Premiers pas",
+        "nav-install":"Installation",
+        "nav-faq":"FAQ",
+        "nav-changelog":"Journal des modifications",
+        "nav-safety":"Sécurité",
+        "nav-contribute":"Contribuer",
+        "nav-tribute":"Remerciements",
+        "star":"Star",
+        "sponsor":"Sponsoriser",
+        "kofi":"Café",
+        "foot":"Un projet communautaire de firmware à rendus argentiques pour le LUMIX GX9",
+        "cr5":"Projet communautaire non officiel. Ni affilié à Panasonic, ni approuvé par Panasonic. Aucune garantie. Utilisation à vos propres risques.",
+        "lp-kicker":"Langues",
+        "lp-title":"Packs de langue",
+        "lp-lead":"L'anglais et le vietnamien sont intégrés à LUXIX. Pour une autre langue, téléchargez son pack pour votre version de LUXIX et copiez-le sur la carte.",
+        "lp-aria-ver":"Version de LUXIX",
+        "lp-th-lang":"Langue",
+        "lp-th-code":"Code",
+        "lp-th-file":"Fichier",
+        "lp-th-made":"Conçu pour",
+        "lp-th-dl":"Téléchargement",
+        "lp-th-sha":"SHA-256",
+        "lp-n-en":"anglais",
+        "lp-n-vi":"vietnamien",
+        "lp-n-ja":"japonais",
+        "lp-n-zh":"chinois simplifié",
+        "lp-builtin":"Intégré",
+        "lp-sha-note":"La valeur SHA-256 est la somme de contrôle de l'archive ZIP. Dans chaque archive, <code>SHA256SUMS</code> donne la somme de contrôle de chaque fichier.",
+        "lp-zip":"Chaque archive ZIP contient le pack (<code>LUXIX/LANGJA.BIN</code> ou <code>LUXIX/LANGZHS.BIN</code>), la licence de la police <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> et <code>SHA256SUMS</code>.",
+        "lp-how-h":"Installer un pack",
+        "lp-how1":"Décompressez l'archive sur votre ordinateur.",
+        "lp-how2":"Copiez les fichiers du dossier <code>LUXIX</code> qu'elle contient dans le dossier <code>LUXIX</code> à la racine de la carte, à côté de <code>LUXIXCFG.BIN</code>. Gardez les noms de fichiers tels quels.",
+        "lp-how3":"Remettez la carte dans l'appareil, maintenez <b>DISP.</b> pour ouvrir LUXIX, allez dans <b>SETTINGS</b> -> <b>Language</b> (langue), appuyez sur <b>SET</b>, choisissez la langue et appuyez sur <b>SET</b>.",
+        "lp-how-more":"Toutes les étapes, avec l'arborescence de la carte : <a href='../install.html#language'>Choisir une langue</a> dans le guide d'installation.",
+        "lp-ver":"<b>Quel pack ?</b> Celui conçu pour votre version de LUXIX. Un pack conçu pour un LUXIX plus ancien fonctionne aussi sur un plus récent ; ce qu'il ne traduit pas s'affiche en anglais. Un pack qui nécessite un LUXIX plus récent est grisé dans la liste LANGUAGE : mettez d'abord LUXIX à jour.",
+        "lp-font":"<b>Aucun fichier de police nécessaire.</b> Chaque pack contient ses propres caractères. <code>OFLNOTO.TXT</code> est la licence (SIL Open Font License 1.1) de la police Noto Sans CJK incluse dans les packs. L'appareil ne lit jamais ce fichier ; gardez-le à côté des packs, car la licence accompagne la police.",
+        "lg-10s":"<b>L'anglais pendant environ 10 secondes après la mise sous tension, c'est normal.</b> Quand vous allumez l'appareil, LUXIX affiche l'anglais pendant environ 10 secondes, puis passe de lui-même à votre langue. C'est un délai de sécurité, pas un défaut : LUXIX ne lit vos réglages enregistrés qu'une fois le démarrage de l'appareil terminé."
+      },
+      it: {
+        "meta-title":"Pacchetti lingua - LUXIX per la LUMIX GX9",
+        "meta-desc":"Pacchetti lingua LUXIX per la LUMIX GX9: giapponese e cinese semplificato, uno ZIP per lingua e versione di LUXIX. L'inglese e il vietnamita sono integrati.",
+        "nav-home":"Home",
+        "nav-start":"Per iniziare",
+        "nav-install":"Installazione",
+        "nav-faq":"FAQ",
+        "nav-changelog":"Registro modifiche",
+        "nav-safety":"Sicurezza",
+        "nav-contribute":"Contribuisci",
+        "nav-tribute":"Ringraziamenti",
+        "star":"Star",
+        "sponsor":"Sponsor",
+        "kofi":"Caffè",
+        "foot":"Un progetto comunitario di firmware pellicola per la LUMIX GX9",
+        "cr5":"Progetto comunitario non ufficiale. Non affiliato né approvato da Panasonic. Nessuna garanzia. Usalo a tuo rischio.",
+        "lp-kicker":"Lingue",
+        "lp-title":"Pacchetti lingua",
+        "lp-lead":"In LUXIX l'inglese e il vietnamita sono integrati. Per un'altra lingua, scarica il suo pacchetto per la tua versione di LUXIX e copialo sulla scheda.",
+        "lp-aria-ver":"Versione di LUXIX",
+        "lp-th-lang":"Lingua",
+        "lp-th-code":"Codice",
+        "lp-th-file":"File",
+        "lp-th-made":"Creato per",
+        "lp-th-dl":"Download",
+        "lp-th-sha":"SHA-256",
+        "lp-n-en":"inglese",
+        "lp-n-vi":"vietnamita",
+        "lp-n-ja":"giapponese",
+        "lp-n-zh":"cinese semplificato",
+        "lp-builtin":"Integrato",
+        "lp-sha-note":"Il valore SHA-256 è il checksum dell'archivio ZIP. In ogni archivio, <code>SHA256SUMS</code> elenca il checksum di ogni file.",
+        "lp-zip":"Ogni archivio ZIP contiene il pacchetto (<code>LUXIX/LANGJA.BIN</code> o <code>LUXIX/LANGZHS.BIN</code>), la licenza del font <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> e <code>SHA256SUMS</code>.",
+        "lp-how-h":"Installare un pacchetto",
+        "lp-how1":"Estrai l'archivio sul tuo computer.",
+        "lp-how2":"Copia i file della sua cartella <code>LUXIX</code> nella cartella <code>LUXIX</code> che si trova nella cartella principale della scheda, accanto a <code>LUXIXCFG.BIN</code>. Lascia i nomi dei file come sono.",
+        "lp-how3":"Reinserisci la scheda nella fotocamera, tieni premuto <b>DISP.</b> per aprire LUXIX, vai in <b>SETTINGS</b> -> <b>Language</b> (lingua), premi <b>SET</b>, scegli la lingua e premi <b>SET</b>.",
+        "lp-how-more":"Tutti i passaggi, con la struttura delle cartelle della scheda: <a href='../install.html#language'>Scegli una lingua</a> nella guida all'installazione.",
+        "lp-ver":"<b>Quale pacchetto?</b> Quello creato per la tua versione di LUXIX. Un pacchetto creato per una LUXIX più vecchia funziona anche su una più recente; ciò che non traduce viene mostrato in inglese. Un pacchetto che richiede una LUXIX più recente appare in grigio nell'elenco LANGUAGE: aggiorna prima LUXIX.",
+        "lp-font":"<b>Non serve un file del font.</b> Ogni pacchetto contiene i propri caratteri. <code>OFLNOTO.TXT</code> è la licenza (SIL Open Font License 1.1) del font Noto Sans CJK incluso nei pacchetti. La fotocamera non lo legge mai; tienilo accanto ai pacchetti, perché la licenza accompagna il font.",
+        "lg-10s":"<b>L'inglese per circa 10 secondi dopo l'accensione è normale.</b> Quando accendi la fotocamera, LUXIX mostra l'inglese per circa 10 secondi, poi passa da solo alla tua lingua. È un ritardo di sicurezza, non un difetto: LUXIX legge le tue impostazioni salvate solo quando la fotocamera ha finito di avviarsi."
+      },
+      ru: {
+        "meta-title":"Языковые пакеты - LUXIX для LUMIX GX9",
+        "meta-desc":"Языковые пакеты LUXIX для LUMIX GX9: японский и упрощённый китайский, по одному zip-архиву на язык и версию LUXIX. Английский и вьетнамский встроены.",
+        "nav-home":"Главная",
+        "nav-start":"Начало работы",
+        "nav-install":"Установка",
+        "nav-faq":"FAQ",
+        "nav-changelog":"Журнал изменений",
+        "nav-safety":"Безопасность",
+        "nav-contribute":"Участие",
+        "nav-tribute":"Благодарности",
+        "star":"Star",
+        "sponsor":"Поддержать",
+        "kofi":"Кофе",
+        "foot":"Проект сообщества: плёночная прошивка для LUMIX GX9",
+        "cr5":"Неофициальный проект сообщества. Не связан с Panasonic и не одобрен ею. Без гарантий. Используйте на свой страх и риск.",
+        "lp-kicker":"Языки",
+        "lp-title":"Языковые пакеты",
+        "lp-lead":"В LUXIX встроены английский и вьетнамский. Для другого языка скачайте его пакет для вашей версии LUXIX и скопируйте на карту.",
+        "lp-aria-ver":"Версия LUXIX",
+        "lp-th-lang":"Язык",
+        "lp-th-code":"Код",
+        "lp-th-file":"Файл",
+        "lp-th-made":"Для версии",
+        "lp-th-dl":"Скачать",
+        "lp-th-sha":"SHA-256",
+        "lp-n-en":"английский",
+        "lp-n-vi":"вьетнамский",
+        "lp-n-ja":"японский",
+        "lp-n-zh":"упрощённый китайский",
+        "lp-builtin":"Встроенный",
+        "lp-sha-note":"SHA-256 - это контрольная сумма zip-архива. Внутри каждого архива файл <code>SHA256SUMS</code> содержит контрольные суммы всех файлов.",
+        "lp-zip":"В каждом архиве - пакет (<code>LUXIX/LANGJA.BIN</code> или <code>LUXIX/LANGZHS.BIN</code>), лицензия шрифта <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> и <code>SHA256SUMS</code>.",
+        "lp-how-h":"Установка пакета",
+        "lp-how1":"Распакуйте файл на компьютере.",
+        "lp-how2":"Скопируйте файлы из папки <code>LUXIX</code> распакованного архива в папку <code>LUXIX</code> в корне карты, рядом с <code>LUXIXCFG.BIN</code>. Имена файлов не меняйте.",
+        "lp-how3":"Вставьте карту обратно в камеру, удерживайте <b>DISP.</b>, чтобы открыть LUXIX, перейдите в <b>SETTINGS</b> -> <b>Language</b>, нажмите <b>SET</b>, выберите язык и нажмите <b>SET</b>.",
+        "lp-how-more":"Все шаги и расположение файлов на карте - в разделе <a href='../install.html#language'>«Выбор языка»</a> руководства по установке.",
+        "lp-ver":"<b>Какой пакет нужен?</b> Тот, что сделан для вашей версии LUXIX. Пакет для более старой LUXIX работает и на более новой; всё, что в нём не переведено, показывается на английском. Пакет, которому нужна более новая LUXIX, в списке LANGUAGE отображается серым: сначала обновите LUXIX.",
+        "lp-font":"<b>Файл шрифта не нужен.</b> Каждый пакет содержит собственные символы. <code>OFLNOTO.TXT</code> - это лицензия (SIL Open Font License 1.1) шрифта Noto Sans CJK, входящего в пакеты. Камера этот файл никогда не читает; держите его рядом с пакетами, потому что лицензия распространяется вместе со шрифтом.",
+        "lg-10s":"<b>Английский около 10 секунд после включения - это нормально.</b> Когда вы включаете камеру, LUXIX около 10 секунд показывает английский, а затем сама переключается на ваш язык. Это безопасная задержка, а не сбой: LUXIX читает ваши сохранённые настройки, только когда камера полностью запустится."
+      },
+      uk: {
+        "meta-title":"Мовні пакети - LUXIX для LUMIX GX9",
+        "meta-desc":"Мовні пакети LUXIX для LUMIX GX9: японська та спрощена китайська, по одному zip-архіву на мову й версію LUXIX. Англійська та в’єтнамська вбудовані.",
+        "nav-home":"Головна",
+        "nav-start":"Початок роботи",
+        "nav-install":"Встановлення",
+        "nav-faq":"FAQ",
+        "nav-changelog":"Журнал змін",
+        "nav-safety":"Безпека",
+        "nav-contribute":"Долучитися",
+        "nav-tribute":"Подяки",
+        "star":"Star",
+        "sponsor":"Підтримати",
+        "kofi":"Кава",
+        "foot":"Проєкт плівкової прошивки від спільноти для LUMIX GX9",
+        "cr5":"Неофіційний проєкт спільноти. Не пов’язаний із компанією Panasonic і не схвалений нею. Без гарантій. Використовуйте на власний ризик.",
+        "lp-kicker":"Мови",
+        "lp-title":"Мовні пакети",
+        "lp-lead":"LUXIX має вбудовані англійську та в’єтнамську мови. Для іншої мови завантажте її пакет для вашої версії LUXIX і скопіюйте його на карту.",
+        "lp-aria-ver":"Версія LUXIX",
+        "lp-th-lang":"Мова",
+        "lp-th-code":"Код",
+        "lp-th-file":"Файл",
+        "lp-th-made":"Для версії",
+        "lp-th-dl":"Завантажити",
+        "lp-th-sha":"SHA-256",
+        "lp-n-en":"англійська",
+        "lp-n-vi":"в’єтнамська",
+        "lp-n-ja":"японська",
+        "lp-n-zh":"спрощена китайська",
+        "lp-builtin":"Вбудована",
+        "lp-sha-note":"SHA-256 - це контрольна сума zip-архіву. Усередині кожного архіву файл <code>SHA256SUMS</code> містить контрольні суми всіх файлів.",
+        "lp-zip":"Кожен архів містить пакет (<code>LUXIX/LANGJA.BIN</code> або <code>LUXIX/LANGZHS.BIN</code>), ліцензію шрифту <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> і <code>SHA256SUMS</code>.",
+        "lp-how-h":"Встановлення пакета",
+        "lp-how1":"Розпакуйте файл на комп’ютері.",
+        "lp-how2":"Скопіюйте файли з папки <code>LUXIX</code> розпакованого архіву в папку <code>LUXIX</code> у корені карти, поруч із <code>LUXIXCFG.BIN</code>. Імена файлів не змінюйте.",
+        "lp-how3":"Вставте карту назад у камеру, утримуйте <b>DISP.</b>, щоб відкрити LUXIX, перейдіть до <b>SETTINGS</b> -> <b>Language</b>, натисніть <b>SET</b>, виберіть мову й натисніть <b>SET</b>.",
+        "lp-how-more":"Усі кроки та розташування файлів на карті - у розділі <a href='../install.html#language'>«Вибір мови»</a> посібника зі встановлення.",
+        "lp-ver":"<b>Який пакет?</b> Той, що створений для вашої версії LUXIX. Пакет для старішої LUXIX працює й на новішій; усе, що в ньому не перекладено, показується англійською. Пакет, якому потрібна новіша LUXIX, у списку LANGUAGE позначено сірим: спершу оновіть LUXIX.",
+        "lp-font":"<b>Файл шрифту не потрібен.</b> Кожен пакет містить власні символи. <code>OFLNOTO.TXT</code> - це ліцензія (SIL Open Font License 1.1) шрифту Noto Sans CJK, що міститься в пакетах. Камера ніколи не читає цей файл; тримайте його поруч із пакетами, бо ліцензія поширюється разом зі шрифтом.",
+        "lg-10s":"<b>Англійська приблизно 10 секунд після ввімкнення - це нормально.</b> Коли ви вмикаєте камеру, LUXIX близько 10 секунд показує англійську, а потім сама перемикається на вашу мову. Це безпечна затримка, а не збій: LUXIX читає ваші збережені налаштування лише тоді, коли камера повністю запуститься."
+      },
+      es: {
+        "meta-title":"Paquetes de idioma - LUXIX para la LUMIX GX9",
+        "meta-desc":"Paquetes de idioma de LUXIX para la LUMIX GX9: japonés y chino simplificado, un zip por idioma y versión de LUXIX. El inglés y el vietnamita vienen integrados.",
+        "nav-home":"Inicio",
+        "nav-start":"Primeros pasos",
+        "nav-install":"Instalación",
+        "nav-faq":"FAQ",
+        "nav-changelog":"Registro de cambios",
+        "nav-safety":"Seguridad",
+        "nav-contribute":"Contribuir",
+        "nav-tribute":"Agradecimientos",
+        "star":"Star",
+        "sponsor":"Apoyar",
+        "kofi":"Café",
+        "foot":"Un proyecto comunitario de firmware de looks de película para la LUMIX GX9",
+        "cr5":"Proyecto comunitario no oficial. Sin afiliación ni respaldo de Panasonic. Sin garantía. Úselo bajo su propia responsabilidad.",
+        "lp-kicker":"Idiomas",
+        "lp-title":"Paquetes de idioma",
+        "lp-lead":"LUXIX trae el inglés y el vietnamita integrados. Para otro idioma, descargue el paquete de ese idioma para su versión de LUXIX y cópielo en la tarjeta.",
+        "lp-aria-ver":"Versión de LUXIX",
+        "lp-th-lang":"Idioma",
+        "lp-th-code":"Código",
+        "lp-th-file":"Archivo",
+        "lp-th-made":"Hecho para",
+        "lp-th-dl":"Descarga",
+        "lp-th-sha":"SHA-256",
+        "lp-n-en":"inglés",
+        "lp-n-vi":"vietnamita",
+        "lp-n-ja":"japonés",
+        "lp-n-zh":"chino simplificado",
+        "lp-builtin":"Integrado",
+        "lp-sha-note":"El SHA-256 es la suma de verificación del zip. Dentro de cada zip, <code>SHA256SUMS</code> indica la suma de verificación de cada archivo.",
+        "lp-zip":"Cada zip contiene el paquete (<code>LUXIX/LANGJA.BIN</code> o <code>LUXIX/LANGZHS.BIN</code>), la licencia de la fuente <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> y <code>SHA256SUMS</code>.",
+        "lp-how-h":"Instalar un paquete",
+        "lp-how1":"Descomprima el archivo en su PC.",
+        "lp-how2":"Copie los archivos de la carpeta <code>LUXIX</code> del zip descomprimido en la carpeta <code>LUXIX</code> de la raíz de la tarjeta, junto a <code>LUXIXCFG.BIN</code>. No cambie los nombres de archivo.",
+        "lp-how3":"Vuelva a poner la tarjeta en la cámara, mantenga pulsado <b>DISP.</b> para abrir LUXIX, vaya a <b>SETTINGS</b> -> <b>Language</b>, pulse <b>SET</b>, elija el idioma y pulse <b>SET</b>.",
+        "lp-how-more":"Todos los pasos, con la disposición de los archivos en la tarjeta: <a href='../install.html#language'>Elegir un idioma</a> en la guía de instalación.",
+        "lp-ver":"<b>¿Qué paquete?</b> El hecho para su versión de LUXIX. Un paquete hecho para una versión anterior de LUXIX sigue funcionando en una más reciente; lo que no traduzca aparece en inglés. Un paquete que necesita una versión más reciente de LUXIX aparece en gris en la lista LANGUAGE: actualice primero LUXIX.",
+        "lp-font":"<b>No hace falta ningún archivo de fuente.</b> Cada paquete lleva sus propios caracteres. <code>OFLNOTO.TXT</code> es la licencia (SIL Open Font License 1.1) de la fuente Noto Sans CJK incluida en los paquetes. La cámara nunca lee ese archivo; guárdelo junto a los paquetes, porque la licencia acompaña a la fuente.",
+        "lg-10s":"<b>Es normal ver el inglés durante unos 10 segundos tras el encendido.</b> Al encender la cámara, LUXIX aparece en inglés durante unos 10 segundos y luego cambia automáticamente a su idioma. Es una espera de seguridad, no un fallo: LUXIX lee sus ajustes guardados solo cuando la cámara ya se ha estabilizado."
+      }
+    };
+  </script>
+  <script src="../assets/js/site.js?v=16"></script>
+  <script>
+    // Version tabs: show the panel of the clicked version (one per LUXIX version; the first is open without JS)
+    document.querySelectorAll('.ostab-btn[data-ver]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var v=b.getAttribute('data-ver');
+        document.querySelectorAll('.ostab-btn[data-ver]').forEach(function(x){ var on=x===b; x.classList.toggle('active',on); x.setAttribute('aria-selected',on?'true':'false'); });
+        document.querySelectorAll('.ostab-panel[data-ver]').forEach(function(p){ p.classList.toggle('hidden',p.getAttribute('data-ver')!==v); });
+      });
+    });
+  </script>
+</body>
+</html>

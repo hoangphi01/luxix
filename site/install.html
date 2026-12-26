@@ -269,6 +269,34 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
           <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="cu-prep"><b>Before you copy.</b> Rename each file to at most 8 letters or digits with <code>.CUB</code> or <code>.S5L</code>, use a <b>FAT32</b> card (as for the install), and make the <code>CUSTLUTS</code> folder at the card root. No LUTs yet? CUSTOM LUTS shows a SHOW GUIDE button with these steps inside the camera.</p></div>
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="cu-warn"><b>A LUT does not show up?</b> Check the name first: <code>Teal Flat.cube</code> and <code>TEALFLAT.cube</code> are skipped, <code>TEALFLAT.CUB</code> works. Then check that the folder is at the card root, the file has at most 33 points, and there are no more than 16 of each type.</p></div>
 
+          <h2 id="language" data-i="lg-h">Choose a language</h2>
+          <p data-i="lg-p1">Since 0.3.2 LUXIX has <b>English and Vietnamese built in</b>. Every other language is an optional <b>language pack</b> that you copy to the card. The first packs are <b>Japanese</b> and <b>Simplified Chinese</b>.</p>
+          <pre class="filetree">DCIM\           <b data-i="ft-photos">your photos and videos</b>
+LUXIX\          <b data-i="ft-luxix">LUXIX's own folder</b>
+  LUXIXCFG.BIN  <b data-i="ft-cfg">your saved settings</b>
+  LANGJA.BIN    <b data-i="ft-ja">the Japanese pack</b>
+  LANGZHS.BIN   <b data-i="ft-zh">the Simplified Chinese pack</b>
+  OFLNOTO.TXT   <b data-i="ft-ofl">the font licence</b>
+GX9LDR.BIN      <b data-i="ft-runtime">the LUXIX runtime</b>
+NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
+          <div class="spec" style="margin-top:18px">
+            <div class="row"><div class="k" data-i="lg-1k">What a pack is</div><div class="v" data-i="lg-1v">One file per language: <code>LANGJA.BIN</code> (Japanese), <code>LANGZHS.BIN</code> (Simplified Chinese). It holds the translated menus and the letters to draw them</div></div>
+            <div class="row"><div class="k" data-i="lg-2k">Where to download it</div><div class="v" data-i="lg-2v">On the <a href='pages/languages.html'>language packs page</a>: one zip per language and LUXIX version</div></div>
+            <div class="row"><div class="k" data-i="lg-3k">Which version</div><div class="v" data-i="lg-3v">The pack made for your LUXIX version. The LANGUAGE list shows it next to each pack, e.g. <b>0.3.2 r1</b> (made for 0.3.2, revision 1). A pack made for an older LUXIX still works on a newer one; anything it does not translate shows in English</div></div>
+            <div class="row"><div class="k" data-i="lg-4k">Where it goes</div><div class="v" data-i="lg-4v">In the <code>LUXIX</code> folder at the root of the card - the same folder as <code>LUXIXCFG.BIN</code>, where LUXIX keeps your saved settings. Keep the file names as they are</div></div>
+            <div class="row"><div class="k" data-i="lg-5k">Font file needed?</div><div class="v" data-i="lg-5v">No. Each pack carries its own letters. <code>OFLNOTO.TXT</code> is the licence (SIL Open Font License 1.1) of the Noto Sans CJK font inside the packs: the camera never reads it, but keep it next to the packs, because the licence travels with the font</div></div>
+          </div>
+          <h3 data-i="lg-sw-h">Switch the language</h3>
+          <ol>
+            <li data-i="lg-sw1">Hold <b>DISP.</b> to open LUXIX, go to <b>SETTINGS</b> -> <b>Language</b> and press <b>SET</b>: the LANGUAGE list opens.</li>
+            <li data-i="lg-sw2">Pick a language with <b>UP / DOWN</b> or the dial, then press <b>SET</b>.</li>
+            <li data-i="lg-sw3">The list stays open. <b>Q.MENU</b> or the trash button goes back.</li>
+          </ol>
+          <p data-i="lg-sw-guide">Your choice is saved on the card with your other settings. The last row of the list, <b>How to add languages</b>, opens a two-page guide on the camera.</p>
+          <div class="callout"><i data-lucide="info"></i><p data-i="lg-10s"><b>English for about 10 seconds after power-on is normal.</b> When you switch the camera on, LUXIX shows English for about 10 seconds, then changes to your language by itself. This is a safe delay, not a fault: LUXIX reads your saved settings only once the camera has settled.</p></div>
+          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="lg-prep"><b>Before you copy.</b> Download the pack made for your LUXIX version and check it against the <code>SHA256SUMS</code> file in the zip. Copy the files into the <code>LUXIX</code> folder - do not replace the folder: your saved settings (<code>LUXIXCFG.BIN</code>) are in it.</p></div>
+          <p style="margin-top:18px"><a class="button primary" href="pages/languages.html"><i data-lucide="languages"></i> <span data-i="lg-btn">Download a language pack</span></a></p>
+
           <h2 id="uninstall" data-i="in-h8">Uninstall and revert</h2>
           <p data-i="in-p8">Take the card out (or delete GX9LDR.BIN and NOVALUTS.BIN from it) and the camera behaves as a stock GX9. The firmware step leaves a tiny inert loader that does nothing without the card. To return the EEPROM fully to factory, write your original <b>GX9F.TXT</b> (<b>GX7M3F.TXT</b> on a GX7 Mark III) back with <b>SDALL &rarr; DSC (ID CHECK)</b> in the service-mode ROM BACKUP menu - which is why Step 2's back-up matters.</p>
 
@@ -471,7 +499,32 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "in-h8":"Uninstall and revert",
       "in-p8":"Take the card out (or delete GX9LDR.BIN and NOVALUTS.BIN from it) and the camera behaves as a stock GX9. The firmware step leaves a tiny inert loader that does nothing without the card. To return the EEPROM fully to factory, write your original <b>GX9F.TXT</b> (<b>GX7M3F.TXT</b> on a GX7 Mark III) back with <b>SDALL &rarr; DSC (ID CHECK)</b> in the service-mode ROM BACKUP menu - which is why Step 2's back-up matters.",
       "in-faq":"Still have questions? Read the FAQ",
-      "in-note":"<b>Verify every file against SHA256SUMS before flashing.</b> LUXIX is experimental, GX9 only, and not affiliated with or endorsed by Panasonic. No warranty - use at your own risk."
+      "in-note":"<b>Verify every file against SHA256SUMS before flashing.</b> LUXIX is experimental, GX9 only, and not affiliated with or endorsed by Panasonic. No warranty - use at your own risk.",
+      "lg-h":"Choose a language",
+      "lg-p1":"Since 0.3.2 LUXIX has <b>English and Vietnamese built in</b>. Every other language is an optional <b>language pack</b> that you copy to the card. The first packs are <b>Japanese</b> and <b>Simplified Chinese</b>.",
+      "ft-luxix":"LUXIX's own folder",
+      "ft-cfg":"your saved settings",
+      "ft-ja":"the Japanese pack",
+      "ft-zh":"the Simplified Chinese pack",
+      "ft-ofl":"the font licence",
+      "lg-1k":"What a pack is",
+      "lg-1v":"One file per language: <code>LANGJA.BIN</code> (Japanese), <code>LANGZHS.BIN</code> (Simplified Chinese). It holds the translated menus and the letters to draw them",
+      "lg-2k":"Where to download it",
+      "lg-2v":"On the <a href='pages/languages.html'>language packs page</a>: one zip per language and LUXIX version",
+      "lg-3k":"Which version",
+      "lg-3v":"The pack made for your LUXIX version. The LANGUAGE list shows it next to each pack, e.g. <b>0.3.2 r1</b> (made for 0.3.2, revision 1). A pack made for an older LUXIX still works on a newer one; anything it does not translate shows in English",
+      "lg-4k":"Where it goes",
+      "lg-4v":"In the <code>LUXIX</code> folder at the root of the card - the same folder as <code>LUXIXCFG.BIN</code>, where LUXIX keeps your saved settings. Keep the file names as they are",
+      "lg-5k":"Font file needed?",
+      "lg-5v":"No. Each pack carries its own letters. <code>OFLNOTO.TXT</code> is the licence (SIL Open Font License 1.1) of the Noto Sans CJK font inside the packs: the camera never reads it, but keep it next to the packs, because the licence travels with the font",
+      "lg-sw-h":"Switch the language",
+      "lg-sw1":"Hold <b>DISP.</b> to open LUXIX, go to <b>SETTINGS</b> -> <b>Language</b> and press <b>SET</b>: the LANGUAGE list opens.",
+      "lg-sw2":"Pick a language with <b>UP / DOWN</b> or the dial, then press <b>SET</b>.",
+      "lg-sw3":"The list stays open. <b>Q.MENU</b> or the trash button goes back.",
+      "lg-sw-guide":"Your choice is saved on the card with your other settings. The last row of the list, <b>How to add languages</b>, opens a two-page guide on the camera.",
+      "lg-10s":"<b>English for about 10 seconds after power-on is normal.</b> When you switch the camera on, LUXIX shows English for about 10 seconds, then changes to your language by itself. This is a safe delay, not a fault: LUXIX reads your saved settings only once the camera has settled.",
+      "lg-prep":"<b>Before you copy.</b> Download the pack made for your LUXIX version and check it against the <code>SHA256SUMS</code> file in the zip. Copy the files into the <code>LUXIX</code> folder - do not replace the folder: your saved settings (<code>LUXIXCFG.BIN</code>) are in it.",
+      "lg-btn":"Download a language pack"
     },
     vi: {
       "meta-title":"Cài đặt - LUXIX custom firmware cho Panasonic LUMIX GX9",
@@ -641,7 +694,32 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "ft-cube":"file .cube đã đổi tên",
       "ft-s5l":"một file .S5L",
       "og-title":"Cài đặt - LUXIX custom firmware cho Panasonic LUMIX GX9",
-      "og-desc":"Tải về, sao lưu, set policy, nạp firmware, thêm file vào thẻ, cold boot. Chỉ dành cho GX9."
+      "og-desc":"Tải về, sao lưu, set policy, nạp firmware, thêm file vào thẻ, cold boot. Chỉ dành cho GX9.",
+      "lg-h":"Chọn ngôn ngữ",
+      "lg-p1":"Từ 0.3.2, LUXIX <b>có sẵn tiếng Anh và tiếng Việt</b>. Mọi ngôn ngữ khác là một <b>gói ngôn ngữ</b> tuỳ chọn mà bạn chép vào thẻ. Các gói đầu tiên là <b>tiếng Nhật</b> và <b>tiếng Trung giản thể</b>.",
+      "ft-luxix":"thư mục riêng của LUXIX",
+      "ft-cfg":"cài đặt đã lưu của bạn",
+      "ft-ja":"gói tiếng Nhật",
+      "ft-zh":"gói tiếng Trung giản thể",
+      "ft-ofl":"giấy phép phông chữ",
+      "lg-1k":"Gói ngôn ngữ là gì",
+      "lg-1v":"Mỗi ngôn ngữ một file: <code>LANGJA.BIN</code> (tiếng Nhật), <code>LANGZHS.BIN</code> (tiếng Trung giản thể). File chứa các menu đã dịch và bộ chữ để hiển thị chúng",
+      "lg-2k":"Tải ở đâu",
+      "lg-2v":"Trên <a href='pages/languages.html'>trang gói ngôn ngữ</a>: mỗi ngôn ngữ và mỗi phiên bản LUXIX có một file zip riêng",
+      "lg-3k":"Phiên bản nào",
+      "lg-3v":"Gói dành cho phiên bản LUXIX của bạn. Danh sách LANGUAGE hiện phiên bản đó cạnh mỗi gói, ví dụ <b>0.3.2 r1</b> (dành cho 0.3.2, bản sửa đổi 1). Gói dành cho LUXIX cũ hơn vẫn chạy trên bản mới hơn; phần nào gói chưa dịch sẽ hiện bằng tiếng Anh",
+      "lg-4k":"Đặt ở đâu",
+      "lg-4v":"Trong thư mục <code>LUXIX</code> ở gốc thẻ - cùng thư mục với <code>LUXIXCFG.BIN</code>, nơi LUXIX giữ cài đặt đã lưu của bạn. Giữ nguyên tên file",
+      "lg-5k":"Có cần file phông chữ?",
+      "lg-5v":"Không. Mỗi gói đã mang sẵn bộ chữ riêng. <code>OFLNOTO.TXT</code> là giấy phép (SIL Open Font License 1.1) của phông Noto Sans CJK bên trong các gói: máy không bao giờ đọc file này, nhưng hãy để nó cạnh các gói, vì giấy phép luôn đi kèm phông chữ",
+      "lg-sw-h":"Đổi ngôn ngữ",
+      "lg-sw1":"Giữ <b>DISP.</b> để mở LUXIX, vào <b>SETTINGS</b> (CÀI ĐẶT) -> <b>Language</b> (Ngôn ngữ) rồi bấm <b>SET</b>: danh sách LANGUAGE mở ra.",
+      "lg-sw2":"Chọn ngôn ngữ bằng <b>UP / DOWN</b> hoặc xoay dial, rồi bấm <b>SET</b>.",
+      "lg-sw3":"Danh sách vẫn mở. Bấm <b>Q.MENU</b> hoặc nút thùng rác để quay lại.",
+      "lg-sw-guide":"Lựa chọn của bạn được lưu trên thẻ cùng các cài đặt khác. Dòng cuối của danh sách, <b>How to add languages</b> (Cách thêm ngôn ngữ), mở một hướng dẫn hai trang ngay trên máy.",
+      "lg-10s":"<b>Sau khi bật máy, hiện tiếng Anh khoảng 10 giây là bình thường.</b> Khi bạn bật máy, LUXIX hiện tiếng Anh khoảng 10 giây, rồi tự chuyển sang ngôn ngữ của bạn. Đây là một khoảng chờ an toàn, không phải lỗi: LUXIX chỉ đọc cài đặt đã lưu của bạn sau khi máy đã khởi động ổn định.",
+      "lg-prep":"<b>Trước khi chép.</b> Tải gói dành cho phiên bản LUXIX của bạn và đối chiếu với file <code>SHA256SUMS</code> trong file zip. Chép các file vào thư mục <code>LUXIX</code> - đừng thay cả thư mục: cài đặt đã lưu của bạn (<code>LUXIXCFG.BIN</code>) nằm trong đó.",
+      "lg-btn":"Tải gói ngôn ngữ"
     },
     de: {
       "meta-title":"Installation - LUXIX Custom-Firmware für die Panasonic LUMIX GX9",
@@ -811,7 +889,32 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "ft-pack":"das Film-LUT-Paket",
       "ft-own":"Ihre eigenen LUTs",
       "ft-cube":"eine .cube, umbenannt",
-      "ft-s5l":"eine .S5L-Datei"
+      "ft-s5l":"eine .S5L-Datei",
+      "lg-h":"Sprache auswählen",
+      "lg-p1":"Seit 0.3.2 sind in LUXIX <b>Englisch und Vietnamesisch integriert</b>. Jede andere Sprache ist ein optionales <b>Sprachpaket</b>, das Sie auf die Karte kopieren. Die ersten Pakete gibt es für <b>Japanisch</b> und <b>vereinfachtes Chinesisch</b>.",
+      "ft-luxix":"der eigene Ordner von LUXIX",
+      "ft-cfg":"Ihre gespeicherten Einstellungen",
+      "ft-ja":"das Paket für Japanisch",
+      "ft-zh":"das Paket für vereinfachtes Chinesisch",
+      "ft-ofl":"die Schriftlizenz",
+      "lg-1k":"Was ein Paket ist",
+      "lg-1v":"Eine Datei pro Sprache: <code>LANGJA.BIN</code> (Japanisch), <code>LANGZHS.BIN</code> (vereinfachtes Chinesisch). Die Datei enthält die übersetzten Menüs und die Schriftzeichen, um sie darzustellen",
+      "lg-2k":"Wo Sie es herunterladen",
+      "lg-2v":"Auf der <a href='pages/languages.html'>Seite mit den Sprachpaketen</a>: eine ZIP-Datei pro Sprache und LUXIX-Version",
+      "lg-3k":"Welche Version",
+      "lg-3v":"Das Paket für Ihre LUXIX-Version. Die Liste LANGUAGE zeigt die Version neben jedem Paket an, z. B. <b>0.3.2 r1</b> (für 0.3.2 erstellt, Revision 1). Ein Paket, das für ein älteres LUXIX erstellt wurde, funktioniert auch mit einem neueren; was es nicht übersetzt, erscheint auf Englisch",
+      "lg-4k":"Wo es hingehört",
+      "lg-4v":"In den Ordner <code>LUXIX</code> im Stammverzeichnis der Karte - denselben Ordner wie <code>LUXIXCFG.BIN</code>, in dem LUXIX Ihre gespeicherten Einstellungen aufbewahrt. Lassen Sie die Dateinamen unverändert",
+      "lg-5k":"Schriftdatei nötig?",
+      "lg-5v":"Nein. Jedes Paket bringt seine eigenen Schriftzeichen mit. <code>OFLNOTO.TXT</code> ist die Lizenz (SIL Open Font License 1.1) der Schrift Noto Sans CJK in den Paketen: Die Kamera liest sie nie, aber lassen Sie die Datei neben den Paketen liegen, denn die Lizenz begleitet die Schrift",
+      "lg-sw-h":"Sprache wechseln",
+      "lg-sw1":"Halten Sie <b>DISP.</b> gedrückt, um LUXIX zu öffnen, gehen Sie zu <b>SETTINGS</b> -> <b>Language</b> (Sprache) und drücken Sie <b>SET</b>: Die Liste LANGUAGE öffnet sich.",
+      "lg-sw2":"Wählen Sie mit <b>UP / DOWN</b> oder dem Einstellrad eine Sprache und drücken Sie dann <b>SET</b>.",
+      "lg-sw3":"Die Liste bleibt geöffnet. <b>Q.MENU</b> oder die Löschtaste führt zurück.",
+      "lg-sw-guide":"Ihre Wahl wird zusammen mit Ihren übrigen Einstellungen auf der Karte gespeichert. Die letzte Zeile der Liste, <b>How to add languages</b>, öffnet in der Kamera eine zweiseitige Anleitung.",
+      "lg-10s":"<b>Etwa 10 Sekunden lang Englisch nach dem Einschalten ist normal.</b> Wenn Sie die Kamera einschalten, zeigt LUXIX etwa 10 Sekunden lang Englisch und wechselt dann von selbst in Ihre Sprache. Das ist eine Sicherheitsverzögerung, kein Fehler: LUXIX liest Ihre gespeicherten Einstellungen erst, wenn die Kamera vollständig gestartet ist.",
+      "lg-prep":"<b>Bevor Sie kopieren.</b> Laden Sie das Paket für Ihre LUXIX-Version herunter und prüfen Sie es mit der Datei <code>SHA256SUMS</code> aus der ZIP-Datei. Kopieren Sie die Dateien in den Ordner <code>LUXIX</code> - ersetzen Sie den Ordner nicht: Darin liegen Ihre gespeicherten Einstellungen (<code>LUXIXCFG.BIN</code>).",
+      "lg-btn":"Sprachpaket herunterladen"
     },
     zh: {
       "meta-title":"安装｜适用于松下 LUMIX GX9 的 LUXIX 自定义固件",
@@ -981,7 +1084,32 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "fl-1":"拔卡",
       "alt-1":"松下 LUMIX GX9 的背面及其按钮", "alt-svc":"GX9 工程菜单的扳手标签页，第 4/4 页：Level Gauge Adjust.、ROM BACKUP、SCREEN CAPTURE、VERSION INFO DISP、ERR CODE DISP、Demo Mode 和 Format。", "alt-rom":"ROM BACKUP 菜单：DSC→SD、SDALL→DSC（ID CHECK）、SDALL→DSC（FORCE）、SDUSER→DSC（FORCE）、!→LUMIX、ADJFLAG→ALL F。",
       "aria-os":"操作系统",
-      "aria-itype":"安装类型"
+      "aria-itype":"安装类型",
+      "lg-h":"选择语言",
+      "lg-p1":"自 0.3.2 起，LUXIX <b>内置英语和越南语</b>。其他语言都是可选的<b>语言包</b>，需由您复制到卡上。首批语言包是<b>日语</b>和<b>简体中文</b>。",
+      "ft-luxix":"LUXIX 专用文件夹",
+      "ft-cfg":"您保存的设置",
+      "ft-ja":"日语语言包",
+      "ft-zh":"简体中文语言包",
+      "ft-ofl":"字体许可证",
+      "lg-1k":"什么是语言包",
+      "lg-1v":"每种语言一个文件：<code>LANGJA.BIN</code>（日语）、<code>LANGZHS.BIN</code>（简体中文）。其中包含翻译好的菜单，以及显示这些菜单所需的字符",
+      "lg-2k":"在哪里下载",
+      "lg-2v":"在<a href='pages/languages.html'>语言包页面</a>下载：每种语言、每个 LUXIX 版本各一个 zip 文件",
+      "lg-3k":"选哪个版本",
+      "lg-3v":"为您的 LUXIX 版本制作的语言包。LANGUAGE 列表会在每个语言包旁显示它适用的版本，例如 <b>0.3.2 r1</b>（为 0.3.2 制作，第 1 次修订）。为旧版 LUXIX 制作的语言包在新版上仍可使用；未翻译的内容会以英文显示",
+      "lg-4k":"放在哪里",
+      "lg-4v":"卡的根目录下的 <code>LUXIX</code> 文件夹中，也就是 <code>LUXIXCFG.BIN</code> 所在的文件夹，LUXIX 在其中保存您的设置。请保持文件名不变",
+      "lg-5k":"需要字体文件吗？",
+      "lg-5v":"不需要。每个语言包都自带所需的字符。<code>OFLNOTO.TXT</code> 是语言包内 Noto Sans CJK 字体的许可证（SIL Open Font License 1.1）：相机从不读取它，但请把它和语言包放在一起，因为许可证要随字体一起提供",
+      "lg-sw-h":"切换语言",
+      "lg-sw1":"请按住 <b>DISP.</b> 打开 LUXIX，进入 <b>SETTINGS</b>（设置） -> <b>Language</b>（语言），然后按 <b>SET</b>：LANGUAGE 列表随即打开。",
+      "lg-sw2":"请用 <b>UP / DOWN</b> 或转盘选择语言，然后按 <b>SET</b>。",
+      "lg-sw3":"列表会保持打开。按 <b>Q.MENU</b> 或删除按钮返回。",
+      "lg-sw-guide":"您的选择会与其他设置一起保存在卡上。列表最后一行 <b>How to add languages</b> 会在相机上打开一份两页的指南。",
+      "lg-10s":"<b>开机后约 10 秒内显示英文是正常的。</b>打开相机后，LUXIX 会先显示约 10 秒英文，然后自动切换为您的语言。这是一种安全的延迟，并非故障：LUXIX 要等相机稳定下来后才会读取您保存的设置。",
+      "lg-prep":"<b>复制之前。</b>请下载为您的 LUXIX 版本制作的语言包，并用 zip 中的 <code>SHA256SUMS</code> 文件进行校验。请将文件复制到 <code>LUXIX</code> 文件夹中，不要替换整个文件夹：您保存的设置（<code>LUXIXCFG.BIN</code>）就在里面。",
+      "lg-btn":"下载语言包"
     },
     ja: {
       "meta-title":"インストール｜LUXIX：LUMIX GX9／GX7MK3用カスタムファームウェア",
@@ -1151,7 +1279,32 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "ft-pack":"フィルム＋LUTパック",
       "ft-own":"自分のLUT",
       "ft-cube":".cubeを名前変更したもの",
-      "ft-s5l":".S5Lファイル"
+      "ft-s5l":".S5Lファイル",
+      "lg-h":"言語の選択",
+      "lg-p1":"0.3.2から、LUXIXには<b>英語とベトナム語が内蔵</b>されています。それ以外の言語は、カードにコピーして使う任意の<b>言語パック</b>です。最初に用意されたパックは<b>日本語</b>と<b>簡体字中国語</b>です。",
+      "ft-luxix":"LUXIX専用のフォルダー",
+      "ft-cfg":"保存された設定",
+      "ft-ja":"日本語パック",
+      "ft-zh":"簡体字中国語パック",
+      "ft-ofl":"フォントのライセンス",
+      "lg-1k":"言語パックとは",
+      "lg-1v":"1言語につき1ファイルです：<code>LANGJA.BIN</code>（日本語）、<code>LANGZHS.BIN</code>（簡体字中国語）。翻訳されたメニューと、それを表示するための文字が入っています",
+      "lg-2k":"ダウンロード先",
+      "lg-2v":"<a href='pages/languages.html'>言語パックのページ</a>から入手できます。zipファイルは言語とLUXIXのバージョンごとに1つです",
+      "lg-3k":"バージョンの選び方",
+      "lg-3v":"お使いのLUXIXのバージョン向けに作られたパックです。LANGUAGE一覧では、各パックの横にこのバージョンが表示されます。例：<b>0.3.2 r1</b>（0.3.2向け、リビジョン1）。古いLUXIX向けのパックも新しいLUXIXで使えます。翻訳されていない部分は英語で表示されます",
+      "lg-4k":"置き場所",
+      "lg-4v":"カードのルートにある<code>LUXIX</code>フォルダーの中です。LUXIXが設定を保存している<code>LUXIXCFG.BIN</code>と同じフォルダーです。ファイル名は変更しないでください",
+      "lg-5k":"フォントファイルは必要？",
+      "lg-5v":"不要です。各パックには、表示用の文字が入っています。<code>OFLNOTO.TXT</code>は、パックに含まれるNoto Sans CJKフォントのライセンス（SIL Open Font License 1.1）です。カメラがこのファイルを読むことはありませんが、ライセンスはフォントと一緒に配布するものなので、パックと同じ場所に置いておいてください",
+      "lg-sw-h":"言語の切り換え",
+      "lg-sw1":"<b>DISP.</b>を長押ししてLUXIXを開き、<b>SETTINGS</b>（設定） → <b>Language</b>（言語）を選んで<b>SET</b>を押してください。LANGUAGE一覧が開きます。",
+      "lg-sw2":"<b>UP / DOWN</b>またはダイヤルで言語を選び、<b>SET</b>を押してください。",
+      "lg-sw3":"一覧は開いたままです。<b>Q.MENU</b>または消去ボタンで戻ります。",
+      "lg-sw-guide":"選んだ言語は、ほかの設定と一緒にカードに保存されます。一覧の最後の行の<b>How to add languages</b>を開くと、2ページのガイドがカメラに表示されます。",
+      "lg-10s":"<b>電源を入れてから約10秒間、英語で表示されるのは正常です。</b>カメラの電源を入れると、LUXIXは約10秒間英語で表示され、そのあと自動的に設定した言語に切り換わります。これは安全のための待ち時間で、故障ではありません。LUXIXが保存された設定を読み込むのは、カメラの動作が落ち着いてからです。",
+      "lg-prep":"<b>コピーする前に。</b>お使いのLUXIXのバージョン向けに作られたパックをダウンロードし、zip内の<code>SHA256SUMS</code>ファイルと照合してください。ファイルは<code>LUXIX</code>フォルダーの中にコピーし、フォルダーごと置き換えないでください。保存された設定（<code>LUXIXCFG.BIN</code>）がその中に入っています。",
+      "lg-btn":"言語パックをダウンロード"
     },
     fr: {
       "meta-title":"Installation - LUXIX pour le Panasonic LUMIX GX9",
@@ -1323,7 +1476,32 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "in-h8":"Désinstaller et revenir en arrière",
       "in-p8":"Retirez la carte (ou supprimez-en GX9LDR.BIN et NOVALUTS.BIN) et l'appareil se comporte comme un GX9 d'origine. L'étape firmware laisse un minuscule chargeur inerte qui ne fait rien sans la carte. Pour remettre entièrement l'EEPROM dans son état d'usine, réécrivez votre <b>GX9F.TXT</b> d'origine (<b>GX7M3F.TXT</b> sur un GX7 Mark III) avec <b>SDALL &rarr; DSC (ID CHECK)</b> dans le menu ROM BACKUP du mode service - c'est pourquoi la sauvegarde de l'étape 2 est importante.",
       "in-faq":"Encore des questions ? Lisez la FAQ",
-      "in-note":"<b>Vérifiez chaque fichier avec SHA256SUMS avant de flasher.</b> LUXIX est expérimental, réservé au GX9, et ni affilié à Panasonic ni approuvé par Panasonic. Aucune garantie - utilisation à vos propres risques."
+      "in-note":"<b>Vérifiez chaque fichier avec SHA256SUMS avant de flasher.</b> LUXIX est expérimental, réservé au GX9, et ni affilié à Panasonic ni approuvé par Panasonic. Aucune garantie - utilisation à vos propres risques.",
+      "lg-h":"Choisir une langue",
+      "lg-p1":"Depuis la 0.3.2, <b>l'anglais et le vietnamien sont intégrés</b> à LUXIX. Toute autre langue est un <b>pack de langue</b> facultatif que vous copiez sur la carte. Les premiers packs sont le <b>japonais</b> et le <b>chinois simplifié</b>.",
+      "ft-luxix":"le dossier propre à LUXIX",
+      "ft-cfg":"vos réglages enregistrés",
+      "ft-ja":"le pack japonais",
+      "ft-zh":"le pack chinois simplifié",
+      "ft-ofl":"la licence de la police",
+      "lg-1k":"Ce qu'est un pack",
+      "lg-1v":"Un fichier par langue : <code>LANGJA.BIN</code> (japonais), <code>LANGZHS.BIN</code> (chinois simplifié). Il contient les menus traduits et les caractères pour les afficher",
+      "lg-2k":"Où le télécharger",
+      "lg-2v":"Sur la <a href='pages/languages.html'>page des packs de langue</a> : une archive ZIP par langue et par version de LUXIX",
+      "lg-3k":"Quelle version",
+      "lg-3v":"Le pack conçu pour votre version de LUXIX. La liste LANGUAGE affiche la version à côté de chaque pack, par ex. <b>0.3.2 r1</b> (conçu pour la 0.3.2, révision 1). Un pack conçu pour un LUXIX plus ancien fonctionne aussi sur un plus récent ; ce qu'il ne traduit pas s'affiche en anglais",
+      "lg-4k":"Où le placer",
+      "lg-4v":"Dans le dossier <code>LUXIX</code> à la racine de la carte - le même dossier que <code>LUXIXCFG.BIN</code>, où LUXIX conserve vos réglages enregistrés. Gardez les noms de fichiers tels quels",
+      "lg-5k":"Fichier de police nécessaire ?",
+      "lg-5v":"Non. Chaque pack contient ses propres caractères. <code>OFLNOTO.TXT</code> est la licence (SIL Open Font License 1.1) de la police Noto Sans CJK incluse dans les packs : l'appareil ne lit jamais ce fichier, mais gardez-le à côté des packs, car la licence accompagne la police",
+      "lg-sw-h":"Changer de langue",
+      "lg-sw1":"Maintenez <b>DISP.</b> pour ouvrir LUXIX, allez dans <b>SETTINGS</b> -> <b>Language</b> (langue) et appuyez sur <b>SET</b> : la liste LANGUAGE s'ouvre.",
+      "lg-sw2":"Choisissez une langue avec <b>UP / DOWN</b> ou la molette, puis appuyez sur <b>SET</b>.",
+      "lg-sw3":"La liste reste ouverte. <b>Q.MENU</b> ou la touche corbeille revient en arrière.",
+      "lg-sw-guide":"Votre choix est enregistré sur la carte avec vos autres réglages. La dernière ligne de la liste, <b>How to add languages</b>, ouvre un guide de deux pages dans l'appareil.",
+      "lg-10s":"<b>L'anglais pendant environ 10 secondes après la mise sous tension, c'est normal.</b> Quand vous allumez l'appareil, LUXIX affiche l'anglais pendant environ 10 secondes, puis passe de lui-même à votre langue. C'est un délai de sécurité, pas un défaut : LUXIX ne lit vos réglages enregistrés qu'une fois le démarrage de l'appareil terminé.",
+      "lg-prep":"<b>Avant de copier.</b> Téléchargez le pack conçu pour votre version de LUXIX et vérifiez-le avec le fichier <code>SHA256SUMS</code> de l'archive ZIP. Copiez les fichiers dans le dossier <code>LUXIX</code> - ne remplacez pas le dossier : vos réglages enregistrés (<code>LUXIXCFG.BIN</code>) s'y trouvent.",
+      "lg-btn":"Télécharger un pack de langue"
     },
     it: {
       "meta-title":"Installazione - LUXIX, firmware personalizzato per la LUMIX GX9",
@@ -1495,7 +1673,32 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "in-h8":"Disinstallare e tornare indietro",
       "in-p8":"Togli la scheda (o elimina GX9LDR.BIN e NOVALUTS.BIN dalla scheda) e la fotocamera si comporta come una GX9 di serie. Il passaggio firmware lascia un minuscolo loader inerte che senza la scheda non fa nulla. Per riportare completamente la EEPROM alle impostazioni di fabbrica, riscrivi il tuo <b>GX9F.TXT</b> originale (<b>GX7M3F.TXT</b> su una GX7 Mark III) con <b>SDALL &rarr; DSC (ID CHECK)</b> nel menu ROM BACKUP della modalità di servizio: ecco perché il backup del passaggio 2 è importante.",
       "in-faq":"Hai ancora domande? Leggi le FAQ",
-      "in-note":"<b>Verifica ogni file con SHA256SUMS prima di scrivere il firmware.</b> LUXIX è sperimentale, solo per la GX9, e non è affiliato né approvato da Panasonic. Nessuna garanzia: uso a tuo rischio."
+      "in-note":"<b>Verifica ogni file con SHA256SUMS prima di scrivere il firmware.</b> LUXIX è sperimentale, solo per la GX9, e non è affiliato né approvato da Panasonic. Nessuna garanzia: uso a tuo rischio.",
+      "lg-h":"Scegli una lingua",
+      "lg-p1":"Dalla 0.3.2 <b>l'inglese e il vietnamita sono integrati</b> in LUXIX. Ogni altra lingua è un <b>pacchetto lingua</b> facoltativo che copi sulla scheda. I primi pacchetti sono il <b>giapponese</b> e il <b>cinese semplificato</b>.",
+      "ft-luxix":"la cartella dedicata a LUXIX",
+      "ft-cfg":"le tue impostazioni salvate",
+      "ft-ja":"il pacchetto giapponese",
+      "ft-zh":"il pacchetto cinese semplificato",
+      "ft-ofl":"la licenza del font",
+      "lg-1k":"Cos'è un pacchetto",
+      "lg-1v":"Un file per lingua: <code>LANGJA.BIN</code> (giapponese), <code>LANGZHS.BIN</code> (cinese semplificato). Contiene i menu tradotti e i caratteri per visualizzarli",
+      "lg-2k":"Dove scaricarlo",
+      "lg-2v":"Nella <a href='pages/languages.html'>pagina dei pacchetti lingua</a>: un archivio ZIP per lingua e versione di LUXIX",
+      "lg-3k":"Quale versione",
+      "lg-3v":"Il pacchetto creato per la tua versione di LUXIX. L'elenco LANGUAGE mostra la versione accanto a ogni pacchetto, ad es. <b>0.3.2 r1</b> (creato per la 0.3.2, revisione 1). Un pacchetto creato per una LUXIX più vecchia funziona anche su una più recente; ciò che non traduce viene mostrato in inglese",
+      "lg-4k":"Dove metterlo",
+      "lg-4v":"Nella cartella principale della scheda, dentro la cartella <code>LUXIX</code> - la stessa che contiene <code>LUXIXCFG.BIN</code>, dove LUXIX conserva le tue impostazioni salvate. Lascia i nomi dei file come sono",
+      "lg-5k":"Serve un file del font?",
+      "lg-5v":"No. Ogni pacchetto contiene i propri caratteri. <code>OFLNOTO.TXT</code> è la licenza (SIL Open Font License 1.1) del font Noto Sans CJK incluso nei pacchetti: la fotocamera non lo legge mai, ma tienilo accanto ai pacchetti, perché la licenza accompagna il font",
+      "lg-sw-h":"Cambia lingua",
+      "lg-sw1":"Tieni premuto <b>DISP.</b> per aprire LUXIX, vai in <b>SETTINGS</b> -> <b>Language</b> (lingua) e premi <b>SET</b>: si apre l'elenco LANGUAGE.",
+      "lg-sw2":"Scegli una lingua con <b>UP / DOWN</b> o con il selettore, poi premi <b>SET</b>.",
+      "lg-sw3":"L'elenco resta aperto. <b>Q.MENU</b> o il pulsante cestino torna indietro.",
+      "lg-sw-guide":"La tua scelta viene salvata sulla scheda insieme alle altre impostazioni. L'ultima riga dell'elenco, <b>How to add languages</b>, apre una guida di due pagine nella fotocamera.",
+      "lg-10s":"<b>L'inglese per circa 10 secondi dopo l'accensione è normale.</b> Quando accendi la fotocamera, LUXIX mostra l'inglese per circa 10 secondi, poi passa da solo alla tua lingua. È un ritardo di sicurezza, non un difetto: LUXIX legge le tue impostazioni salvate solo quando la fotocamera ha finito di avviarsi.",
+      "lg-prep":"<b>Prima di copiare.</b> Scarica il pacchetto creato per la tua versione di LUXIX e verificalo con il file <code>SHA256SUMS</code> contenuto nell'archivio ZIP. Copia i file nella cartella <code>LUXIX</code> - non sostituire la cartella: contiene le tue impostazioni salvate (<code>LUXIXCFG.BIN</code>).",
+      "lg-btn":"Scarica un pacchetto lingua"
     },
     ru: {
       "meta-title":"Установка - кастомная прошивка LUXIX для Panasonic LUMIX GX9",
@@ -1667,7 +1870,32 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "in-h8":"Удаление и возврат",
       "in-p8":"Извлеките карту (или удалите с неё GX9LDR.BIN и NOVALUTS.BIN), и камера будет вести себя как заводская GX9. Шаг с прошивкой оставляет крошечный бездействующий загрузчик, который без карты ничего не делает. Чтобы полностью вернуть EEPROM к заводскому состоянию, запишите обратно свой исходный <b>GX9F.TXT</b> (<b>GX7M3F.TXT</b> на GX7 Mark III) командой <b>SDALL &rarr; DSC (ID CHECK)</b> в меню ROM BACKUP сервисного режима - вот почему так важна резервная копия из шага 2.",
       "in-faq":"Есть вопросы? Раздел «Вопросы и ответы»",
-      "in-note":"<b>Проверьте каждый файл по SHA256SUMS перед прошивкой.</b> LUXIX - экспериментальная прошивка, только для GX9, не связана с Panasonic и не одобрена ею. Без гарантий - используйте на свой страх и риск."
+      "in-note":"<b>Проверьте каждый файл по SHA256SUMS перед прошивкой.</b> LUXIX - экспериментальная прошивка, только для GX9, не связана с Panasonic и не одобрена ею. Без гарантий - используйте на свой страх и риск.",
+      "lg-h":"Выбор языка",
+      "lg-p1":"Начиная с 0.3.2, в LUXIX <b>встроены английский и вьетнамский</b>. Любой другой язык - это необязательный <b>языковой пакет</b>, который вы копируете на карту. Первые пакеты - <b>японский</b> и <b>упрощённый китайский</b>.",
+      "ft-luxix":"собственная папка LUXIX",
+      "ft-cfg":"ваши сохранённые настройки",
+      "ft-ja":"пакет японского языка",
+      "ft-zh":"пакет упрощённого китайского языка",
+      "ft-ofl":"лицензия шрифта",
+      "lg-1k":"Что такое пакет",
+      "lg-1v":"Один файл на каждый язык: <code>LANGJA.BIN</code> (японский), <code>LANGZHS.BIN</code> (упрощённый китайский). В нём - переведённые меню и символы для их отрисовки",
+      "lg-2k":"Где скачать",
+      "lg-2v":"На <a href='pages/languages.html'>странице языковых пакетов</a>: по одному zip-архиву на каждый язык и версию LUXIX",
+      "lg-3k":"Какая версия",
+      "lg-3v":"Пакет, сделанный для вашей версии LUXIX. Список LANGUAGE показывает её рядом с каждым пакетом, например <b>0.3.2 r1</b> (сделан для 0.3.2, ревизия 1). Пакет для более старой LUXIX работает и на более новой; всё, что в нём не переведено, показывается на английском",
+      "lg-4k":"Куда копировать",
+      "lg-4v":"В папку <code>LUXIX</code> в корне карты - ту же, где лежит <code>LUXIXCFG.BIN</code>, в котором LUXIX хранит ваши сохранённые настройки. Имена файлов оставьте как есть",
+      "lg-5k":"Нужен ли файл шрифта?",
+      "lg-5v":"Нет. Каждый пакет содержит собственные символы. <code>OFLNOTO.TXT</code> - это лицензия (SIL Open Font License 1.1) шрифта Noto Sans CJK, входящего в пакеты: камера этот файл никогда не читает, но держите его рядом с пакетами, потому что лицензия распространяется вместе со шрифтом",
+      "lg-sw-h":"Смена языка",
+      "lg-sw1":"Удерживайте <b>DISP.</b>, чтобы открыть LUXIX, перейдите в <b>SETTINGS</b> -> <b>Language</b> и нажмите <b>SET</b>: откроется список LANGUAGE.",
+      "lg-sw2":"Выберите язык кнопками <b>UP / DOWN</b> (Вверх / Вниз) или диском, затем нажмите <b>SET</b>.",
+      "lg-sw3":"Список остаётся открытым. <b>Q.MENU</b> или кнопка Trash (корзина) возвращает назад.",
+      "lg-sw-guide":"Ваш выбор сохраняется на карте вместе с остальными настройками. Последняя строка списка, <b>How to add languages</b>, открывает на камере руководство из двух страниц.",
+      "lg-10s":"<b>Английский около 10 секунд после включения - это нормально.</b> Когда вы включаете камеру, LUXIX около 10 секунд показывает английский, а затем сама переключается на ваш язык. Это безопасная задержка, а не сбой: LUXIX читает ваши сохранённые настройки, только когда камера полностью запустится.",
+      "lg-prep":"<b>Перед копированием.</b> Скачайте пакет, сделанный для вашей версии LUXIX, и проверьте его по файлу <code>SHA256SUMS</code> в архиве. Скопируйте файлы в папку <code>LUXIX</code> - не заменяйте саму папку: в ней лежат ваши сохранённые настройки (<code>LUXIXCFG.BIN</code>).",
+      "lg-btn":"Скачать языковой пакет"
     },
     uk: {
       "meta-title":"Встановлення - кастомна прошивка LUXIX для Panasonic LUMIX GX9",
@@ -1839,7 +2067,32 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "in-h8":"Видалення і повернення до заводського стану",
       "in-p8":"Вийміть карту (або видаліть із неї GX9LDR.BIN і NOVALUTS.BIN) - і камера працюватиме як заводська GX9. Крок із прошивкою залишає крихітний неактивний завантажувач, який без карти нічого не робить. Щоб повністю повернути EEPROM до заводського стану, запишіть свій оригінальний <b>GX9F.TXT</b> (<b>GX7M3F.TXT</b> на GX7 Mark III) назад через <b>SDALL &rarr; DSC (ID CHECK)</b> у меню ROM BACKUP сервісного режиму - саме тому резервна копія з кроку 2 така важлива.",
       "in-faq":"Залишилися запитання? Читайте FAQ",
-      "in-note":"<b>Перед прошивкою перевірте кожен файл за SHA256SUMS.</b> LUXIX експериментальна, призначена лише для GX9, не пов’язана з компанією Panasonic і не схвалена нею. Без гарантій - використовуйте на власний ризик."
+      "in-note":"<b>Перед прошивкою перевірте кожен файл за SHA256SUMS.</b> LUXIX експериментальна, призначена лише для GX9, не пов’язана з компанією Panasonic і не схвалена нею. Без гарантій - використовуйте на власний ризик.",
+      "lg-h":"Вибір мови",
+      "lg-p1":"Починаючи з 0.3.2, LUXIX має <b>вбудовані англійську та в’єтнамську мови</b>. Кожна інша мова - це необов’язковий <b>мовний пакет</b>, який ви копіюєте на карту. Перші пакети - <b>японська</b> і <b>спрощена китайська</b>.",
+      "ft-luxix":"власна папка LUXIX",
+      "ft-cfg":"ваші збережені налаштування",
+      "ft-ja":"пакет японської мови",
+      "ft-zh":"пакет спрощеної китайської мови",
+      "ft-ofl":"ліцензія шрифту",
+      "lg-1k":"Що таке пакет",
+      "lg-1v":"Один файл на кожну мову: <code>LANGJA.BIN</code> (японська), <code>LANGZHS.BIN</code> (спрощена китайська). У ньому - перекладені меню та символи для їх відображення",
+      "lg-2k":"Де завантажити",
+      "lg-2v":"На <a href='pages/languages.html'>сторінці мовних пакетів</a>: по одному zip-архіву на кожну мову й версію LUXIX",
+      "lg-3k":"Яка версія",
+      "lg-3v":"Пакет, створений для вашої версії LUXIX. Список LANGUAGE показує її поруч із кожним пакетом, наприклад <b>0.3.2 r1</b> (створено для 0.3.2, ревізія 1). Пакет для старішої LUXIX працює й на новішій; усе, що в ньому не перекладено, показується англійською",
+      "lg-4k":"Куди копіювати",
+      "lg-4v":"У папку <code>LUXIX</code> у корені карти - ту саму, де лежить <code>LUXIXCFG.BIN</code>, у якому LUXIX тримає ваші збережені налаштування. Імена файлів залиште як є",
+      "lg-5k":"Потрібен файл шрифту?",
+      "lg-5v":"Ні. Кожен пакет містить власні символи. <code>OFLNOTO.TXT</code> - це ліцензія (SIL Open Font License 1.1) шрифту Noto Sans CJK, що міститься в пакетах: камера ніколи не читає цей файл, але тримайте його поруч із пакетами, бо ліцензія поширюється разом зі шрифтом",
+      "lg-sw-h":"Зміна мови",
+      "lg-sw1":"Утримуйте <b>DISP.</b>, щоб відкрити LUXIX, перейдіть до <b>SETTINGS</b> -> <b>Language</b> і натисніть <b>SET</b>: відкриється список LANGUAGE.",
+      "lg-sw2":"Виберіть мову кнопками <b>UP / DOWN</b> (Вгору / Вниз) або диском, потім натисніть <b>SET</b>.",
+      "lg-sw3":"Список залишається відкритим. <b>Q.MENU</b> або кнопка Trash (кошик) повертає назад.",
+      "lg-sw-guide":"Ваш вибір зберігається на карті разом з іншими налаштуваннями. Останній рядок списку, <b>How to add languages</b>, відкриває на камері посібник із двох сторінок.",
+      "lg-10s":"<b>Англійська приблизно 10 секунд після ввімкнення - це нормально.</b> Коли ви вмикаєте камеру, LUXIX близько 10 секунд показує англійську, а потім сама перемикається на вашу мову. Це безпечна затримка, а не збій: LUXIX читає ваші збережені налаштування лише тоді, коли камера повністю запуститься.",
+      "lg-prep":"<b>Перш ніж копіювати.</b> Завантажте пакет, створений для вашої версії LUXIX, і перевірте його за файлом <code>SHA256SUMS</code> в архіві. Скопіюйте файли в папку <code>LUXIX</code> - не замінюйте саму папку: у ній лежать ваші збережені налаштування (<code>LUXIXCFG.BIN</code>).",
+      "lg-btn":"Завантажити мовний пакет"
     },
     es: {
       "meta-title":"Instalación de LUXIX - firmware personalizado para la LUMIX GX9",
@@ -2011,7 +2264,32 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "in-h8":"Desinstalar y revertir",
       "in-p8":"Retire la tarjeta (o borre de ella GX9LDR.BIN y NOVALUTS.BIN) y la cámara se comporta como una GX9 de fábrica. El paso de firmware deja un pequeño cargador inerte que no hace nada sin la tarjeta. Para devolver la EEPROM por completo a su estado de fábrica, vuelva a escribir su <b>GX9F.TXT</b> original (<b>GX7M3F.TXT</b> en una GX7 Mark III) con <b>SDALL &rarr; DSC (ID CHECK)</b> en el menú ROM BACKUP del modo de servicio - por eso importa la copia de seguridad del paso 2.",
       "in-faq":"¿Dudas? Lea las preguntas frecuentes",
-      "in-note":"<b>Compruebe cada archivo con SHA256SUMS antes de flashear.</b> LUXIX es experimental, solo para GX9, y no está afiliado a Panasonic ni cuenta con su respaldo. Sin garantía - úselo bajo su propia responsabilidad."
+      "in-note":"<b>Compruebe cada archivo con SHA256SUMS antes de flashear.</b> LUXIX es experimental, solo para GX9, y no está afiliado a Panasonic ni cuenta con su respaldo. Sin garantía - úselo bajo su propia responsabilidad.",
+      "lg-h":"Elegir un idioma",
+      "lg-p1":"Desde la 0.3.2, LUXIX trae <b>el inglés y el vietnamita integrados</b>. Cualquier otro idioma es un <b>paquete de idioma</b> opcional que usted copia en la tarjeta. Los primeros paquetes son el <b>japonés</b> y el <b>chino simplificado</b>.",
+      "ft-luxix":"la carpeta propia de LUXIX",
+      "ft-cfg":"sus ajustes guardados",
+      "ft-ja":"el paquete de japonés",
+      "ft-zh":"el paquete de chino simplificado",
+      "ft-ofl":"la licencia de la fuente",
+      "lg-1k":"Qué es un paquete",
+      "lg-1v":"Un archivo por idioma: <code>LANGJA.BIN</code> (japonés), <code>LANGZHS.BIN</code> (chino simplificado). Contiene los menús traducidos y los caracteres para dibujarlos",
+      "lg-2k":"Dónde descargarlo",
+      "lg-2v":"En la <a href='pages/languages.html'>página de paquetes de idioma</a>: un zip por idioma y versión de LUXIX",
+      "lg-3k":"Qué versión",
+      "lg-3v":"El paquete hecho para su versión de LUXIX. La lista LANGUAGE la muestra junto a cada paquete, p. ej. <b>0.3.2 r1</b> (hecho para la 0.3.2, revisión 1). Un paquete hecho para una versión anterior de LUXIX sigue funcionando en una más reciente; lo que no traduzca aparece en inglés",
+      "lg-4k":"Dónde ponerlo",
+      "lg-4v":"En la carpeta <code>LUXIX</code> de la raíz de la tarjeta - la misma en la que está <code>LUXIXCFG.BIN</code>, donde LUXIX conserva sus ajustes guardados. Deje los nombres de archivo tal como están",
+      "lg-5k":"¿Hace falta un archivo de fuente?",
+      "lg-5v":"No. Cada paquete lleva sus propios caracteres. <code>OFLNOTO.TXT</code> es la licencia (SIL Open Font License 1.1) de la fuente Noto Sans CJK incluida en los paquetes: la cámara nunca lee ese archivo, pero guárdelo junto a los paquetes, porque la licencia acompaña a la fuente",
+      "lg-sw-h":"Cambiar el idioma",
+      "lg-sw1":"Mantenga pulsado <b>DISP.</b> para abrir LUXIX, vaya a <b>SETTINGS</b> -> <b>Language</b> y pulse <b>SET</b>: se abre la lista LANGUAGE.",
+      "lg-sw2":"Elija un idioma con <b>UP / DOWN</b> (Arriba / Abajo) o con el disco y después pulse <b>SET</b>.",
+      "lg-sw3":"La lista sigue abierta. <b>Q.MENU</b> o el botón [Borrar] (papelera) vuelve atrás.",
+      "lg-sw-guide":"Su elección se guarda en la tarjeta junto con sus demás ajustes. La última fila de la lista, <b>How to add languages</b>, abre en la cámara una guía de dos páginas.",
+      "lg-10s":"<b>Es normal ver el inglés durante unos 10 segundos tras el encendido.</b> Al encender la cámara, LUXIX aparece en inglés durante unos 10 segundos y luego cambia automáticamente a su idioma. Es una espera de seguridad, no un fallo: LUXIX lee sus ajustes guardados solo cuando la cámara ya se ha estabilizado.",
+      "lg-prep":"<b>Antes de copiar.</b> Descargue el paquete hecho para su versión de LUXIX y compruébelo con el archivo <code>SHA256SUMS</code> del zip. Copie los archivos dentro de la carpeta <code>LUXIX</code> - no sustituya la carpeta: en ella están sus ajustes guardados (<code>LUXIXCFG.BIN</code>).",
+      "lg-btn":"Descargar un paquete de idioma"
     }
   };
 </script>

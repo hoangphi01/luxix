@@ -83,6 +83,7 @@ PAGES = [
     "pages/guide.html", "pages/convert.html", "pages/gallery.html", "pages/safety.html", "pages/limitations.html",
     "pages/contribute.html", "pages/tribute.html", "pages/christmas.html",
     "pages/theme.html", "pages/theme/dark_night.html", "pages/theme/strawberry_dark.html", "pages/theme/strawberry_light.html",
+    "pages/languages.html",   # 0.3.2 draft: noindex until 0.3.2 ships (pages/README rule 6)
 ]
 TEMPLATES = ["pages/_template.html", "pages/blog/_post-template.html"]  # footer-synced in site/, never published
 # The end-of-page support box (owner 2026-12-20: "box coffee nen o cuoi moi subpage") lives in the footer template between
