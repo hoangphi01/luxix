@@ -40,10 +40,10 @@ A pack made for an older LUXIX still works on a newer one. Texts it does not hav
    file names.
 5. Keep close to the English width: each text says its screen, its size and the room it has. Left-to-right scripts
    only for now.
-6. Send the file as a pull request, or attach it to a post in
-   [Discussions - Ideas](https://github.com/hoangphi01/luxix/discussions/categories/ideas). We build the pack, check every
-   screen and publish it as r1 for that LUXIX version; a corrected file becomes r2. Your name from `@translator` is
-   credited on the website, not on the camera. By sending the file you agree that it is published under the GPLv3
-   with LUXIX.
+6. Send the file as a GitHub issue
+   ([the Translation form](https://github.com/hoangphi01/luxix/issues/new?template=translation.yml)) or as a pull
+   request. We build the pack, check every screen and publish it as r1 for that LUXIX version; a corrected file becomes
+   r2. Your name from `@translator` is credited on the website, not on the camera. By sending the file you agree that
+   it is published under the GPLv3 with LUXIX.
 7. A new LUXIX version comes with a new template. We carry your translations over; texts that changed show in English
    until they are translated again.

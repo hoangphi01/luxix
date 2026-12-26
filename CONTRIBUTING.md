@@ -44,6 +44,8 @@ but we cannot take ones that depend on that key material or turnkey source. More
 - **Bugs and code**: a GitHub [issue](https://github.com/hoangphi01/luxix/issues/new/choose). The bug form asks for
   what we always need: the camera (GX9 / DC-GX7MK3), the LUXIX version from SETTINGS -> About LUXIX (About NOVAX9
   up to 0.3.1), the lens, the card, the steps, and a photo or short video. Blank issues are off, so the form is the way in.
+- **Translations** (camera language packs): the [Translation form](https://github.com/hoangphi01/luxix/issues/new?template=translation.yml)
+  or a pull request. [TRANSLATING.md](TRANSLATING.md) has the steps.
 - **Labels** we use: `bug`, `lens-specific`, `install`, `bootloop / IBIS`, `need more info`, `translation`,
   `help wanted`, `good first issue`, `resolved` (fixed and shipped, kept open for discussion).
 

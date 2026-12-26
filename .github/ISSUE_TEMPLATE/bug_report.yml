@@ -1,14 +1,14 @@
 name: Bug report (GX9)
-description: Something does not work as expected on your GX9 with NOVAX9
+description: Something does not work as expected on your GX9 with LUXIX
 title: "Short description of the problem"
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for taking the time to report this. NOVAX9 is for the Panasonic LUMIX **GX9 only** (sold in Japan as the DC-GX7MK3).
+        Thank you for taking the time to report this. LUXIX is for the Panasonic LUMIX **GX9 only** (sold in Japan as the DC-GX7MK3).
         Before you start: check the [FAQ](https://hoangphi01.github.io/luxix/faq.html) and the [known issues](https://hoangphi01.github.io/luxix/pages/limitations.html).
-        Ideas and feature requests go to [Discussions - Ideas](https://github.com/hoangphi01/novax9/discussions/categories/ideas), so issues stay for problems.
+        Ideas and feature requests go to [Discussions - Ideas](https://github.com/hoangphi01/luxix/discussions/categories/ideas), so issues stay for problems.
 
         **If the camera restarts in a loop or clicks from inside:** take the battery and the SD card out together now, wait about 20 seconds, then put only the battery back. Then report.
 
@@ -27,9 +27,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: NOVAX9 version
-      description: SETTINGS > About NOVAX9 shows it, for example "NOVAX9 0.3.1 (20261219)" (up to 0.3.0, About was the last tile on HOME).
-      placeholder: "0.3.1 (20261219)"
+      label: "LUXIX version (SETTINGS > About LUXIX; NOVAX9 on 0.3.1 and older)"
+      description: Copy what About LUXIX shows, for example "LUXIX 0.3.2 (20261226) · GX9 1.5" (up to 0.3.0, About was the last tile on HOME).
+      placeholder: "LUXIX 0.3.2 (20261226) · GX9 1.5"
     validations:
       required: true
 
@@ -41,7 +41,7 @@ body:
         - "--- Select ---"
         - Install (service mode, back-up, unlock, flash)
         - Live view (film look, quick switch, status chip)
-        - The NOVAX9 menu (films, custom LUTs, recipes, settings)
+        - The LUXIX menu (films, custom LUTs, recipes, settings)
         - Saved photos (the look in the JPEG)
         - Playback / the camera's own menus
         - Custom LUTs / the LUT converter
@@ -99,5 +99,5 @@ body:
       options:
         - label: I did a cold boot (battery out and back in) after the last card update.
           required: true
-        - label: The card holds the files of ONE project only (NOVAX9), as the install guide says.
+        - label: The card holds the files of ONE project only (LUXIX), as the install guide says.
           required: true
