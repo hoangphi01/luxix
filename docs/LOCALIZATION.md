@@ -175,6 +175,8 @@ manuals of the same menu generation (no Spanish DC-GX9 advanced manual was found
 | the protected setting store (the unlock) | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM |
 | simulator | シミュレーター | 模拟器 | Simulator | simulateur | simulatore | симулятор | симулятор | simulador |
 | LUT converter | LUTコンバーター | LUT 转换器 | LUT-Konverter | convertisseur de LUT | convertitore LUT | конвертер LUT | конвертер LUT | conversor de LUT |
+| language pack (a card file, LANGxx.BIN in A:\LUXIX\; 0.3.2) | 言語パック | 语言包 | Sprachpaket | pack de langue | pacchetto lingua | языковой пакет | мовний пакет | paquete de idioma |
+| built in (a language inside LUXIX itself: English, Vietnamese; vi "có sẵn", as the camera) | 内蔵 | 内置 | integriert | intégré | integrato | встроенный | вбудований | integrado |
 | Get started / Install / Guide | はじめに / インストール / ガイド | 快速上手 / 安装 / 使用指南 | Erste Schritte / Installation / Anleitung | Premiers pas / Installation / Guide | Per iniziare / Installazione / Guida | Начало работы / Установка / Руководство | Початок роботи / Встановлення / Посібник | Primeros pasos / Instalación / Guía |
 | FAQ / Documentation / Changelog | よくあるご質問 / ドキュメント / 更新履歴 | 常见问题 / 文档 / 更新日志 | FAQ / Dokumentation / Änderungsprotokoll | FAQ / Documentation / Journal des modifications | FAQ / Documentazione / Registro modifiche | FAQ (Вопросы и ответы) / Документация / Журнал изменений | FAQ (Питання та відповіді) / Документація / Журнал змін | FAQ (Preguntas frecuentes) / Documentación / Registro de cambios |
 | Safety / Limitations | 安全 / 制限事項 | 安全 / 已知限制 | Sicherheit / Einschränkungen | Sécurité / Limitations | Sicurezza / Limitazioni | Безопасность / Ограничения | Безпека / Обмеження | Seguridad / Limitaciones |
