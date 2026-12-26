@@ -63,7 +63,7 @@
       <div class="wrap">
         <div class="kicker"><i data-lucide="download"></i><span data-i="in-kicker">Install</span></div>
         <h1 style="font-size:clamp(34px,5vw,52px)" data-i="in-title">Installing LUXIX</h1>
-        <p class="lead" data-i="in-lead">The full install, step by step, for the GX9 only. Read it through once before you start.</p>
+        <p class="lead" data-i="in-lead-r2">For the GX9 only. Choose what you want to do, then read its steps through once before you start.</p>
       </div>
     </section>
 
@@ -71,32 +71,23 @@
       <div class="wrap">
         <div class="prose">
 
+          <h2 id="choose" data-i="in-pick-h">What do you want to do?</h2>
+          <div class="grid" style="margin-top:14px" role="tablist" aria-labelledby="choose">
+            <a id="itab-fresh" class="button primary" role="tab" aria-selected="true" aria-controls="freshflow" href="#freshflow"><i data-lucide="sparkles"></i> <span data-i="in-mode-fresh-r2">Install from scratch</span></a>
+            <a id="itab-update" class="button ghost" role="tab" aria-selected="false" aria-controls="updateflow" href="#updateflow"><i data-lucide="refresh-cw"></i> <span data-i="in-mode-update-r2">Update</span></a>
+            <a id="itab-lang" class="button ghost" role="tab" aria-selected="false" aria-controls="langflow" href="#language"><i data-lucide="languages"></i> <span data-i="in-mode-lang">Install a language</span></a>
+            <a id="itab-luts" class="button ghost" role="tab" aria-selected="false" aria-controls="lutsflow" href="#custom-luts"><i data-lucide="palette"></i> <span data-i="in-mode-luts">Install your own LUTs</span></a>
+            <a id="itab-back" class="button ghost" role="tab" aria-selected="false" aria-controls="backflow" href="#uninstall"><i data-lucide="history"></i> <span data-i="in-mode-back">Go back or uninstall</span></a>
+            <a id="itab-help" class="button ghost" role="tab" aria-selected="false" aria-controls="helpflow" href="#recovery"><i data-lucide="life-buoy"></i> <span data-i="in-mode-help">Camera will not start</span></a>
+          </div>
+
+          <div id="freshflow" role="tabpanel" aria-labelledby="itab-fresh">
           <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-warn"><b>Read this first - a firmware flash can brick your camera.</b> LUXIX is experimental and for the <b>GX9 (MC282) only</b>; never install it on a GX80 / GX85 / GX7 Mark II. The EEPROM write (Step 3) and the firmware flash (Step 4) are <b>irreversible</b>: do them on a <b>full battery</b>, never interrupt them, and never remove the card mid-update. No warranty - use entirely at your own risk.</p></div>
 
           <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-notstock"><b><code>GX9__V15.bin</code> is NOT Panasonic's stock firmware.</b> It is the modified LUXIX build. You must <b>set the policy first (Step 3)</b>: flashing it on a camera that has not been unlocked can fail or throw an error. Always do the steps in order - unlock, then flash. (The filename has <b>two underscores</b>: <code>GX9__V15.bin</code> - Panasonic's exact format, not a typo.)</p></div>
 
           <div class="callout danger" id="mix"><i data-lucide="octagon-alert"></i><p data-i="in-mix"><b>One project per card - do not mix GX9 projects.</b> Several GX9 mods (some built on LUXIX's own loader) use the same card file names, <code>GX9LDR.BIN</code> and <code>NOVALUTS.BIN</code>. Files from different packages mixed on one card, or a card file run on firmware it was not built for, can put the camera into a restart loop. Keep only one package's files on the card, use the files from the <a href="https://github.com/hoangphi01/luxix/releases/latest" target="_blank" rel="noopener">LUXIX releases</a> and, as we say with every release, check every file against <b>SHA256SUMS</b> before you copy or flash it. Switching projects? Remove all of the other package's files first, then cold boot (a soft power-off can keep the old payload running); for a different firmware, uninstall LUXIX first, as in <a href="#uninstall">Uninstall and revert</a>.</p></div>
 
-          <div style="display:flex;gap:10px;margin:6px 0 10px;flex-wrap:wrap" role="tablist" aria-label="Install type" data-i-aria-label="aria-itype">
-            <button type="button" id="itab-fresh" class="button primary" role="tab" aria-selected="true" onclick="setInstallMode('fresh')"><i data-lucide="sparkles"></i> <span data-i="in-mode-fresh">Fresh install</span></button>
-            <button type="button" id="itab-update" class="button ghost" role="tab" aria-selected="false" onclick="setInstallMode('update')"><i data-lucide="refresh-cw"></i> <span data-i="in-mode-update">Update LUXIX</span></button>
-          </div>
-
-          <div id="updateflow" hidden>
-            <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="in-upd-intro"><b>Already installed LUXIX? Updating is easy - no re-flash.</b> The firmware step is one-time. New versions ship as card files, so you only replace files on the SD card; card out still reverts to a stock GX9.</p></div>
-            <h2 data-i="in-upd-h">Update to the latest LUXIX</h2>
-            <ol>
-              <li data-i="in-upd-1"><b>Download the latest release</b> from the <a href="https://github.com/hoangphi01/luxix/releases/latest" target="_blank" rel="noopener">GitHub releases page</a>.</li>
-              <li data-i="in-upd-2-r2"><b>Copy the new <code>GX9LDR.BIN</code> to the SD card root</b>, replacing the one that is there. Keep <code>NOVALUTS.BIN</code> (the film pack) and your <code>CUSTLUTS</code> folder, if you have one, as they are - a release that brings a new <code>NOVALUTS.BIN</code> says so in its notes.</li>
-              <li data-i="in-upd-lx"><b>The LUXIX folder.</b> If the card has no <code>LUXIX</code> folder yet (you are coming from 0.3.1 or older), copy the kit's <code>LUXIX</code> folder to the root of the card: it holds <code>LUXIXCFG.BIN</code>, the settings file. LUXIX never creates files on the card, so without it LUXIX cannot save. If the card already has a <code>LUXIX</code> folder, leave it as it is: it holds your saved settings and your language packs.</li>
-              <li data-i="in-upd-3-r3"><b>Cold boot</b> - take the battery out, wait 1 minute, put it back and switch on. The new version loads, and SETTINGS -> About LUXIX shows the version (e.g. "LUXIX 0.3.2 (20261226) · GX9 1.5"), so you can confirm which build you are on (up to 0.3.1 the row is About NOVAX9). Your saved settings come back about 10 seconds after power-on: a safe delay, not a fault. If 0.3.2 gives you trouble, go back to 0.2.3, the stable version.</li>
-            </ol>
-            <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-upd-warn"><b>Never replace the card's LUXIX folder.</b> On a Mac, copying a <code>LUXIX</code> folder onto a card that already has one and choosing Replace deletes the card's folder, with your saved settings (<code>LUXIXCFG.BIN</code>) and your language packs - and LUXIX can then no longer save. Copy single files into the folder instead.</p></div>
-            <div class="callout"><i data-lucide="info"></i><p data-i="in-upd-note"><b>No re-flash, no policy step, no service mode for an update.</b> Those are the one-time firmware steps you already did for the first install. If a future release ever needs a new firmware flash, its release notes will say so explicitly.</p></div>
-            <p data-i="in-upd-guide">Each screen is explained in the <a href='pages/guide.html'>Guide</a>, your own LUTs are in <a href='#custom-luts'>CUSTOM LUTS</a> below, and what is still open is in <a href='pages/limitations.html'>Known issues</a>.</p>
-          </div>
-
-          <div id="freshflow">
           <h2 data-i="in-flow-h">The install flow at a glance</h2>
           <p data-i="in-flow-p">The whole process on one page. The two amber steps - <b>Unlock</b> and <b>Flash</b> - are the irreversible ones; everything else is reversible (card out = stock). The detailed steps follow below.</p>
           <figure class="shotcard" style="margin:18px 0;max-width:460px">
@@ -249,31 +240,26 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
             <div class="row"><div class="k" data-i="ctrl-8k">Go back to stock</div><div class="v" data-i="ctrl-8v">Remove the SD card</div></div>
           </div>
 
-          <h2 data-i="in-h7-r2">If your camera will not start</h2>
-          <p data-i="in-p7-r2">First, <b>take the SD card out</b>. Then cold boot: <b>take the battery out, wait 1 minute, put it back and switch on</b> - the camera then boots as a stock GX9, because LUXIX only runs from the card. To recover with the card in use: start with no card and let it reach live view, then switch off, switch on again and insert the card the moment the LUMIX start-up splash appears: that boot gets through to Playback, and from there a card update can reflash a corrected build.</p>
-          <div class="callout warn"><i data-lucide="life-buoy"></i><p data-i="in-c6"><b>Keep calm and keep the battery full.</b> Card-out always boots stock, so a bad card file can never leave you without a working camera. Never interrupt a recovery update.</p></div>
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-ibis"><b>If it boot-loops and you hear a clicking or clunking sound, stop at once.</b> A repeated click from inside the camera means power is cycling the <b>IBIS</b> (sensor-stabiliser) actuator over and over - letting that continue can damage the hardware for good. Take the <b>battery AND the SD card out together immediately</b>, wait about <b>20 seconds</b>, then put <b>only the battery</b> back (no card). Do not keep letting it loop.</p></div>
+          <p data-i="in-help-link"><b>Camera will not start?</b> <a href='#recovery'>See what to do</a>.</p>
           </div>
 
-          <h2 id="custom-luts" data-i="cu-h">Your own LUTs - CUSTOM LUTS</h2>
-          <p data-i="cu-p1">Since 0.3.0 LUXIX also loads your own looks from the card: <code>.cube</code> LUTs (renamed to <code>.CUB</code>) and <code>.S5L</code> files. Put them in a folder called <b>CUSTLUTS</b> at the root of the SD card, put the card back in, then open <b>HOME -> CUSTOM LUTS</b>. They apply to live view and to saved photos, like the films. The easiest way: the <a href='pages/convert.html'>LUT converter</a> names and titles your files right in your browser, and turns a Lightroom preset into an approximate LUT.</p>
-          <pre class="filetree">DCIM\          <b data-i="ft-photos">your photos and videos</b>
-CUSTLUTS\      <b data-i="ft-own">your own LUTs</b>
-  TEALFLAT.CUB <b data-i="ft-cube">a .cube, renamed</b>
-  MYLOOK.S5L   <b data-i="ft-s5l">an .S5L file</b>
-GX9LDR.BIN     <b data-i="ft-runtime">the LUXIX runtime</b>
-NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
-          <div class="spec" style="margin-top:18px">
-            <div class="row"><div class="k" data-i="cu-1k">Folder</div><div class="v" data-i="cu-1v"><code>CUSTLUTS</code> at the root of the card, next to <code>GX9LDR.BIN</code></div></div>
-            <div class="row"><div class="k" data-i="cu-2k">File names</div><div class="v" data-i="cu-2v">Up to <b>8 letters or digits</b>, then <code>.CUB</code> or <code>.S5L</code>: <code>TEALFLAT.CUB</code>, <code>MYLOOK.S5L</code>. Rename <code>.cube</code> to <code>.CUB</code>. Longer names, and the four-letter <code>.cube</code>, are skipped</div></div>
-            <div class="row"><div class="k" data-i="cu-3k">How many</div><div class="v" data-i="cu-3v">Up to <b>16 .S5L + 16 .CUB</b>, listed A to Z</div></div>
-            <div class="row"><div class="k" data-i="cu-4k">What it reads</div><div class="v" data-i="cu-4v"><code>.cube</code> 3D LUTs from 2 to 33 points (65-point files are refused - export 33); <code>.S5L</code> files (the Luminol format, 17 or 33 points), which load faster</div></div>
-            <div class="row"><div class="k" data-i="cu-5k">The name you see</div><div class="v" data-i="cu-5v">The <code>TITLE</code> line inside the file (usually the first line of a <code>.cube</code>, e.g. <code>TITLE "Teal Flat"</code>) - edit it to rename the look; a long title is shortened to fit. With no title, or a LUMIX Lab export's "Generated by Resolve", the file name is shown</div></div>
-            <div class="row"><div class="k" data-i="cu-6k">Strength and options</div><div class="v" data-i="cu-6v"><b>PLAY</b> on a LUT opens its options: Strength in 10 % steps. A damaged file is greyed out and says why</div></div>
+          <div id="updateflow" role="tabpanel" aria-labelledby="itab-update">
+            <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="in-upd-intro"><b>Already installed LUXIX? Updating is easy - no re-flash.</b> The firmware step is one-time. New versions ship as card files, so you only replace files on the SD card; card out still reverts to a stock GX9.</p></div>
+            <h2 data-i="in-upd-h">Update to the latest LUXIX</h2>
+            <ol>
+              <li data-i="in-upd-1"><b>Download the latest release</b> from the <a href="https://github.com/hoangphi01/luxix/releases/latest" target="_blank" rel="noopener">GitHub releases page</a>.</li>
+              <li data-i="in-upd-2-r2"><b>Copy the new <code>GX9LDR.BIN</code> to the SD card root</b>, replacing the one that is there. Keep <code>NOVALUTS.BIN</code> (the film pack) and your <code>CUSTLUTS</code> folder, if you have one, as they are - a release that brings a new <code>NOVALUTS.BIN</code> says so in its notes.</li>
+              <li data-i="in-upd-lx"><b>The LUXIX folder.</b> If the card has no <code>LUXIX</code> folder yet (you are coming from 0.3.1 or older), copy the kit's <code>LUXIX</code> folder to the root of the card: it holds <code>LUXIXCFG.BIN</code>, the settings file. LUXIX never creates files on the card, so without it LUXIX cannot save. If the card already has a <code>LUXIX</code> folder, leave it as it is: it holds your saved settings and your language packs.</li>
+              <li data-i="in-upd-3-r3"><b>Cold boot</b> - take the battery out, wait 1 minute, put it back and switch on. The new version loads, and SETTINGS -> About LUXIX shows the version (e.g. "LUXIX 0.3.2 (20261226) · GX9 1.5"), so you can confirm which build you are on (up to 0.3.1 the row is About NOVAX9). Your saved settings come back about 10 seconds after power-on: a safe delay, not a fault. If 0.3.2 gives you trouble, go back to 0.2.3, the stable version.</li>
+            </ol>
+            <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-upd-warn"><b>Never replace the card's LUXIX folder.</b> On a Mac, copying a <code>LUXIX</code> folder onto a card that already has one and choosing Replace deletes the card's folder, with your saved settings (<code>LUXIXCFG.BIN</code>) and your language packs - and LUXIX can then no longer save. Copy single files into the folder instead.</p></div>
+            <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-mix"><b>One project per card - do not mix GX9 projects.</b> Several GX9 mods (some built on LUXIX's own loader) use the same card file names, <code>GX9LDR.BIN</code> and <code>NOVALUTS.BIN</code>. Files from different packages mixed on one card, or a card file run on firmware it was not built for, can put the camera into a restart loop. Keep only one package's files on the card, use the files from the <a href="https://github.com/hoangphi01/luxix/releases/latest" target="_blank" rel="noopener">LUXIX releases</a> and, as we say with every release, check every file against <b>SHA256SUMS</b> before you copy or flash it. Switching projects? Remove all of the other package's files first, then cold boot (a soft power-off can keep the old payload running); for a different firmware, uninstall LUXIX first, as in <a href="#uninstall">Uninstall and revert</a>.</p></div>
+            <div class="callout"><i data-lucide="info"></i><p data-i="in-upd-note"><b>No re-flash, no policy step, no service mode for an update.</b> Those are the one-time firmware steps you already did for the first install. If a future release ever needs a new firmware flash, its release notes will say so explicitly.</p></div>
+            <p data-i="in-upd-guide-r2">Each screen is explained in the <a href='pages/guide.html'>Guide</a>, your own LUTs are under <a href='#custom-luts'>Install your own LUTs</a>, and what is still open is in <a href='pages/limitations.html'>Known issues</a>.</p>
+            <p data-i="in-help-link"><b>Camera will not start?</b> <a href='#recovery'>See what to do</a>.</p>
           </div>
-          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="cu-prep"><b>Before you copy.</b> Rename each file to at most 8 letters or digits with <code>.CUB</code> or <code>.S5L</code>, use a <b>FAT32</b> card (as for the install), and make the <code>CUSTLUTS</code> folder at the card root. No LUTs yet? CUSTOM LUTS shows a SHOW GUIDE button with these steps inside the camera.</p></div>
-          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="cu-warn"><b>A LUT does not show up?</b> Check the name first: <code>Teal Flat.cube</code> and <code>TEALFLAT.cube</code> are skipped, <code>TEALFLAT.CUB</code> works. Then check that the folder is at the card root, the file has at most 33 points, and there are no more than 16 of each type.</p></div>
 
+          <div id="langflow" role="tabpanel" aria-labelledby="itab-lang">
           <h2 id="language" data-i="lg-h">Choose a language</h2>
           <p data-i="lg-p1">Since 0.3.2 LUXIX has <b>English and Vietnamese built in</b>. Every other language is an optional <b>language pack</b> that you copy to the card. The first packs are <b>Japanese</b> and <b>Simplified Chinese</b>.</p>
           <div class="spec">
@@ -309,9 +295,75 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
           <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="lg-prep-r2"><b>Before you copy.</b> Download the pack made for your LUXIX version and check it against the <code>SHA256SUMS</code> file in the zip.</p></div>
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="lg-warn"><b>Copy the files, not the folder.</b> Put the LANG file (and <code>OFLNOTO.TXT</code>, if the zip has it) into the card's <code>LUXIX</code> folder. On a Mac, letting Finder replace the card's <code>LUXIX</code> folder deletes your saved settings (<code>LUXIXCFG.BIN</code>) and your other packs, and LUXIX can then no longer save.</p></div>
           <p style="margin-top:18px"><a class="button primary" href="pages/languages.html"><i data-lucide="languages"></i> <span data-i="lg-btn">Download a language pack</span></a></p>
+          </div>
 
+          <div id="lutsflow" role="tabpanel" aria-labelledby="itab-luts">
+          <h2 id="custom-luts" data-i="cu-h">Your own LUTs - CUSTOM LUTS</h2>
+          <p data-i="cu-p1">Since 0.3.0 LUXIX also loads your own looks from the card: <code>.cube</code> LUTs (renamed to <code>.CUB</code>) and <code>.S5L</code> files. Put them in a folder called <b>CUSTLUTS</b> at the root of the SD card, put the card back in, then open <b>HOME -> CUSTOM LUTS</b>. They apply to live view and to saved photos, like the films. The easiest way: the <a href='pages/convert.html'>LUT converter</a> names and titles your files right in your browser, and turns a Lightroom preset into an approximate LUT.</p>
+          <pre class="filetree">DCIM\          <b data-i="ft-photos">your photos and videos</b>
+CUSTLUTS\      <b data-i="ft-own">your own LUTs</b>
+  TEALFLAT.CUB <b data-i="ft-cube">a .cube, renamed</b>
+  MYLOOK.S5L   <b data-i="ft-s5l">an .S5L file</b>
+GX9LDR.BIN     <b data-i="ft-runtime">the LUXIX runtime</b>
+NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
+          <div class="spec" style="margin-top:18px">
+            <div class="row"><div class="k" data-i="cu-1k">Folder</div><div class="v" data-i="cu-1v"><code>CUSTLUTS</code> at the root of the card, next to <code>GX9LDR.BIN</code></div></div>
+            <div class="row"><div class="k" data-i="cu-2k">File names</div><div class="v" data-i="cu-2v">Up to <b>8 letters or digits</b>, then <code>.CUB</code> or <code>.S5L</code>: <code>TEALFLAT.CUB</code>, <code>MYLOOK.S5L</code>. Rename <code>.cube</code> to <code>.CUB</code>. Longer names, and the four-letter <code>.cube</code>, are skipped</div></div>
+            <div class="row"><div class="k" data-i="cu-3k">How many</div><div class="v" data-i="cu-3v">Up to <b>16 .S5L + 16 .CUB</b>, listed A to Z</div></div>
+            <div class="row"><div class="k" data-i="cu-4k">What it reads</div><div class="v" data-i="cu-4v"><code>.cube</code> 3D LUTs from 2 to 33 points (65-point files are refused - export 33); <code>.S5L</code> files (the Luminol format, 17 or 33 points), which load faster</div></div>
+            <div class="row"><div class="k" data-i="cu-5k">The name you see</div><div class="v" data-i="cu-5v">The <code>TITLE</code> line inside the file (usually the first line of a <code>.cube</code>, e.g. <code>TITLE "Teal Flat"</code>) - edit it to rename the look; a long title is shortened to fit. With no title, or a LUMIX Lab export's "Generated by Resolve", the file name is shown</div></div>
+            <div class="row"><div class="k" data-i="cu-6k">Strength and options</div><div class="v" data-i="cu-6v"><b>PLAY</b> on a LUT opens its options: Strength in 10 % steps. A damaged file is greyed out and says why</div></div>
+          </div>
+          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="cu-prep"><b>Before you copy.</b> Rename each file to at most 8 letters or digits with <code>.CUB</code> or <code>.S5L</code>, use a <b>FAT32</b> card (as for the install), and make the <code>CUSTLUTS</code> folder at the card root. No LUTs yet? CUSTOM LUTS shows a SHOW GUIDE button with these steps inside the camera.</p></div>
+          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="cu-warn"><b>A LUT does not show up?</b> Check the name first: <code>Teal Flat.cube</code> and <code>TEALFLAT.cube</code> are skipped, <code>TEALFLAT.CUB</code> works. Then check that the folder is at the card root, the file has at most 33 points, and there are no more than 16 of each type.</p></div>
+          </div>
+
+          <div id="backflow" role="tabpanel" aria-labelledby="itab-back">
           <h2 id="uninstall" data-i="in-h8">Uninstall and revert</h2>
+          <p data-i="in-back-023"><b>Go back to 0.2.3, the stable version.</b> If 0.3.2 gives you trouble, download <code>GX9LDR.BIN</code> and <code>NOVALUTS.BIN</code> from the <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.2.3' target='_blank' rel='noopener'>v0.2.3 release</a>, check them against <code>SHA256SUMS</code>, put them on the card root in place of the ones there, delete any other package's files, then cold boot: take the battery out, wait 1 minute, put it back and switch on. No re-flash.</p>
           <p data-i="in-p8">Take the card out (or delete GX9LDR.BIN and NOVALUTS.BIN from it) and the camera behaves as a stock GX9. The firmware step leaves a tiny inert loader that does nothing without the card. To return the EEPROM fully to factory, write your original <b>GX9F.TXT</b> (<b>GX7M3F.TXT</b> on a GX7 Mark III) back with <b>SDALL &rarr; DSC (ID CHECK)</b> in the service-mode ROM BACKUP menu - which is why Step 2's back-up matters.</p>
+          <p data-i="in-help-link"><b>Camera will not start?</b> <a href='#recovery'>See what to do</a>.</p>
+          </div>
+
+          <div id="helpflow" role="tabpanel" aria-labelledby="itab-help">
+          <h2 id="recovery" data-i="in-h7-r2">If your camera will not start</h2>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-ibis"><b>If it boot-loops and you hear a clicking or clunking sound, stop at once.</b> A repeated click from inside the camera means power is cycling the <b>IBIS</b> (sensor-stabiliser) actuator over and over - letting that continue can damage the hardware for good. Take the <b>battery AND the SD card out together immediately</b>, wait about <b>20 seconds</b>, then put <b>only the battery</b> back (no card). Do not keep letting it loop.</p></div>
+          <p data-i="in-p7-r2">First, <b>take the SD card out</b>. Then cold boot: <b>take the battery out, wait 1 minute, put it back and switch on</b> - the camera then boots as a stock GX9, because LUXIX only runs from the card. To recover with the card in use: start with no card and let it reach live view, then switch off, switch on again and insert the card the moment the LUMIX start-up splash appears: that boot gets through to Playback, and from there a card update can reflash a corrected build.</p>
+          <div class="callout warn"><i data-lucide="life-buoy"></i><p data-i="in-c6"><b>Keep calm and keep the battery full.</b> Card-out always boots stock, so a bad card file can never leave you without a working camera. Never interrupt a recovery update.</p></div>
+          </div>
+
+          <script>
+            /* One panel per task. Every panel is in the HTML, so without JavaScript the page reads in order; this
+               script shows only the chosen one. A link to an anchor inside a panel (install.html#custom-luts, the
+               buttons, #recovery) opens that panel; the sticky header is kept off the target. */
+            (function(){
+              var MODES = {fresh:'freshflow', update:'updateflow', lang:'langflow', luts:'lutsflow', back:'backflow', help:'helpflow'};
+              var root = document.documentElement, hd = document.querySelector('header');
+              function pad(){ root.style.scrollPaddingTop = ((hd ? hd.offsetHeight : 0) + 12) + 'px'; }
+              function setInstallMode(m){
+                for (var k in MODES){
+                  var on = (k === m), p = document.getElementById(MODES[k]), b = document.getElementById('itab-' + k);
+                  if (p) p.hidden = !on;
+                  if (b){ b.className = 'button ' + (on ? 'primary' : 'ghost'); b.setAttribute('aria-selected', on ? 'true' : 'false'); }
+                }
+              }
+              function target(){
+                var id = location.hash.slice(1), el = null;
+                try { el = id && document.getElementById(decodeURIComponent(id)); } catch (e) {}
+                if (!el) return null;
+                for (var k in MODES){ var p = document.getElementById(MODES[k]); if (p && p.contains(el)) return {mode:k, el:el}; }
+                return null;
+              }
+              pad(); window.addEventListener('resize', pad);
+              var t = target();
+              setInstallMode(t ? t.mode : 'fresh');
+              window.addEventListener('hashchange', function(){
+                var t = target();
+                if (t){ setInstallMode(t.mode); t.el.scrollIntoView(); }
+                else if (!location.hash) setInstallMode('fresh');
+              });
+            })();
+          </script>
 
           <p style="margin-top:34px"><a class="button ghost" href="faq.html"><i data-lucide="help-circle"></i> <span data-i="in-faq">Still have questions? Read the FAQ</span></a></p>
 
@@ -395,26 +447,32 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
 <script>
   window.I18N = {
     en:{
-        "meta-title":"Install - LUXIX Custom Firmware for the Panasonic LUMIX GX9", "meta-desc":"How to install LUXIX on the Panasonic LUMIX GX9: download, back up, set the policy, flash GX9__V15.bin, add the card files from the kit, cold boot. GX9 only.", "ft-s5l":"an .S5L file", "ft-cube":"a .cube, renamed", "ft-own":"your own LUTs", "ft-pack":"the film + LUT pack", "ft-runtime":"the LUXIX runtime", "ft-photos":"your photos and videos", "ft-dumpf":"the file Step 3 edits", "ft-dumpa":"your camera's calibration", "ft-dumpu":"your camera settings", "fl-title":"LUXIX install flow: check camera, back up, unlock, flash, copy card files, cold boot, film look live - card out returns the GX9 to stock", "fl-17":"card out, any time", "fl-16":"Stock GX9", "fl-15":"hold DISP for the film menu", "fl-14":"Film look live in view", "fl-13":"battery out and back in", "fl-12":"6 · Cold boot", "fl-11":"runtime + film pack + LUXIX folder to a FAT32 SD", "fl-10":"5 · Copy card files", "fl-9":"GX9__V15.bin · shows Ver 1.6", "fl-8":"4 · Flash firmware", "fl-7":"set policy via the on-card service menu", "fl-6":"3 · Unlock (one-time)", "fl-5":"save factory settings to the card", "fl-4":"2 · Back up", "fl-3":"GX9 / MC282 · firmware 1.5", "fl-2":"1 · Check camera", "fl-1":"card out", "alt-1":"The back of the Panasonic LUMIX GX9 with its buttons", "alt-svc":"The GX9 service menu on the wrench tab, page 4 of 4: Level Gauge Adjust., ROM BACKUP, SCREEN CAPTURE, VERSION INFO DISP, ERR CODE DISP, Demo Mode and Format.", "alt-rom":"The ROM BACKUP menu: DSC to SD, SDALL to DSC (ID CHECK), SDALL to DSC (FORCE), SDUSER to DSC (FORCE), ! to LUMIX and ADJFLAG to ALL F.", "aria-os":"Operating system", "aria-itype":"Install type",
-        "og-title":"Install - LUXIX for the Panasonic LUMIX GX9", "og-desc":"Download, back up, set the policy, flash, add the card files, cold boot. GX9 only.",
+        "meta-title":"Install - LUXIX Custom Firmware for the Panasonic LUMIX GX9", "meta-desc":"How to install LUXIX on the Panasonic LUMIX GX9: download, back up, set the policy, flash GX9__V15.bin, add the card files from the kit, cold boot. GX9 only.", "ft-s5l":"an .S5L file", "ft-cube":"a .cube, renamed", "ft-own":"your own LUTs", "ft-pack":"the film + LUT pack", "ft-runtime":"the LUXIX runtime", "ft-photos":"your photos and videos", "ft-dumpf":"the file Step 3 edits", "ft-dumpa":"your camera's calibration", "ft-dumpu":"your camera settings", "fl-title":"LUXIX install flow: check camera, back up, unlock, flash, copy card files, cold boot, film look live - card out returns the GX9 to stock", "fl-17":"card out, any time", "fl-16":"Stock GX9", "fl-15":"hold DISP for the film menu", "fl-14":"Film look live in view", "fl-13":"battery out and back in", "fl-12":"6 · Cold boot", "fl-11":"runtime + film pack + LUXIX folder to a FAT32 SD", "fl-10":"5 · Copy card files", "fl-9":"GX9__V15.bin · shows Ver 1.6", "fl-8":"4 · Flash firmware", "fl-7":"set policy via the on-card service menu", "fl-6":"3 · Unlock (one-time)", "fl-5":"save factory settings to the card", "fl-4":"2 · Back up", "fl-3":"GX9 / MC282 · firmware 1.5", "fl-2":"1 · Check camera", "fl-1":"card out", "alt-1":"The back of the Panasonic LUMIX GX9 with its buttons", "alt-svc":"The GX9 service menu on the wrench tab, page 4 of 4: Level Gauge Adjust., ROM BACKUP, SCREEN CAPTURE, VERSION INFO DISP, ERR CODE DISP, Demo Mode and Format.", "alt-rom":"The ROM BACKUP menu: DSC to SD, SDALL to DSC (ID CHECK), SDALL to DSC (FORCE), SDUSER to DSC (FORCE), ! to LUMIX and ADJFLAG to ALL F.", "aria-os":"Operating system", "og-title":"Install - LUXIX for the Panasonic LUMIX GX9", "og-desc":"Download, back up, set the policy, flash, add the card files, cold boot. GX9 only.",
       "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-faq":"FAQ", "nav-changelog":"Changelog", "nav-safety":"Safety", "nav-contribute":"Contribute", "nav-tribute":"Tribute",
       star:"Star", sponsor:"Sponsor", kofi:"Coffee",
       foot:"A community film-firmware project for the LUMIX GX9",
       cr5:"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
       "in-kicker":"Install",
       "in-title":"Installing LUXIX",
-      "in-lead":"The full install, step by step, for the GX9 only. Read it through once before you start.",
+      "in-lead-r2":"For the GX9 only. Choose what you want to do, then read its steps through once before you start.",
+      "in-pick-h":"What do you want to do?",
+      "in-mode-fresh-r2":"Install from scratch",
+      "in-mode-update-r2":"Update",
+      "in-mode-lang":"Install a language",
+      "in-mode-luts":"Install your own LUTs",
+      "in-mode-back":"Go back or uninstall",
+      "in-mode-help":"Camera will not start",
+      "in-help-link":"<b>Camera will not start?</b> <a href='#recovery'>See what to do</a>.",
+      "in-back-023":"<b>Go back to 0.2.3, the stable version.</b> If 0.3.2 gives you trouble, download <code>GX9LDR.BIN</code> and <code>NOVALUTS.BIN</code> from the <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.2.3' target='_blank' rel='noopener'>v0.2.3 release</a>, check them against <code>SHA256SUMS</code>, put them on the card root in place of the ones there, delete any other package's files, then cold boot: take the battery out, wait 1 minute, put it back and switch on. No re-flash.",
       "in-warn":"<b>Read this first - a firmware flash can brick your camera.</b> LUXIX is experimental and for the <b>GX9 (MC282) only</b>; never install it on a GX80 / GX85 / GX7 Mark II. The EEPROM write (Step 3) and the firmware flash (Step 4) are <b>irreversible</b>: do them on a <b>full battery</b>, never interrupt them, and never remove the card mid-update. No warranty - use entirely at your own risk.",
       "in-notstock":"<b><code>GX9__V15.bin</code> is NOT Panasonic's stock firmware.</b> It is the modified LUXIX build. You must <b>set the policy first (Step 3)</b>: flashing it on a camera that has not been unlocked can fail or throw an error. Always do the steps in order - unlock, then flash. (The filename has <b>two underscores</b>: <code>GX9__V15.bin</code> - Panasonic's exact format, not a typo.)",
       "in-mix":"<b>One project per card - do not mix GX9 projects.</b> Several GX9 mods (some built on LUXIX's own loader) use the same card file names, <code>GX9LDR.BIN</code> and <code>NOVALUTS.BIN</code>. Files from different packages mixed on one card, or a card file run on firmware it was not built for, can put the camera into a restart loop. Keep only one package's files on the card, use the files from the <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>LUXIX releases</a> and, as we say with every release, check every file against <b>SHA256SUMS</b> before you copy or flash it. Switching projects? Remove all of the other package's files first, then cold boot (a soft power-off can keep the old payload running); for a different firmware, uninstall LUXIX first, as in <a href='#uninstall'>Uninstall and revert</a>.",
-      "in-mode-fresh":"Fresh install",
-      "in-mode-update":"Update LUXIX",
       "in-upd-intro":"<b>Already installed LUXIX? Updating is easy - no re-flash.</b> The firmware step is one-time. New versions ship as card files, so you only replace files on the SD card; card out still reverts to a stock GX9.",
       "in-upd-h":"Update to the latest LUXIX",
       "in-upd-1":"<b>Download the latest release</b> from the <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>GitHub releases page</a>.",
       "in-upd-2-r2":"<b>Copy the new <code>GX9LDR.BIN</code> to the SD card root</b>, replacing the one that is there. Keep <code>NOVALUTS.BIN</code> (the film pack) and your <code>CUSTLUTS</code> folder, if you have one, as they are - a release that brings a new <code>NOVALUTS.BIN</code> says so in its notes.",
       "in-upd-3-r3":"<b>Cold boot</b> - take the battery out, wait 1 minute, put it back and switch on. The new version loads, and SETTINGS -> About LUXIX shows the version (e.g. \"LUXIX 0.3.2 (20261226) · GX9 1.5\"), so you can confirm which build you are on (up to 0.3.1 the row is About NOVAX9). Your saved settings come back about 10 seconds after power-on: a safe delay, not a fault. If 0.3.2 gives you trouble, go back to 0.2.3, the stable version.",
-      "in-upd-guide":"Each screen is explained in the <a href='pages/guide.html'>Guide</a>, your own LUTs are in <a href='#custom-luts'>CUSTOM LUTS</a> below, and what is still open is in <a href='pages/limitations.html'>Known issues</a>.",
+      "in-upd-guide-r2":"Each screen is explained in the <a href='pages/guide.html'>Guide</a>, your own LUTs are under <a href='#custom-luts'>Install your own LUTs</a>, and what is still open is in <a href='pages/limitations.html'>Known issues</a>.",
       "in-upd-note":"<b>No re-flash, no policy step, no service mode for an update.</b> Those are the one-time firmware steps you already did for the first install. If a future release ever needs a new firmware flash, its release notes will say so explicitly.",
       "in-flow-h":"The install flow at a glance",
       "in-flow-p":"The whole process on one page. The two amber steps - <b>Unlock</b> and <b>Flash</b> - are the irreversible ones; everything else is reversible (card out = stock). The detailed steps follow below.",
@@ -567,16 +625,23 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "cr5":"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
       "in-kicker":"Cài đặt",
       "in-title":"Cài đặt LUXIX",
-      "in-lead":"Toàn bộ quá trình cài, từng bước, chỉ dành cho GX9. Hãy đọc hết một lượt trước khi bắt đầu.",
+      "in-lead-r2":"Chỉ dành cho GX9. Hãy chọn việc bạn muốn làm, rồi đọc hết một lượt các bước của việc đó trước khi bắt đầu.",
+      "in-pick-h":"Bạn muốn làm gì?",
+      "in-mode-fresh-r2":"Cài từ đầu",
+      "in-mode-update-r2":"Cập nhật",
+      "in-mode-lang":"Cài ngôn ngữ",
+      "in-mode-luts":"Cài LUT của riêng bạn",
+      "in-mode-back":"Quay về bản cũ hoặc gỡ cài",
+      "in-mode-help":"Máy không khởi động",
+      "in-help-link":"<b>Máy không khởi động?</b> <a href='#recovery'>Xem cách xử lý</a>.",
+      "in-back-023":"<b>Quay về 0.2.3, bản ổn định.</b> Nếu 0.3.2 gây lỗi, hãy tải <code>GX9LDR.BIN</code> và <code>NOVALUTS.BIN</code> từ <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.2.3' target='_blank' rel='noopener'>bản phát hành v0.2.3</a>, đối chiếu với <code>SHA256SUMS</code>, chép vào thư mục gốc của thẻ thay cho hai file đang có, xóa file của gói khác, rồi cold boot: tháo pin, chờ 1 phút, lắp lại rồi bật. Không cần flash lại.",
       "in-warn":"<b>Đọc trước - nạp firmware có thể làm hỏng (brick) máy.</b> LUXIX là thử nghiệm và chỉ cho <b>GX9 (MC282)</b>; tuyệt đối không cài lên GX80 / GX85 / GX7 Mark II. Ghi EEPROM (Bước 3) và nạp firmware (Bước 4) <b>không thể hoàn tác</b>: làm khi <b>pin đầy</b>, không bao giờ ngắt giữa chừng, và không rút thẻ khi đang cập nhật. Không bảo hành - hoàn toàn tự chịu rủi ro.",
       "in-notstock":"<b><code>GX9__V15.bin</code> KHÔNG phải firmware gốc của Panasonic.</b> Đây là bản LUXIX đã chỉnh sửa. Bạn phải <b>set policy trước (Bước 3)</b>: flash lên máy chưa mở khóa có thể lỗi. Luôn làm đúng thứ tự - mở khóa rồi mới flash. (Tên file có <b>hai dấu gạch dưới</b>: <code>GX9__V15.bin</code> - đúng chuẩn Panasonic, không phải gõ nhầm.)",
       "in-mix":"<b>Mỗi thẻ một dự án - đừng dùng lẫn các dự án GX9.</b> Nhiều bản mod GX9 (có bản dựng trên chính loader của LUXIX) dùng chung tên file trên thẻ, <code>GX9LDR.BIN</code> và <code>NOVALUTS.BIN</code>. File của nhiều gói trộn trên cùng một thẻ, hoặc file thẻ chạy trên firmware không dành cho nó, có thể làm máy khởi động lại liên tục. Chỉ để file của một gói trên thẻ, dùng file từ <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>bản phát hành của LUXIX</a> và, như chúng tôi luôn nhắc ở mọi bản phát hành, đối chiếu mọi file với <b>SHA256SUMS</b> trước khi chép hay nạp. Muốn đổi dự án? Xóa hết file của gói kia trước, rồi cold boot (tắt nguồn mềm có thể vẫn giữ payload cũ đang chạy); nếu là firmware khác, gỡ LUXIX trước, theo phần <a href='#uninstall'>Gỡ cài và hoàn nguyên</a>.",
-      "in-mode-fresh":"Cài mới",
-      "in-mode-update":"Cập nhật LUXIX",
       "in-upd-intro":"<b>Đã cài LUXIX rồi? Cập nhật rất dễ - không cần nạp lại firmware.</b> Bước firmware chỉ làm một lần. Bản mới phát hành dưới dạng file thẻ, nên bạn chỉ thay file trên thẻ SD; rút thẻ vẫn về GX9 nguyên bản.",
       "in-upd-h":"Cập nhật lên LUXIX mới nhất",
       "in-upd-1":"<b>Tải bản phát hành mới nhất</b> từ <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>trang GitHub releases</a>.",
-      "in-upd-2-r2":"<b>Chép <code>GX9LDR.BIN</code> mới vào thư mục gốc thẻ SD</b>, ghi đè file đang có. Giữ nguyên <code>NOVALUTS.BIN</code> (gói phim) và thư mục <code>CUSTLUTS</code> của bạn, nếu có - bản phát hành nào kèm <code>NOVALUTS.BIN</code> mới sẽ ghi rõ trong ghi chú phát hành.", "in-upd-3-r3":"<b>Cold boot</b> - tháo pin, chờ 1 phút, lắp lại rồi bật. Bản mới nạp lên, và SETTINGS (CÀI ĐẶT) -> About LUXIX (Thông tin LUXIX) hiện phiên bản (ví dụ \"LUXIX 0.3.2 (20261226) · GX9 1.5\"), để bạn xác nhận đang ở bản nào (tới 0.3.1, dòng này là About NOVAX9). Cài đặt đã lưu của bạn được nạp lại khoảng 10 giây sau khi bật máy: đây là khoảng chờ an toàn, không phải lỗi. Nếu 0.3.2 gây lỗi, hãy quay về 0.2.3, bản ổn định.", "in-upd-guide":"Từng màn được giải thích trong <a href='pages/guide.html'>Hướng dẫn</a>, LUT của riêng bạn nằm ở phần <a href='#custom-luts'>CUSTOM LUTS</a> bên dưới, và những gì còn đang mở nằm ở <a href='pages/limitations.html'>Vấn đề đã biết</a>.",
+      "in-upd-2-r2":"<b>Chép <code>GX9LDR.BIN</code> mới vào thư mục gốc thẻ SD</b>, ghi đè file đang có. Giữ nguyên <code>NOVALUTS.BIN</code> (gói phim) và thư mục <code>CUSTLUTS</code> của bạn, nếu có - bản phát hành nào kèm <code>NOVALUTS.BIN</code> mới sẽ ghi rõ trong ghi chú phát hành.", "in-upd-3-r3":"<b>Cold boot</b> - tháo pin, chờ 1 phút, lắp lại rồi bật. Bản mới nạp lên, và SETTINGS (CÀI ĐẶT) -> About LUXIX (Thông tin LUXIX) hiện phiên bản (ví dụ \"LUXIX 0.3.2 (20261226) · GX9 1.5\"), để bạn xác nhận đang ở bản nào (tới 0.3.1, dòng này là About NOVAX9). Cài đặt đã lưu của bạn được nạp lại khoảng 10 giây sau khi bật máy: đây là khoảng chờ an toàn, không phải lỗi. Nếu 0.3.2 gây lỗi, hãy quay về 0.2.3, bản ổn định.", "in-upd-guide-r2":"Từng màn được giải thích trong <a href='pages/guide.html'>Hướng dẫn</a>, LUT của riêng bạn nằm ở mục <a href='#custom-luts'>Cài LUT của riêng bạn</a>, và những gì còn đang mở nằm ở <a href='pages/limitations.html'>Vấn đề đã biết</a>.",
       "in-upd-note":"<b>Cập nhật thì KHÔNG nạp lại firmware, KHÔNG set policy, KHÔNG service mode.</b> Đó là các bước firmware một lần bạn đã làm khi cài lần đầu. Nếu sau này có bản cần nạp firmware mới, ghi chú phát hành sẽ nói rõ.",
       "in-flow-h":"Toàn cảnh quy trình cài",
       "in-flow-p":"Toàn bộ quy trình trên một trang. Hai bước màu hổ phách - <b>Mở khóa</b> và <b>Nạp</b> - là hai bước không thể hoàn tác; mọi bước còn lại đều đảo ngược được (rút thẻ = nguyên bản). Các bước chi tiết ở ngay bên dưới.",
@@ -690,7 +755,6 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "in-p8":"Rút thẻ ra (hoặc xóa GX9LDR.BIN và NOVALUTS.BIN khỏi thẻ) là máy hoạt động như một GX9 nguyên bản. Bước firmware để lại một loader nhỏ nằm im, không làm gì nếu không có thẻ. Để đưa EEPROM về hoàn toàn như xuất xưởng, ghi lại <b>GX9F.TXT</b> gốc của bạn (<b>GX7M3F.TXT</b> trên GX7 Mark III) bằng <b>SDALL &rarr; DSC (ID CHECK)</b> trong menu ROM BACKUP của service mode - đó là lý do bản sao lưu ở Bước 2 quan trọng.",
       "in-faq":"Còn thắc mắc? Đọc FAQ",
       "in-note":"<b>Đối chiếu mọi file với SHA256SUMS trước khi nạp.</b> LUXIX là thử nghiệm, chỉ dành cho GX9, và không liên kết hay được Panasonic chứng thực. Không bảo hành - tự chịu rủi ro.",
-      "aria-itype":"Kiểu cài đặt",
       "aria-os":"Hệ điều hành",
       "alt-1":"Mặt sau của Panasonic LUMIX GX9 với các nút bấm", "alt-svc":"Menu service của GX9 ở tab cờ lê, trang 4/4: Level Gauge Adjust., ROM BACKUP, SCREEN CAPTURE, VERSION INFO DISP, ERR CODE DISP, Demo Mode và Format.", "alt-rom":"Menu ROM BACKUP: DSC sang SD, SDALL sang DSC (ID CHECK), SDALL sang DSC (FORCE), SDUSER sang DSC (FORCE), ! sang LUMIX và ADJFLAG sang ALL F.",
       "fl-1":"rút thẻ",
@@ -774,16 +838,23 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "cr5":"Inoffizielles Community-Projekt. Nicht mit Panasonic verbunden und nicht von Panasonic unterstützt. Keine Gewährleistung. Nutzung auf eigene Gefahr.",
       "in-kicker":"Installation",
       "in-title":"LUXIX installieren",
-      "in-lead":"Die vollständige Installation, Schritt für Schritt, nur für die GX9. Lesen Sie sie einmal ganz durch, bevor Sie beginnen.",
+      "in-lead-r2":"Nur für die GX9. Wählen Sie, was Sie tun möchten, und lesen Sie die Schritte dazu einmal ganz durch, bevor Sie beginnen.",
+      "in-pick-h":"Was möchten Sie tun?",
+      "in-mode-fresh-r2":"Neu installieren",
+      "in-mode-update-r2":"Aktualisieren",
+      "in-mode-lang":"Sprache installieren",
+      "in-mode-luts":"Eigene LUTs installieren",
+      "in-mode-back":"Zurückgehen oder deinstallieren",
+      "in-mode-help":"Kamera startet nicht",
+      "in-help-link":"<b>Kamera startet nicht?</b> <a href='#recovery'>So gehen Sie vor</a>.",
+      "in-back-023":"<b>Zurück zu 0.2.3, der stabilen Version.</b> Wenn 0.3.2 Ihnen Probleme macht, laden Sie <code>GX9LDR.BIN</code> und <code>NOVALUTS.BIN</code> aus dem <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.2.3' target='_blank' rel='noopener'>Release v0.2.3</a> herunter, prüfen Sie sie mit <code>SHA256SUMS</code>, legen Sie sie anstelle der vorhandenen Dateien ins Stammverzeichnis der Karte, löschen Sie die Dateien aller anderen Pakete und machen Sie dann einen Kaltstart: Akku herausnehmen, 1 Minute warten, wieder einsetzen und einschalten. Kein erneutes Flashen.",
       "in-warn":"<b>Zuerst lesen: Ein Firmware-Flash kann Ihre Kamera unbrauchbar machen (Brick).</b> LUXIX ist experimentell und <b>nur für die GX9 (MC282)</b>; installieren Sie es nie auf einer GX80 / GX85 / GX7 Mark II. Das Schreiben des EEPROM (Schritt 3) und der Firmware-Flash (Schritt 4) sind <b>nicht umkehrbar</b>: Führen Sie sie mit <b>vollem Akku</b> aus, unterbrechen Sie sie nie und entnehmen Sie nie die Karte während eines Updates. Keine Gewährleistung: Nutzung vollständig auf eigene Gefahr.",
       "in-notstock":"<b><code>GX9__V15.bin</code> ist NICHT die Originalfirmware von Panasonic.</b> Es ist der veränderte LUXIX-Build. Sie müssen <b>zuerst die Policy setzen (Schritt 3)</b>: Auf einer nicht freigeschalteten Kamera kann das Flashen fehlschlagen oder einen Fehler auslösen. Führen Sie die Schritte immer in dieser Reihenfolge aus: erst freischalten, dann flashen. (Der Dateiname hat <b>zwei Unterstriche</b>: <code>GX9__V15.bin</code>, genau das Format von Panasonic, kein Tippfehler.)",
       "in-mix":"<b>Ein Projekt pro Karte: Mischen Sie keine GX9-Projekte.</b> Mehrere GX9-Mods (manche auf dem eigenen Loader von LUXIX aufgebaut) verwenden dieselben Dateinamen auf der Karte, <code>GX9LDR.BIN</code> und <code>NOVALUTS.BIN</code>. Dateien aus verschiedenen Paketen gemischt auf einer Karte oder eine Kartendatei auf einer Firmware, für die sie nicht gebaut wurde, können die Kamera in eine Neustart-Schleife bringen. Behalten Sie nur die Dateien eines Pakets auf der Karte, verwenden Sie die Dateien aus den <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>LUXIX-Releases</a> und prüfen Sie, wie wir es bei jedem Release sagen, jede Datei mit <b>SHA256SUMS</b>, bevor Sie sie kopieren oder flashen. Sie wechseln das Projekt? Entfernen Sie zuerst alle Dateien des anderen Pakets und machen Sie dann einen Kaltstart (ein weiches Ausschalten kann die alte Nutzlast weiterlaufen lassen); für eine andere Firmware deinstallieren Sie zuerst LUXIX, wie unter <a href='#uninstall'>Deinstallieren und zurücksetzen</a> beschrieben.",
-      "in-mode-fresh":"Neuinstallation",
-      "in-mode-update":"LUXIX aktualisieren",
       "in-upd-intro":"<b>LUXIX schon installiert? Das Update ist einfach, ohne erneutes Flashen.</b> Der Firmware-Schritt ist einmalig. Neue Versionen erscheinen als Kartendateien, Sie ersetzen also nur Dateien auf der SD-Karte; ohne Karte ist die GX9 weiterhin im Originalzustand.",
       "in-upd-h":"Auf die neueste LUXIX-Version aktualisieren",
       "in-upd-1":"<b>Laden Sie das neueste Release herunter</b>, von der <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>Releases-Seite auf GitHub</a>.",
-      "in-upd-2-r2":"<b>Kopieren Sie die neue <code>GX9LDR.BIN</code> ins Stammverzeichnis der SD-Karte</b> und ersetzen Sie die vorhandene. Lassen Sie <code>NOVALUTS.BIN</code> (das Filmpaket) und Ihren Ordner <code>CUSTLUTS</code>, falls Sie einen haben, wie sie sind - ein Release, das eine neue <code>NOVALUTS.BIN</code> mitbringt, sagt das in seinen Release-Notes.", "in-upd-3-r3":"<b>Kaltstart</b>: Akku herausnehmen, 1 Minute warten, wieder einsetzen und einschalten. Die neue Version lädt, und SETTINGS -> About LUXIX zeigt die Version (z. B. „LUXIX 0.3.2 (20261226) · GX9 1.5“), damit Sie prüfen können, welchen Build Sie haben (bis 0.3.1 heißt die Zeile About NOVAX9). Ihre gespeicherten Einstellungen kommen etwa 10 Sekunden nach dem Einschalten zurück: eine Sicherheitsverzögerung, kein Fehler. Wenn 0.3.2 Ihnen Probleme macht, kehren Sie zu 0.2.3 zurück, der stabilen Version.", "in-upd-guide":"Jeder Bildschirm wird in der <a href='pages/guide.html'>Anleitung</a> erklärt, Ihre eigenen LUTs stehen unten unter <a href='#custom-luts'>CUSTOM LUTS</a>, und offene Punkte finden Sie unter <a href='pages/limitations.html'>Bekannte Probleme</a>.",
+      "in-upd-2-r2":"<b>Kopieren Sie die neue <code>GX9LDR.BIN</code> ins Stammverzeichnis der SD-Karte</b> und ersetzen Sie die vorhandene. Lassen Sie <code>NOVALUTS.BIN</code> (das Filmpaket) und Ihren Ordner <code>CUSTLUTS</code>, falls Sie einen haben, wie sie sind - ein Release, das eine neue <code>NOVALUTS.BIN</code> mitbringt, sagt das in seinen Release-Notes.", "in-upd-3-r3":"<b>Kaltstart</b>: Akku herausnehmen, 1 Minute warten, wieder einsetzen und einschalten. Die neue Version lädt, und SETTINGS -> About LUXIX zeigt die Version (z. B. „LUXIX 0.3.2 (20261226) · GX9 1.5“), damit Sie prüfen können, welchen Build Sie haben (bis 0.3.1 heißt die Zeile About NOVAX9). Ihre gespeicherten Einstellungen kommen etwa 10 Sekunden nach dem Einschalten zurück: eine Sicherheitsverzögerung, kein Fehler. Wenn 0.3.2 Ihnen Probleme macht, kehren Sie zu 0.2.3 zurück, der stabilen Version.", "in-upd-guide-r2":"Jeder Bildschirm wird in der <a href='pages/guide.html'>Anleitung</a> erklärt, Ihre eigenen LUTs stehen unter <a href='#custom-luts'>Eigene LUTs installieren</a>, und offene Punkte finden Sie unter <a href='pages/limitations.html'>Bekannte Probleme</a>.",
       "in-upd-note":"<b>Für ein Update kein erneutes Flashen, kein Policy-Schritt, kein Service-Modus.</b> Das sind die einmaligen Firmware-Schritte, die Sie bei der ersten Installation bereits erledigt haben. Falls ein künftiges Release je einen neuen Firmware-Flash braucht, sagen es seine Release-Notes ausdrücklich.",
       "in-flow-h":"Der Installationsablauf im Überblick",
       "in-flow-p":"Der ganze Vorgang auf einer Seite. Die zwei gelben Schritte, <b>Freischalten</b> und <b>Flashen</b>, sind nicht umkehrbar; alles andere ist umkehrbar (Karte raus = Originalzustand). Die einzelnen Schritte folgen unten.",
@@ -897,7 +968,6 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "in-p8":"Nehmen Sie die Karte heraus (oder löschen Sie GX9LDR.BIN und NOVALUTS.BIN darauf), und die Kamera verhält sich wie eine originale GX9. Der Firmware-Schritt hinterlässt einen winzigen, inaktiven Loader, der ohne die Karte nichts tut. Um das EEPROM vollständig auf Werkszustand zurückzusetzen, schreiben Sie Ihre ursprüngliche <b>GX9F.TXT</b> (<b>GX7M3F.TXT</b> bei einer GX7 Mark III) im Menü ROM BACKUP des Service-Modus mit <b>SDALL &rarr; DSC (ID CHECK)</b> zurück. Deshalb ist die Sicherung aus Schritt 2 so wichtig.",
       "in-faq":"Noch Fragen? Lesen Sie die FAQ",
       "in-note":"<b>Prüfen Sie jede Datei vor dem Flashen mit SHA256SUMS.</b> LUXIX ist experimentell, nur für die GX9 und nicht mit Panasonic verbunden oder von Panasonic unterstützt. Keine Gewährleistung: Nutzung auf eigene Gefahr.",
-      "aria-itype":"Installationsart",
       "aria-os":"Betriebssystem",
       "alt-1":"Die Rückseite der Panasonic LUMIX GX9 mit ihren Tasten", "alt-svc":"Das Service-Menü der GX9 auf dem Schraubenschlüssel-Tab, Seite 4 von 4: Level Gauge Adjust., ROM BACKUP, SCREEN CAPTURE, VERSION INFO DISP, ERR CODE DISP, Demo Mode und Format.", "alt-rom":"Das Menü ROM BACKUP: DSC nach SD, SDALL nach DSC (ID CHECK), SDALL nach DSC (FORCE), SDUSER nach DSC (FORCE), ! nach LUMIX und ADJFLAG nach ALL F.",
       "fl-1":"raus",
@@ -979,16 +1049,23 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "cr5":"非官方社区项目。与松下无任何关联，亦未获其认可。不提供任何担保。使用风险由您自行承担。",
       "in-kicker":"安装",
       "in-title":"安装 LUXIX",
-      "in-lead":"仅适用于 GX9 的完整安装步骤。开始之前，请先从头到尾阅读一遍。",
+      "in-lead-r2":"仅适用于 GX9。请选择您要做的事，并在开始之前把相应的步骤从头到尾读一遍。",
+      "in-pick-h":"您想做什么？",
+      "in-mode-fresh-r2":"全新安装",
+      "in-mode-update-r2":"更新",
+      "in-mode-lang":"安装语言",
+      "in-mode-luts":"安装您自己的 LUT",
+      "in-mode-back":"回退或卸载",
+      "in-mode-help":"相机无法启动",
+      "in-help-link":"<b>相机无法启动？</b><a href='#recovery'>查看处理方法</a>。",
+      "in-back-023":"<b>回退到稳定版本 0.2.3。</b>如果 0.3.2 给您带来问题，请从 <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.2.3' target='_blank' rel='noopener'>v0.2.3 发布页</a>下载 <code>GX9LDR.BIN</code> 和 <code>NOVALUTS.BIN</code>，用 <code>SHA256SUMS</code> 校验后放到卡根目录，替换原有的同名文件，删除其他软件包的所有文件，然后冷启动：取出电池，等待 1 分钟，装回后开机。无需重新刷写固件。",
       "in-warn":"<b>请先阅读：刷写固件可能导致相机变砖。</b>LUXIX 仍处于实验阶段，<b>仅适用于 GX9（内部型号 MC282）</b>；切勿安装到 GX80 / GX85 / GX7 Mark II 上。写入 EEPROM（第 3 步）和刷写固件（第 4 步）都是<b>不可逆</b>的：请在<b>电池电量充满</b>时操作，切勿中断，更新过程中切勿取出卡。不提供任何担保，使用风险完全由您自行承担。",
       "in-notstock":"<b><code>GX9__V15.bin</code> 不是松下的原厂固件。</b>它是修改过的 LUXIX 版本。您必须<b>先设置策略（第 3 步）</b>：在未解锁的相机上刷写它，可能会失败或报错。请务必按顺序操作：先解锁，再刷写。（文件名中有<b>两个下划线</b>：<code>GX9__V15.bin</code>，这是松下的标准格式，不是笔误。）",
       "in-mix":"<b>一张卡只放一个项目，请勿与其他 GX9 项目混用。</b>有几个 GX9 MOD（其中一些基于 LUXIX 自己的加载程序）使用相同的卡文件名：<code>GX9LDR.BIN</code> 和 <code>NOVALUTS.BIN</code>。把不同软件包的文件混放在同一张卡上，或在并非为其构建的固件上运行某个卡文件，都可能使相机陷入反复重启。卡上只保留一个软件包的文件，请使用 <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>LUXIX 发布页</a>中的文件，并且正如我们每次发布时都会强调的，在复制或刷写之前，请用 <b>SHA256SUMS</b> 校验每个文件。要更换项目？请先删除另一个软件包的全部文件，然后冷启动（普通关机可能会让旧的载荷继续运行）；如要换用其他固件，请先按<a href='#uninstall'>卸载与还原</a>中的说明卸载 LUXIX。",
-      "in-mode-fresh":"全新安装",
-      "in-mode-update":"更新 LUXIX",
       "in-upd-intro":"<b>已经安装过 LUXIX？更新很简单，无需重新刷写。</b>固件步骤只需做一次。新版本以卡文件的形式发布，您只需替换 SD 卡上的文件；拔卡后相机仍会恢复为原厂 GX9。",
       "in-upd-h":"更新到最新版 LUXIX",
       "in-upd-1":"<b>请从 <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>GitHub 发布页</a>下载最新版本</b>。",
-      "in-upd-2-r2":"<b>请将新的 <code>GX9LDR.BIN</code> 复制到 SD 卡根目录</b>，替换原有的文件。<code>NOVALUTS.BIN</code>（胶卷包）和您的 <code>CUSTLUTS</code> 文件夹（如果有）请保持原样；如果某个版本附带新的 <code>NOVALUTS.BIN</code>，其发布说明中会写明。", "in-upd-3-r3":"<b>冷启动</b>：取出电池，等待 1 分钟，装回后开机。新版本随即加载，SETTINGS -> About LUXIX 会显示版本号（例如“LUXIX 0.3.2 (20261226) · GX9 1.5”），方便您确认当前使用的版本（到 0.3.1 为止，这一行是 About NOVAX9）。开机约 10 秒后，您保存的设置会恢复：这是一种安全的延迟，并非故障。如果 0.3.2 出现问题，请退回稳定版本 0.2.3。", "in-upd-guide":"每个界面的说明见<a href='pages/guide.html'>使用指南</a>，您自己的 LUT 见下方 <a href='#custom-luts'>CUSTOM LUTS</a>，尚未解决的问题见<a href='pages/limitations.html'>已知问题</a>。",
+      "in-upd-2-r2":"<b>请将新的 <code>GX9LDR.BIN</code> 复制到 SD 卡根目录</b>，替换原有的文件。<code>NOVALUTS.BIN</code>（胶卷包）和您的 <code>CUSTLUTS</code> 文件夹（如果有）请保持原样；如果某个版本附带新的 <code>NOVALUTS.BIN</code>，其发布说明中会写明。", "in-upd-3-r3":"<b>冷启动</b>：取出电池，等待 1 分钟，装回后开机。新版本随即加载，SETTINGS -> About LUXIX 会显示版本号（例如“LUXIX 0.3.2 (20261226) · GX9 1.5”），方便您确认当前使用的版本（到 0.3.1 为止，这一行是 About NOVAX9）。开机约 10 秒后，您保存的设置会恢复：这是一种安全的延迟，并非故障。如果 0.3.2 出现问题，请退回稳定版本 0.2.3。", "in-upd-guide-r2":"每个界面的说明见<a href='pages/guide.html'>使用指南</a>，您自己的 LUT 见<a href='#custom-luts'>安装您自己的 LUT</a>，尚未解决的问题见<a href='pages/limitations.html'>已知问题</a>。",
       "in-upd-note":"<b>更新时无需重新刷写、无需设置策略，也无需进入工程模式。</b>这些都是您首次安装时已经完成的一次性固件步骤。如果将来某个版本需要重新刷写固件，其发布说明会明确写出。",
       "in-flow-h":"安装流程一览",
       "in-flow-p":"整个流程汇总在一页中。两个琥珀色步骤，即<b>解锁</b>和<b>刷写</b>，是不可逆的；其余步骤均可逆（拔卡即原厂）。详细步骤见下文。",
@@ -1128,7 +1205,6 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "fl-1":"拔卡",
       "alt-1":"松下 LUMIX GX9 的背面及其按钮", "alt-svc":"GX9 工程菜单的扳手标签页，第 4/4 页：Level Gauge Adjust.、ROM BACKUP、SCREEN CAPTURE、VERSION INFO DISP、ERR CODE DISP、Demo Mode 和 Format。", "alt-rom":"ROM BACKUP 菜单：DSC→SD、SDALL→DSC（ID CHECK）、SDALL→DSC（FORCE）、SDUSER→DSC（FORCE）、!→LUMIX、ADJFLAG→ALL F。",
       "aria-os":"操作系统",
-      "aria-itype":"安装类型",
       "lg-h":"选择语言",
       "lg-p1":"自 0.3.2 起，LUXIX <b>内置英语和越南语</b>。其他语言都是可选的<b>语言包</b>，需由您复制到卡上。首批语言包是<b>日语</b>和<b>简体中文</b>。",
       "lg-n-en":"英语",
@@ -1184,16 +1260,23 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "cr5":"非公式のコミュニティプロジェクトです。パナソニックとは提携しておらず、承認も受けていません。無保証です。ご自身の責任でご使用ください。",
       "in-kicker":"インストール",
       "in-title":"LUXIXのインストール",
-      "in-lead":"GX9専用のインストール手順を、最初から最後まで順に説明します。始める前に、一度最後まで読んでください。",
+      "in-lead-r2":"GX9専用です。やりたいことを選び、始める前にその手順を一度最後まで読んでください。",
+      "in-pick-h":"何をしますか？",
+      "in-mode-fresh-r2":"新規インストール",
+      "in-mode-update-r2":"アップデート",
+      "in-mode-lang":"言語をインストール",
+      "in-mode-luts":"自分のLUTをインストール",
+      "in-mode-back":"元に戻す・アンインストール",
+      "in-mode-help":"カメラが起動しない",
+      "in-help-link":"<b>カメラが起動しませんか？</b> <a href='#recovery'>対処方法はこちら</a>。",
+      "in-back-023":"<b>安定版の0.2.3に戻す方法。</b>0.3.2で問題が起きた場合は、<a href='https://github.com/hoangphi01/luxix/releases/tag/v0.2.3' target='_blank' rel='noopener'>v0.2.3</a>のリリースページから<code>GX9LDR.BIN</code>と<code>NOVALUTS.BIN</code>をダウンロードし、<code>SHA256SUMS</code>と照合してから、カードのルートにある同名のファイルと置き換えます。ほかのパッケージのファイルはすべて削除してから、コールドブートします。バッテリーを抜いて1分待ち、入れ直してから電源を入れてください。ファームウェアの書き換えは不要です。",
       "in-warn":"<b>最初にお読みください：ファームウェアの書き込みでカメラが文鎮化するおそれがあります。</b>LUXIXは実験的なもので、<b>GX9（MC282）専用</b>です。GX80／GX85／GX7 Mark IIには絶対にインストールしないでください。EEPROMの書き込み（ステップ3）とファームウェアの書き込み（ステップ4）は<b>元に戻せません</b>。必ず<b>満充電のバッテリー</b>で行い、絶対に中断せず、アップデート中は絶対にカードを抜かないでください。保証はありません。すべて自己責任でご使用ください。",
       "in-notstock":"<b><code>GX9__V15.bin</code>（DC-GX7MK3ではGX7M3V15.bin）はパナソニック純正のファームウェアではありません。</b>改変されたLUXIXのビルドです。必ず<b>先にポリシーを設定（ステップ3）</b>してください。ロック解除していないカメラに書き込むと、失敗したりエラーが出たりすることがあります。手順は必ず順番どおりに、ロック解除してから書き込んでください。（ファイル名の<b>アンダースコアは2つ</b>です：<code>GX9__V15.bin</code>（DC-GX7MK3ではGX7M3V15.bin）。パナソニックの正式な形式で、誤字ではありません。）",
       "in-mix":"<b>1枚のカードには1つのプロジェクトだけ。GX9向けのプロジェクトを混在させないでください。</b>GX9向けのMOD（SDカードから読み込む拡張）には、同じカードファイル名<code>GX9LDR.BIN</code>と<code>NOVALUTS.BIN</code>を使うものが複数あります（LUXIX自身のローダーをもとにしたものもあります）。異なるパッケージのファイルを1枚のカードに混在させたり、対応していないファームウェアでカードファイルを動かしたりすると、カメラが再起動を繰り返す状態になることがあります。カードには1つのパッケージのファイルだけを置き、<a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>LUXIXのリリース</a>のファイルを使ってください。また、リリースのたびにお伝えしているとおり、コピーや書き込みの前にすべてのファイルを<b>SHA256SUMS</b>と照合してください。プロジェクトを切り換える場合は、まず他のパッケージのファイルをすべて削除してから、コールドブートしてください（通常の電源オフでは、古いペイロードが動き続けることがあります）。別のファームウェアにする場合は、<a href='#uninstall'>アンインストールと元に戻す方法</a>のとおり、先にLUXIXをアンインストールしてください。",
-      "in-mode-fresh":"新規インストール",
-      "in-mode-update":"LUXIXのアップデート",
       "in-upd-intro":"<b>LUXIXをインストール済みですか？アップデートは簡単で、再書き込みは不要です。</b>ファームウェアの手順は初回のみです。新しいバージョンはカードファイルとして配布されるので、SDカード上のファイルを置き換えるだけです。カードを抜けば、これまでどおり純正状態のGX9に戻ります。",
       "in-upd-h":"最新のLUXIXへのアップデート",
       "in-upd-1":"<a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>GitHubのリリースページ</a>から<b>最新リリースをダウンロード</b>してください。",
-      "in-upd-2-r2":"<b>新しい<code>GX9LDR.BIN</code>をSDカードのルートにコピー</b>し、今あるファイルを置き換えます。<code>NOVALUTS.BIN</code>（フィルムパック）と、お持ちの場合は<code>CUSTLUTS</code>フォルダーは、そのままにしておいてください。新しい<code>NOVALUTS.BIN</code>を含むリリースでは、そのリリースノートに明記します。", "in-upd-3-r3":"<b>コールドブート</b>：バッテリーを抜いて1分待ち、入れ直してから電源を入れてください。新しいバージョンが読み込まれ、SETTINGS → About LUXIXにバージョン（例：「LUXIX 0.3.2 (20261226) · GX9 1.5」）が表示されるので、どのビルドを使っているか確認できます（0.3.1までは、この行はAbout NOVAX9です）。保存された設定は、電源を入れてから約10秒後に読み込まれます。これは安全のための待ち時間で、故障ではありません。0.3.2で問題が起きた場合は、安定版の0.2.3に戻してください。", "in-upd-guide":"各画面の説明は<a href='pages/guide.html'>ガイド</a>に、自分のLUTについては下の<a href='#custom-luts'>CUSTOM LUTS</a>に、まだ解決していない点は<a href='pages/limitations.html'>既知の問題</a>にあります。",
+      "in-upd-2-r2":"<b>新しい<code>GX9LDR.BIN</code>をSDカードのルートにコピー</b>し、今あるファイルを置き換えます。<code>NOVALUTS.BIN</code>（フィルムパック）と、お持ちの場合は<code>CUSTLUTS</code>フォルダーは、そのままにしておいてください。新しい<code>NOVALUTS.BIN</code>を含むリリースでは、そのリリースノートに明記します。", "in-upd-3-r3":"<b>コールドブート</b>：バッテリーを抜いて1分待ち、入れ直してから電源を入れてください。新しいバージョンが読み込まれ、SETTINGS → About LUXIXにバージョン（例：「LUXIX 0.3.2 (20261226) · GX9 1.5」）が表示されるので、どのビルドを使っているか確認できます（0.3.1までは、この行はAbout NOVAX9です）。保存された設定は、電源を入れてから約10秒後に読み込まれます。これは安全のための待ち時間で、故障ではありません。0.3.2で問題が起きた場合は、安定版の0.2.3に戻してください。", "in-upd-guide-r2":"各画面の説明は<a href='pages/guide.html'>ガイド</a>に、自分のLUTについては<a href='#custom-luts'>自分のLUTをインストール</a>に、まだ解決していない点は<a href='pages/limitations.html'>既知の問題</a>にあります。",
       "in-upd-note":"<b>アップデートには、再書き込みもポリシー設定もサービスモードも必要ありません。</b>これらは、最初のインストールで済ませた初回のみのファームウェア手順です。今後のリリースで新たにファームウェアの書き込みが必要になる場合は、そのリリースノートに明記します。",
       "in-flow-h":"インストールの流れの全体像",
       "in-flow-p":"全体の流れを1ページにまとめました。琥珀色の2つのステップ、<b>Unlock</b>（ロック解除）と<b>Flash</b>（書き込み）が元に戻せない手順です。それ以外はすべて元に戻せます（カードを抜けば純正状態）。詳しい手順は下に続きます。",
@@ -1201,7 +1284,7 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "in-dl-h":"ダウンロード",
       "in-dl-p":"GitHubのリリースからパッケージを入手し、書き込む前にすべてのファイルを<b>SHA256SUMS</b>と照合してください。",
       "in-dl-latest":"初回のみのファームウェア（<code>GX9__V15.bin</code>）は今後も変わりません。<a href='https://github.com/hoangphi01/luxix/releases/tag/v0.1.0' target='_blank' rel='noopener'>最初のリリース（0.1.0）</a>に含まれています。新しいリリースで配布されるのは、修正されたカード用ランタイムだけです。つまり<b>最新</b>バージョンをインストールするには、0.1.0のファームウェアを一度だけ書き込み、そのあと<a href='https://github.com/hoangphi01/luxix/releases/tag/v0.3.2' target='_blank' rel='noopener'>最新リリース（0.3.2）</a>のカード用キット<code>LUXIX-0.3.2.zip</code>を使います。中には<code>GX9LDR.BIN</code>、<code>NOVALUTS.BIN</code>、<code>LUXIX</code>フォルダー、<code>SHA256SUMS</code>が入っています。インストール済みの場合は、新しい<code>GX9LDR.BIN</code>に入れ替え、カードに<code>LUXIX</code>フォルダーがなければキットのものをコピーします。再書き込みは不要です（<b>LUXIXのアップデート</b>タブを参照）。0.3.2で問題が起きた場合は、<a href='https://github.com/hoangphi01/luxix/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3</a>が引き続き安定版です。",
-      "in-dl-btn":"初回のみのファームウェア（0.1.0）をダウンロード",
+      "in-dl-btn":"初回のみのファームウェア（0.1.0）を入手",
       "in-f1":"LUXIXのファームウェア。SDカードのルートにコピーします（ステップ4）",
       "in-f2":"ランタイム。SDカードのルートに置きます",
       "in-f3":"フィルムLUTパック。SDカードのルートに、GX9LDR.BINと並べて置きます",
@@ -1308,7 +1391,6 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "in-faq":"ご不明な点は「よくあるご質問」へ",
       "in-note":"<b>書き込む前に、すべてのファイルをSHA256SUMSと照合してください。</b>LUXIXは実験的なもので、GX9専用です。パナソニックとは無関係であり、パナソニックの承認を受けたものではありません。保証はありません。自己責任でご使用ください。",
       "alt-1":"パナソニックLUMIX GX9の背面とボタン", "alt-svc":"GX9のサービスメニュー、スパナタブの4/4ページ：Level Gauge Adjust.、ROM BACKUP、SCREEN CAPTURE、VERSION INFO DISP、ERR CODE DISP、Demo Mode、Format。", "alt-rom":"ROM BACKUPメニュー：DSC→SD、SDALL→DSC（ID CHECK）、SDALL→DSC（FORCE）、SDUSER→DSC（FORCE）、!→LUMIX、ADJFLAG→ALL F。",
-      "aria-itype":"インストールの種類",
       "aria-os":"オペレーティングシステム",
       "fl-title":"LUXIXのインストールの流れ：カメラの確認、バックアップ、ロック解除、書き込み、カードファイルのコピー、コールドブート、フィルムルックの適用。カードを抜けばGX9は純正状態に戻ります",
       "fl-1":"抜く",
@@ -1398,7 +1480,6 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "fl-1":"carte retirée",
       "alt-1":"Le dos du Panasonic LUMIX GX9 avec ses touches", "alt-svc":"Le menu service du GX9 sur l'onglet clé, page 4 sur 4 : Level Gauge Adjust., ROM BACKUP, SCREEN CAPTURE, VERSION INFO DISP, ERR CODE DISP, Demo Mode et Format.", "alt-rom":"Le menu ROM BACKUP : DSC vers SD, SDALL vers DSC (ID CHECK), SDALL vers DSC (FORCE), SDUSER vers DSC (FORCE), ! vers LUMIX et ADJFLAG vers ALL F.",
       "aria-os":"Système d'exploitation",
-      "aria-itype":"Type d'installation",
       "og-title":"Installation - LUXIX pour le Panasonic LUMIX GX9",
       "og-desc":"Télécharger, sauvegarder, définir la policy, flasher, ajouter les fichiers sur la carte, démarrer à froid : l'installation de LUXIX, GX9 uniquement.",
       "nav-home":"Accueil",
@@ -1416,16 +1497,23 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "cr5":"Projet communautaire non officiel. Ni affilié à Panasonic, ni approuvé par Panasonic. Aucune garantie. Utilisation à vos propres risques.",
       "in-kicker":"Installation",
       "in-title":"Installer LUXIX",
-      "in-lead":"L'installation complète, étape par étape, pour le GX9 uniquement. Lisez-la entièrement une fois avant de commencer.",
+      "in-lead-r2":"Pour le GX9 uniquement. Choisissez ce que vous voulez faire, puis lisez-en les étapes une fois en entier avant de commencer.",
+      "in-pick-h":"Que voulez-vous faire ?",
+      "in-mode-fresh-r2":"Installer à partir de zéro",
+      "in-mode-update-r2":"Mettre à jour",
+      "in-mode-lang":"Installer une langue",
+      "in-mode-luts":"Installer vos propres LUT",
+      "in-mode-back":"Rétrograder ou désinstaller",
+      "in-mode-help":"L'appareil ne démarre pas",
+      "in-help-link":"<b>L'appareil ne démarre pas ?</b> <a href='#recovery'>Voici la marche à suivre</a>.",
+      "in-back-023":"<b>Revenir à la 0.2.3, la version stable.</b> Si la 0.3.2 vous pose problème, téléchargez <code>GX9LDR.BIN</code> et <code>NOVALUTS.BIN</code> depuis la <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.2.3' target='_blank' rel='noopener'>version v0.2.3</a>, vérifiez-les avec <code>SHA256SUMS</code>, placez-les à la racine de la carte à la place des fichiers présents, supprimez les fichiers de tout autre paquet, puis faites un démarrage à froid : retirez la batterie, attendez 1 minute, remettez-la et allumez l'appareil. Sans reflasher.",
       "in-warn":"<b>À lire en premier - un flash de firmware peut rendre votre appareil inutilisable (brick).</b> LUXIX est expérimental et destiné <b>uniquement au GX9 (MC282)</b> ; ne l'installez jamais sur un GX80 / GX85 / GX7 Mark II. L'écriture dans l'EEPROM (étape 3) et le flash du firmware (étape 4) sont <b>irréversibles</b> : effectuez-les avec une <b>batterie pleine</b>, ne les interrompez jamais, et ne retirez jamais la carte pendant une mise à jour. Aucune garantie - utilisation entièrement à vos propres risques.",
       "in-notstock":"<b><code>GX9__V15.bin</code> N'EST PAS le firmware d'origine de Panasonic.</b> C'est la version modifiée de LUXIX. Vous devez <b>d'abord définir la policy (étape 3)</b> : le flasher sur un appareil qui n'a pas été déverrouillé peut échouer ou provoquer une erreur. Suivez toujours les étapes dans l'ordre - déverrouiller, puis flasher. (Le nom du fichier comporte <b>deux tirets bas</b> : <code>GX9__V15.bin</code> - c'est le format exact de Panasonic, pas une faute de frappe.)",
       "in-mix":"<b>Un seul projet par carte - ne mélangez pas les projets GX9.</b> Plusieurs mods GX9 (certains construits sur le propre chargeur de LUXIX) utilisent les mêmes noms de fichiers sur la carte, <code>GX9LDR.BIN</code> et <code>NOVALUTS.BIN</code>. Des fichiers de paquets différents mélangés sur une même carte, ou un fichier de carte utilisé sur un firmware pour lequel il n'a pas été conçu, peuvent faire redémarrer l'appareil en boucle. Ne gardez sur la carte que les fichiers d'un seul paquet, utilisez les fichiers des <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>versions publiées de LUXIX</a> et, comme nous le rappelons à chaque version, vérifiez chaque fichier avec <b>SHA256SUMS</b> avant de le copier ou de le flasher. Vous changez de projet ? Supprimez d'abord tous les fichiers de l'autre paquet, puis faites un démarrage à froid (une mise hors tension logicielle peut laisser l'ancienne charge utile en marche) ; pour un autre firmware, désinstallez d'abord LUXIX, comme indiqué dans <a href='#uninstall'>Désinstaller et revenir en arrière</a>.",
-      "in-mode-fresh":"Nouvelle installation",
-      "in-mode-update":"Mettre à jour LUXIX",
       "in-upd-intro":"<b>LUXIX est déjà installé ? La mise à jour est simple - sans reflasher.</b> L'étape firmware ne se fait qu'une fois. Les nouvelles versions sont fournies sous forme de fichiers pour la carte : vous remplacez seulement des fichiers sur la carte SD ; retirer la carte ramène toujours à un GX9 d'origine.",
       "in-upd-h":"Mettre à jour vers la dernière version de LUXIX",
       "in-upd-1":"<b>Téléchargez la dernière version</b> depuis la <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>page des versions publiées sur GitHub</a>.",
-      "in-upd-2-r2":"<b>Copiez le nouveau <code>GX9LDR.BIN</code> à la racine de la carte SD</b>, en remplaçant celui qui s'y trouve. Gardez tels quels <code>NOVALUTS.BIN</code> (le pack de pellicules) et votre dossier <code>CUSTLUTS</code>, si vous en avez un - une version qui apporte un nouveau <code>NOVALUTS.BIN</code> l'indique dans ses notes de version.", "in-upd-3-r3":"<b>Démarrage à froid</b> - retirez la batterie, attendez 1 minute, remettez-la et allumez l'appareil. La nouvelle version se charge, et SETTINGS -> About LUXIX affiche la version (par ex. « LUXIX 0.3.2 (20261226) · GX9 1.5 »), ce qui vous permet de confirmer la version utilisée (jusqu'à la 0.3.1, la ligne s'appelle About NOVAX9). Vos réglages enregistrés reviennent environ 10 secondes après la mise sous tension : c'est un délai de sécurité, pas un défaut. Si la 0.3.2 vous pose problème, revenez à la 0.2.3, la version stable.", "in-upd-guide":"Chaque écran est expliqué dans le <a href='pages/guide.html'>Guide</a>, vos propres LUT sont dans <a href='#custom-luts'>CUSTOM LUTS</a> ci-dessous, et ce qui reste en suspens se trouve dans <a href='pages/limitations.html'>Problèmes connus</a>.",
+      "in-upd-2-r2":"<b>Copiez le nouveau <code>GX9LDR.BIN</code> à la racine de la carte SD</b>, en remplaçant celui qui s'y trouve. Gardez tels quels <code>NOVALUTS.BIN</code> (le pack de pellicules) et votre dossier <code>CUSTLUTS</code>, si vous en avez un - une version qui apporte un nouveau <code>NOVALUTS.BIN</code> l'indique dans ses notes de version.", "in-upd-3-r3":"<b>Démarrage à froid</b> - retirez la batterie, attendez 1 minute, remettez-la et allumez l'appareil. La nouvelle version se charge, et SETTINGS -> About LUXIX affiche la version (par ex. « LUXIX 0.3.2 (20261226) · GX9 1.5 »), ce qui vous permet de confirmer la version utilisée (jusqu'à la 0.3.1, la ligne s'appelle About NOVAX9). Vos réglages enregistrés reviennent environ 10 secondes après la mise sous tension : c'est un délai de sécurité, pas un défaut. Si la 0.3.2 vous pose problème, revenez à la 0.2.3, la version stable.", "in-upd-guide-r2":"Chaque écran est expliqué dans le <a href='pages/guide.html'>Guide</a>, vos propres LUT sont sous <a href='#custom-luts'>Installer vos propres LUT</a>, et ce qui reste en suspens se trouve dans <a href='pages/limitations.html'>Problèmes connus</a>.",
       "in-upd-note":"<b>Pas de reflash, pas d'étape policy, pas de mode service pour une mise à jour.</b> Ce sont les étapes firmware uniques que vous avez déjà faites lors de la première installation. Si une future version devait un jour nécessiter un nouveau flash du firmware, ses notes de version le diraient explicitement.",
       "in-flow-h":"Le processus d'installation en un coup d'œil",
       "in-flow-p":"L'ensemble du processus sur une seule page. Les deux étapes en orange - <b>Déverrouiller</b> et <b>Flasher</b> - sont les étapes irréversibles ; tout le reste est réversible (carte retirée = état d'origine). Les étapes détaillées suivent ci-dessous.",
@@ -1433,7 +1521,7 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "in-dl-h":"Téléchargement",
       "in-dl-p":"Récupérez le paquet depuis les versions publiées sur GitHub, puis vérifiez chaque fichier avec <b>SHA256SUMS</b> avant de flasher.",
       "in-dl-latest":"Le firmware de l'étape unique (<code>GX9__V15.bin</code>) ne change jamais - il se trouve dans la <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.1.0' target='_blank' rel='noopener'>première version (0.1.0)</a>. Chaque nouvelle version ne fournit que le runtime corrigé pour la carte. Pour installer la <b>dernière</b> version : flashez une fois le firmware de la 0.1.0, puis utilisez le kit pour la carte <code>LUXIX-0.3.2.zip</code> de la <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.3.2' target='_blank' rel='noopener'>dernière version (0.3.2)</a> : il contient <code>GX9LDR.BIN</code>, <code>NOVALUTS.BIN</code>, le dossier <code>LUXIX</code> et <code>SHA256SUMS</code>. Déjà installé ? Remplacez <code>GX9LDR.BIN</code> par le nouveau et copiez le dossier <code>LUXIX</code> du kit si votre carte n'en a pas - sans reflasher (voir l'onglet <b>Mettre à jour LUXIX</b>). Si la 0.3.2 vous pose problème, la <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3</a> reste la version stable.",
-      "in-dl-btn":"Télécharger le firmware (étape unique, 0.1.0)",
+      "in-dl-btn":"Télécharger le firmware unique (0.1.0)",
       "in-f1":"Le firmware LUXIX - à copier à la racine de la carte SD (étape 4)",
       "in-f2":"Le runtime - va à la racine de la carte SD",
       "in-f3":"Le pack de LUT de pellicules - racine de la carte SD, à côté de GX9LDR.BIN",
@@ -1605,7 +1693,6 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "fl-1":"senza scheda",
       "alt-1":"Il retro della Panasonic LUMIX GX9 con i suoi pulsanti", "alt-svc":"Il menu di servizio della GX9 sulla scheda chiave inglese, pagina 4 di 4: Level Gauge Adjust., ROM BACKUP, SCREEN CAPTURE, VERSION INFO DISP, ERR CODE DISP, Demo Mode e Format.", "alt-rom":"Il menu ROM BACKUP: DSC verso SD, SDALL verso DSC (ID CHECK), SDALL verso DSC (FORCE), SDUSER verso DSC (FORCE), ! verso LUMIX e ADJFLAG verso ALL F.",
       "aria-os":"Sistema operativo",
-      "aria-itype":"Tipo di installazione",
       "og-title":"Installazione - LUXIX per la Panasonic LUMIX GX9",
       "og-desc":"Download, backup, impostazione della policy, scrittura del firmware, file sulla scheda SD, avvio a freddo. LUXIX per la Panasonic LUMIX GX9, solo GX9.",
       "nav-home":"Home",
@@ -1623,16 +1710,23 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "cr5":"Progetto comunitario non ufficiale. Non affiliato né approvato da Panasonic. Nessuna garanzia. Usalo a tuo rischio.",
       "in-kicker":"Installazione",
       "in-title":"Installare LUXIX",
-      "in-lead":"L'installazione completa, passo per passo, solo per la GX9. Leggila tutta una volta prima di iniziare.",
+      "in-lead-r2":"Solo per la GX9. Scegli cosa vuoi fare, poi leggine tutti i passaggi una volta prima di iniziare.",
+      "in-pick-h":"Cosa vuoi fare?",
+      "in-mode-fresh-r2":"Installa da zero",
+      "in-mode-update-r2":"Aggiorna",
+      "in-mode-lang":"Installa una lingua",
+      "in-mode-luts":"Installa le tue LUT",
+      "in-mode-back":"Torna indietro o disinstalla",
+      "in-mode-help":"La fotocamera non si avvia",
+      "in-help-link":"<b>La fotocamera non si avvia?</b> <a href='#recovery'>Ecco cosa fare</a>.",
+      "in-back-023":"<b>Torna alla 0.2.3, la versione stabile.</b> Se la 0.3.2 ti dà problemi, scarica <code>GX9LDR.BIN</code> e <code>NOVALUTS.BIN</code> dalla <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.2.3' target='_blank' rel='noopener'>release v0.2.3</a>, verificali con <code>SHA256SUMS</code>, mettili nella cartella principale della scheda al posto di quelli presenti, elimina i file di qualsiasi altro pacchetto, poi fai un avvio a freddo: togli la batteria, attendi 1 minuto, reinseriscila e accendi. Senza riscrivere il firmware.",
       "in-warn":"<b>Leggi prima questo: una scrittura del firmware può rendere la fotocamera inutilizzabile (brick).</b> LUXIX è sperimentale e <b>solo per la GX9 (MC282)</b>; non installarlo mai su una GX80 / GX85 / GX7 Mark II. La scrittura della EEPROM (passaggio 3) e la scrittura del firmware (passaggio 4) sono <b>irreversibili</b>: eseguile con la <b>batteria carica</b>, non interromperle mai e non togliere mai la scheda durante un aggiornamento. Nessuna garanzia: uso interamente a tuo rischio.",
       "in-notstock":"<b><code>GX9__V15.bin</code> NON è il firmware originale Panasonic.</b> È la build modificata di LUXIX. Devi <b>prima impostare la policy (passaggio 3)</b>: scriverlo su una fotocamera non sbloccata può fallire o dare un errore. Esegui sempre i passaggi in ordine: prima lo sblocco, poi la scrittura del firmware. (Il nome del file ha <b>due trattini bassi</b>: <code>GX9__V15.bin</code> - è il formato esatto di Panasonic, non un refuso.)",
       "in-mix":"<b>Un solo progetto per scheda: non mischiare progetti per GX9.</b> Diverse mod per GX9 (alcune basate sul loader di LUXIX) usano gli stessi nomi di file sulla scheda, <code>GX9LDR.BIN</code> e <code>NOVALUTS.BIN</code>. File di pacchetti diversi mischiati su una scheda, o un file per la scheda usato con un firmware per cui non è stato creato, possono mandare la fotocamera in un ciclo di riavvii. Tieni sulla scheda solo i file di un pacchetto, usa i file delle <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>release di LUXIX</a> e, come ripetiamo a ogni release, verifica ogni file con <b>SHA256SUMS</b> prima di copiarlo o installarlo. Cambi progetto? Rimuovi prima tutti i file dell'altro pacchetto, poi fai un avvio a freddo (uno spegnimento normale può lasciare in esecuzione il vecchio codice); per un firmware diverso, disinstalla prima LUXIX, come in <a href='#uninstall'>Disinstallare e tornare indietro</a>.",
-      "in-mode-fresh":"Nuova installazione",
-      "in-mode-update":"Aggiorna LUXIX",
       "in-upd-intro":"<b>Hai già installato LUXIX? Aggiornare è facile, senza riscrivere il firmware.</b> Il passaggio firmware si fa una sola volta. Le nuove versioni arrivano come file per la scheda, quindi sostituisci solo i file sulla scheda SD; senza scheda torni comunque a una GX9 di serie.",
       "in-upd-h":"Aggiorna all'ultima versione di LUXIX",
       "in-upd-1":"<b>Scarica l'ultima release</b> dalla <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>pagina delle release su GitHub</a>.",
-      "in-upd-2-r2":"<b>Copia il nuovo <code>GX9LDR.BIN</code> nella cartella principale della scheda SD</b>, sostituendo quello che c'è. Lascia come sono <code>NOVALUTS.BIN</code> (il pacchetto pellicole) e la tua cartella <code>CUSTLUTS</code>, se ne hai una - una release che include un nuovo <code>NOVALUTS.BIN</code> lo dice nelle sue note di rilascio.", "in-upd-3-r3":"<b>Avvio a freddo</b> - togli la batteria, attendi 1 minuto, reinseriscila e accendi. La nuova versione si carica, e SETTINGS -> About LUXIX mostra la versione (ad es. «LUXIX 0.3.2 (20261226) · GX9 1.5»), così puoi verificare quale build stai usando (fino alla 0.3.1 la riga si chiama About NOVAX9). Le tue impostazioni salvate tornano circa 10 secondi dopo l'accensione: è un ritardo di sicurezza, non un difetto. Se la 0.3.2 ti dà problemi, torna alla 0.2.3, la versione stabile.", "in-upd-guide":"Ogni schermata è spiegata nella <a href='pages/guide.html'>Guida</a>, le tue LUT sono in <a href='#custom-luts'>CUSTOM LUTS</a> qui sotto, e ciò che resta aperto è nella pagina <a href='pages/limitations.html'>Problemi noti</a>.",
+      "in-upd-2-r2":"<b>Copia il nuovo <code>GX9LDR.BIN</code> nella cartella principale della scheda SD</b>, sostituendo quello che c'è. Lascia come sono <code>NOVALUTS.BIN</code> (il pacchetto pellicole) e la tua cartella <code>CUSTLUTS</code>, se ne hai una - una release che include un nuovo <code>NOVALUTS.BIN</code> lo dice nelle sue note di rilascio.", "in-upd-3-r3":"<b>Avvio a freddo</b> - togli la batteria, attendi 1 minuto, reinseriscila e accendi. La nuova versione si carica, e SETTINGS -> About LUXIX mostra la versione (ad es. «LUXIX 0.3.2 (20261226) · GX9 1.5»), così puoi verificare quale build stai usando (fino alla 0.3.1 la riga si chiama About NOVAX9). Le tue impostazioni salvate tornano circa 10 secondi dopo l'accensione: è un ritardo di sicurezza, non un difetto. Se la 0.3.2 ti dà problemi, torna alla 0.2.3, la versione stabile.", "in-upd-guide-r2":"Ogni schermata è spiegata nella <a href='pages/guide.html'>Guida</a>, le tue LUT sono in <a href='#custom-luts'>Installa le tue LUT</a>, e ciò che resta aperto è nella pagina <a href='pages/limitations.html'>Problemi noti</a>.",
       "in-upd-note":"<b>Per un aggiornamento non serve riscrivere il firmware, né impostare la policy, né la modalità di servizio.</b> Sono i passaggi firmware una tantum che hai già fatto alla prima installazione. Se una release futura dovesse richiedere una nuova scrittura del firmware, le sue note di rilascio lo diranno esplicitamente.",
       "in-flow-h":"Il percorso di installazione in sintesi",
       "in-flow-p":"L'intero processo in una pagina. I due passaggi in ambra - <b>Sblocco</b> e <b>Scrittura del firmware</b> - sono quelli irreversibili; tutto il resto è reversibile (senza scheda = di serie). I passaggi dettagliati seguono qui sotto.",
@@ -1812,7 +1906,6 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "fl-1":"без карты",
       "alt-1":"Задняя панель Panasonic LUMIX GX9 с кнопками", "alt-svc":"Сервисное меню GX9 на вкладке с гаечным ключом, страница 4 из 4: Level Gauge Adjust., ROM BACKUP, SCREEN CAPTURE, VERSION INFO DISP, ERR CODE DISP, Demo Mode и Format.", "alt-rom":"Меню ROM BACKUP: DSC в SD, SDALL в DSC (ID CHECK), SDALL в DSC (FORCE), SDUSER в DSC (FORCE), ! в LUMIX и ADJFLAG в ALL F.",
       "aria-os":"Операционная система",
-      "aria-itype":"Тип установки",
       "og-title":"Установка - LUXIX для Panasonic LUMIX GX9",
       "og-desc":"Загрузка, резервная копия, policy, прошивка, файлы на карту, холодный старт. Только для GX9.",
       "nav-home":"Главная",
@@ -1830,16 +1923,23 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "cr5":"Неофициальный проект сообщества. Не связан с Panasonic и не одобрен ею. Без гарантий. Используйте на свой страх и риск.",
       "in-kicker":"Установка",
       "in-title":"Установка LUXIX",
-      "in-lead":"Полная установка, шаг за шагом, только для GX9. Прочитайте всё один раз до начала.",
+      "in-lead-r2":"Только для GX9. Выберите, что вы хотите сделать, и прочитайте эти шаги один раз целиком, прежде чем начать.",
+      "in-pick-h":"Что вы хотите сделать?",
+      "in-mode-fresh-r2":"Установить с нуля",
+      "in-mode-update-r2":"Обновить",
+      "in-mode-lang":"Установить язык",
+      "in-mode-luts":"Установить свои LUT",
+      "in-mode-back":"Откатить или удалить",
+      "in-mode-help":"Камера не запускается",
+      "in-help-link":"<b>Камера не запускается?</b> <a href='#recovery'>Что делать</a>.",
+      "in-back-023":"<b>Вернуться на 0.2.3, стабильную версию.</b> Если с 0.3.2 возникли проблемы, скачайте <code>GX9LDR.BIN</code> и <code>NOVALUTS.BIN</code> из <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.2.3' target='_blank' rel='noopener'>релиза v0.2.3</a>, сверьте их с <code>SHA256SUMS</code>, положите в корень карты вместо имеющихся, удалите файлы любых других пакетов, затем выполните холодный старт: выньте аккумулятор, подождите 1 минуту, вставьте его обратно и включите камеру. Перепрошивка не нужна.",
       "in-warn":"<b>Прочитайте сначала - перепрошивка может окирпичить камеру.</b> LUXIX - экспериментальная прошивка и <b>только для GX9 (MC282)</b>; никогда не устанавливайте её на GX80 / GX85 / GX7 Mark II. Запись в EEPROM (шаг 3) и перепрошивка (шаг 4) <b>необратимы</b>: выполняйте их с <b>полностью заряженным аккумулятором</b>, никогда не прерывайте их и никогда не извлекайте карту во время обновления. Без гарантий - используйте полностью на свой страх и риск.",
       "in-notstock":"<b><code>GX9__V15.bin</code> - это НЕ заводская прошивка Panasonic.</b> Это изменённая сборка LUXIX. Вы обязаны <b>сначала задать policy (шаг 3)</b>: прошивка камеры, которая не была разблокирована, может не пройти или выдать ошибку. Всегда выполняйте шаги по порядку - разблокировка, затем прошивка. (В имени файла <b>два подчёркивания</b>: <code>GX9__V15.bin</code> - это точный формат Panasonic, а не опечатка.)",
       "in-mix":"<b>Один проект на карту - не смешивайте проекты для GX9.</b> Несколько модов для GX9 (некоторые построены на собственном загрузчике LUXIX) используют одинаковые имена файлов на карте: <code>GX9LDR.BIN</code> и <code>NOVALUTS.BIN</code>. Файлы из разных пакетов на одной карте или файл карты, запущенный на прошивке, для которой он не собран, могут ввести камеру в цикл перезагрузок. Держите на карте файлы только одного пакета, используйте файлы из <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>релизов LUXIX</a> и, как мы напоминаем в каждом релизе, проверяйте каждый файл по <b>SHA256SUMS</b> перед копированием или прошивкой. Переходите на другой проект? Сначала удалите все файлы другого пакета, затем выполните холодный старт (при обычном выключении старая программа может продолжать работать); для другой прошивки сначала удалите LUXIX, как описано в разделе <a href='#uninstall'>Удаление и возврат</a>.",
-      "in-mode-fresh":"Новая установка",
-      "in-mode-update":"Обновление LUXIX",
       "in-upd-intro":"<b>LUXIX уже установлена? Обновление простое - без повторной прошивки.</b> Шаг с прошивкой однократный. Новые версии выходят в виде файлов для карты, поэтому вы только заменяете файлы на карте SD; без карты камера по-прежнему остаётся заводской GX9.",
       "in-upd-h":"Обновление до последней версии LUXIX",
       "in-upd-1":"<b>Скачайте последний релиз</b> со <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>страницы релизов на GitHub</a>.",
-      "in-upd-2-r2":"<b>Скопируйте новый <code>GX9LDR.BIN</code> в корень карты SD</b>, заменив тот, что там лежит. <code>NOVALUTS.BIN</code> (пакет плёнок) и вашу папку <code>CUSTLUTS</code>, если она есть, оставьте как есть - если релиз приносит новый <code>NOVALUTS.BIN</code>, об этом сказано в его примечаниях к выпуску.", "in-upd-3-r3":"<b>Холодный старт</b> - выньте аккумулятор, подождите 1 минуту, вставьте его обратно и включите камеру. Загрузится новая версия, а SETTINGS -> About LUXIX покажет номер версии (например, «LUXIX 0.3.2 (20261226) · GX9 1.5»), так что вы сможете убедиться, какая сборка установлена (до 0.3.1 включительно эта строка называется About NOVAX9). Ваши сохранённые настройки возвращаются примерно через 10 секунд после включения: это безопасная задержка, а не сбой. Если с 0.3.2 возникнут проблемы, вернитесь на 0.2.3, стабильную версию.", "in-upd-guide":"Каждый экран описан в <a href='pages/guide.html'>руководстве</a>, ваши собственные LUT - ниже в разделе <a href='#custom-luts'>CUSTOM LUTS</a>, а то, что ещё не решено, - на странице <a href='pages/limitations.html'>«Известные проблемы»</a>.",
+      "in-upd-2-r2":"<b>Скопируйте новый <code>GX9LDR.BIN</code> в корень карты SD</b>, заменив тот, что там лежит. <code>NOVALUTS.BIN</code> (пакет плёнок) и вашу папку <code>CUSTLUTS</code>, если она есть, оставьте как есть - если релиз приносит новый <code>NOVALUTS.BIN</code>, об этом сказано в его примечаниях к выпуску.", "in-upd-3-r3":"<b>Холодный старт</b> - выньте аккумулятор, подождите 1 минуту, вставьте его обратно и включите камеру. Загрузится новая версия, а SETTINGS -> About LUXIX покажет номер версии (например, «LUXIX 0.3.2 (20261226) · GX9 1.5»), так что вы сможете убедиться, какая сборка установлена (до 0.3.1 включительно эта строка называется About NOVAX9). Ваши сохранённые настройки возвращаются примерно через 10 секунд после включения: это безопасная задержка, а не сбой. Если с 0.3.2 возникнут проблемы, вернитесь на 0.2.3, стабильную версию.", "in-upd-guide-r2":"Каждый экран описан в <a href='pages/guide.html'>руководстве</a>, ваши собственные LUT - в разделе <a href='#custom-luts'>«Установить свои LUT»</a>, а то, что ещё не решено, - на странице <a href='pages/limitations.html'>«Известные проблемы»</a>.",
       "in-upd-note":"<b>Для обновления не нужны ни повторная прошивка, ни шаг с policy, ни сервисный режим.</b> Это однократные шаги с прошивкой, которые вы уже выполнили при первой установке. Если какому-то будущему релизу понадобится новая прошивка, в его примечаниях к выпуску это будет сказано явно.",
       "in-flow-h":"Схема установки в двух словах",
       "in-flow-p":"Весь процесс на одной странице. Два янтарных шага - <b>Разблокировка</b> и <b>Прошивка</b> - необратимы; всё остальное обратимо (без карты = заводская камера). Подробные шаги приведены ниже.",
@@ -1953,7 +2053,7 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "cu-warn":"<b>LUT не появляется?</b> Сначала проверьте имя: <code>Teal Flat.cube</code> и <code>TEALFLAT.cube</code> пропускаются, <code>TEALFLAT.CUB</code> работает. Затем проверьте, что папка находится в корне карты, у файла не более 33 точек и файлов каждого типа не больше 16.",
       "in-h8":"Удаление и возврат",
       "in-p8":"Извлеките карту (или удалите с неё GX9LDR.BIN и NOVALUTS.BIN), и камера будет вести себя как заводская GX9. Шаг с прошивкой оставляет крошечный бездействующий загрузчик, который без карты ничего не делает. Чтобы полностью вернуть EEPROM к заводскому состоянию, запишите обратно свой исходный <b>GX9F.TXT</b> (<b>GX7M3F.TXT</b> на GX7 Mark III) командой <b>SDALL &rarr; DSC (ID CHECK)</b> в меню ROM BACKUP сервисного режима - вот почему так важна резервная копия из шага 2.",
-      "in-faq":"Есть вопросы? Раздел «Вопросы и ответы»",
+      "in-faq":"Остались вопросы? Читайте FAQ",
       "in-note":"<b>Проверьте каждый файл по SHA256SUMS перед прошивкой.</b> LUXIX - экспериментальная прошивка, только для GX9, не связана с Panasonic и не одобрена ею. Без гарантий - используйте на свой страх и риск.",
       "lg-h":"Выбор языка",
       "lg-p1":"Начиная с 0.3.2, в LUXIX <b>встроены английский и вьетнамский</b>. Любой другой язык - это необязательный <b>языковой пакет</b>, который вы копируете на карту. Первые пакеты - <b>японский</b> и <b>упрощённый китайский</b>.",
@@ -2019,7 +2119,6 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "fl-1":"без карти",
       "alt-1":"Задня панель Panasonic LUMIX GX9 з кнопками", "alt-svc":"Сервісне меню GX9 на вкладці з гайковим ключем, сторінка 4 з 4: Level Gauge Adjust., ROM BACKUP, SCREEN CAPTURE, VERSION INFO DISP, ERR CODE DISP, Demo Mode і Format.", "alt-rom":"Меню ROM BACKUP: DSC у SD, SDALL у DSC (ID CHECK), SDALL у DSC (FORCE), SDUSER у DSC (FORCE), ! у LUMIX і ADJFLAG у ALL F.",
       "aria-os":"Операційна система",
-      "aria-itype":"Тип встановлення",
       "og-title":"Встановлення - LUXIX для Panasonic LUMIX GX9",
       "og-desc":"Завантаження, резервна копія, policy, прошивка, файли на карту, холодний старт. Лише GX9.",
       "nav-home":"Головна",
@@ -2037,16 +2136,23 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "cr5":"Неофіційний проєкт спільноти. Не пов’язаний із компанією Panasonic і не схвалений нею. Без гарантій. Використовуйте на власний ризик.",
       "in-kicker":"Встановлення",
       "in-title":"Встановлення LUXIX",
-      "in-lead":"Повне встановлення крок за кроком, лише для GX9. Прочитайте все один раз, перш ніж почати.",
+      "in-lead-r2":"Лише для GX9. Виберіть, що ви хочете зробити, і прочитайте ці кроки один раз повністю, перш ніж почати.",
+      "in-pick-h":"Що ви хочете зробити?",
+      "in-mode-fresh-r2":"Встановити з нуля",
+      "in-mode-update-r2":"Оновити",
+      "in-mode-lang":"Встановити мову",
+      "in-mode-luts":"Встановити власні LUT",
+      "in-mode-back":"Відкотити або видалити",
+      "in-mode-help":"Камера не запускається",
+      "in-help-link":"<b>Камера не запускається?</b> <a href='#recovery'>Що робити</a>.",
+      "in-back-023":"<b>Повернутися до 0.2.3, стабільної версії.</b> Якщо з 0.3.2 виникають проблеми, завантажте <code>GX9LDR.BIN</code> і <code>NOVALUTS.BIN</code> з <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.2.3' target='_blank' rel='noopener'>релізу v0.2.3</a>, перевірте їх за <code>SHA256SUMS</code>, скопіюйте в корінь карти замість наявних, видаліть файли будь-яких інших пакетів, потім зробіть холодний старт: вийміть акумулятор, зачекайте 1 хвилину, вставте його назад і ввімкніть камеру. Перепрошивати не потрібно.",
       "in-warn":"<b>Прочитайте спершу - перепрошивка може перетворити камеру на «цеглину».</b> LUXIX експериментальна і призначена <b>лише для GX9 (MC282)</b>; ніколи не встановлюйте її на GX80 / GX85 / GX7 Mark II. Запис EEPROM (крок 3) і перепрошивка (крок 4) <b>незворотні</b>: виконуйте їх із <b>повністю зарядженим акумулятором</b>, ніколи не переривайте їх і ніколи не виймайте карту під час оновлення. Без гарантій - використовуйте повністю на власний ризик.",
       "in-notstock":"<b><code>GX9__V15.bin</code> - це НЕ заводська прошивка Panasonic.</b> Це модифікована збірка LUXIX. Ви обов’язково маєте <b>спочатку задати policy (крок 3)</b>: прошивка камери, яку не розблоковано, може не вдатися або завершитися помилкою. Завжди виконуйте кроки по черзі - спочатку розблокування, потім прошивка. (У назві файлу <b>два підкреслення</b>: <code>GX9__V15.bin</code> - це точний формат Panasonic, а не помилка.)",
       "in-mix":"<b>Один проєкт на карту - не змішуйте проєкти для GX9.</b> Кілька модів для GX9 (деякі з них побудовані на власному завантажувачі LUXIX) використовують ті самі імена файлів на карті: <code>GX9LDR.BIN</code> і <code>NOVALUTS.BIN</code>. Файли з різних пакетів, змішані на одній карті, або файл на карті, запущений на прошивці, для якої його не створено, можуть ввести камеру в цикл перезавантажень. Тримайте на карті файли лише одного пакета, беріть файли з <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>релізів LUXIX</a> і, як ми нагадуємо в кожному релізі, перевіряйте кожен файл за <b>SHA256SUMS</b>, перш ніж копіювати чи прошивати його. Переходите на інший проєкт? Спочатку видаліть усі файли іншого пакета, потім зробіть холодний старт (звичайне вимкнення може залишити старий код у роботі); для іншої прошивки спочатку видаліть LUXIX, як описано в розділі <a href='#uninstall'>Видалення і повернення до заводського стану</a>.",
-      "in-mode-fresh":"Нове встановлення",
-      "in-mode-update":"Оновити LUXIX",
       "in-upd-intro":"<b>LUXIX уже встановлено? Оновлення просте - без повторної прошивки.</b> Крок із прошивкою одноразовий. Нові версії виходять як файли для карти, тож ви лише замінюєте файли на карті SD; без карти GX9 так само повертається до заводського стану.",
       "in-upd-h":"Оновлення до останньої версії LUXIX",
       "in-upd-1":"<b>Завантажте останній реліз</b> зі <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>сторінки релізів на GitHub</a>.",
-      "in-upd-2-r2":"<b>Скопіюйте новий <code>GX9LDR.BIN</code> у корінь карти SD</b>, замінивши той, що там є. <code>NOVALUTS.BIN</code> (пакет плівок) і вашу папку <code>CUSTLUTS</code>, якщо вона є, залиште як є - якщо реліз містить новий <code>NOVALUTS.BIN</code>, про це сказано в його примітках до випуску.", "in-upd-3-r3":"<b>Холодний старт</b> - вийміть акумулятор, зачекайте 1 хвилину, вставте його назад і ввімкніть камеру. Завантажиться нова версія, а SETTINGS -> About LUXIX покаже її номер (наприклад, «LUXIX 0.3.2 (20261226) · GX9 1.5»), тож ви зможете перевірити, яка збірка у вас працює (до 0.3.1 включно цей рядок називається About NOVAX9). Ваші збережені налаштування повертаються приблизно через 10 секунд після ввімкнення: це безпечна затримка, а не збій. Якщо з 0.3.2 виникають проблеми, поверніться до 0.2.3 - стабільної версії.", "in-upd-guide":"Кожен екран описано в <a href='pages/guide.html'>посібнику</a>, ваші власні LUT - у розділі <a href='#custom-luts'>CUSTOM LUTS</a> нижче, а те, що ще не розв’язано, - на сторінці <a href='pages/limitations.html'>«Відомі проблеми»</a>.",
+      "in-upd-2-r2":"<b>Скопіюйте новий <code>GX9LDR.BIN</code> у корінь карти SD</b>, замінивши той, що там є. <code>NOVALUTS.BIN</code> (пакет плівок) і вашу папку <code>CUSTLUTS</code>, якщо вона є, залиште як є - якщо реліз містить новий <code>NOVALUTS.BIN</code>, про це сказано в його примітках до випуску.", "in-upd-3-r3":"<b>Холодний старт</b> - вийміть акумулятор, зачекайте 1 хвилину, вставте його назад і ввімкніть камеру. Завантажиться нова версія, а SETTINGS -> About LUXIX покаже її номер (наприклад, «LUXIX 0.3.2 (20261226) · GX9 1.5»), тож ви зможете перевірити, яка збірка у вас працює (до 0.3.1 включно цей рядок називається About NOVAX9). Ваші збережені налаштування повертаються приблизно через 10 секунд після ввімкнення: це безпечна затримка, а не збій. Якщо з 0.3.2 виникають проблеми, поверніться до 0.2.3 - стабільної версії.", "in-upd-guide-r2":"Кожен екран описано в <a href='pages/guide.html'>посібнику</a>, ваші власні LUT - у розділі <a href='#custom-luts'>«Встановити власні LUT»</a>, а те, що ще не розв’язано, - на сторінці <a href='pages/limitations.html'>«Відомі проблеми»</a>.",
       "in-upd-note":"<b>Для оновлення не потрібні ні повторна прошивка, ні крок із policy, ні сервісний режим.</b> Це одноразові кроки з прошивкою, які ви вже виконали під час першого встановлення. Якщо якомусь майбутньому релізу знадобиться нова прошивка, про це буде прямо сказано в його примітках до випуску.",
       "in-flow-h":"Схема встановлення коротко",
       "in-flow-p":"Увесь процес на одній сторінці. Два бурштинові кроки - <b>Розблокування</b> і <b>Прошивка</b> - незворотні; усе інше можна скасувати (без карти = заводська камера). Докладні кроки - нижче.",
@@ -2054,7 +2160,7 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "in-dl-h":"Завантаження",
       "in-dl-p":"Завантажте пакет із релізів на GitHub, потім перевірте кожен файл за <b>SHA256SUMS</b>, перш ніж прошивати.",
       "in-dl-latest":"Одноразова прошивка (<code>GX9__V15.bin</code>) ніколи не змінюється - вона є в <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.1.0' target='_blank' rel='noopener'>першому релізі (0.1.0)</a>. Кожен новий реліз містить лише виправлену програму LUXIX на карті. Тож щоб встановити <b>останню</b> версію: один раз встановіть прошивку з 0.1.0, а потім використовуйте комплект для карти <code>LUXIX-0.3.2.zip</code> з <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.3.2' target='_blank' rel='noopener'>останнього релізу (0.3.2)</a>: у ньому <code>GX9LDR.BIN</code>, <code>NOVALUTS.BIN</code>, папка <code>LUXIX</code> і <code>SHA256SUMS</code>. Уже встановили? Замініть <code>GX9LDR.BIN</code> на новий, а якщо на карті немає папки <code>LUXIX</code>, скопіюйте її з комплекту - без повторної прошивки (див. вкладку <b>Оновити LUXIX</b>). Якщо з 0.3.2 виникають проблеми, <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3</a> залишається стабільною версією.",
-      "in-dl-btn":"Завантажити одноразову прошивку (0.1.0)",
+      "in-dl-btn":"Отримати одноразову прошивку (0.1.0)",
       "in-f1":"Прошивка LUXIX - скопіюйте її в корінь карти SD (крок 4)",
       "in-f2":"Програма LUXIX на карті - кладеться в корінь карти SD",
       "in-f3":"Пакет плівкових LUT - у корінь карти SD, поруч із GX9LDR.BIN",
@@ -2226,7 +2332,6 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "fl-1":"sin tarjeta",
       "alt-1":"La parte trasera de la Panasonic LUMIX GX9 con sus botones", "alt-svc":"El menú de servicio de la GX9 en la pestaña de la llave, página 4 de 4: Level Gauge Adjust., ROM BACKUP, SCREEN CAPTURE, VERSION INFO DISP, ERR CODE DISP, Demo Mode y Format.", "alt-rom":"El menú ROM BACKUP: DSC a SD, SDALL a DSC (ID CHECK), SDALL a DSC (FORCE), SDUSER a DSC (FORCE), ! a LUMIX y ADJFLAG a ALL F.",
       "aria-os":"Sistema operativo",
-      "aria-itype":"Tipo de instalación",
       "og-title":"Instalación - LUXIX para la Panasonic LUMIX GX9",
       "og-desc":"Descargue, haga la copia de seguridad, ajuste la política, flashee, añada los archivos de la tarjeta y haga un arranque en frío. Solo GX9.",
       "nav-home":"Inicio",
@@ -2244,16 +2349,23 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "cr5":"Proyecto comunitario no oficial. Sin afiliación ni respaldo de Panasonic. Sin garantía. Úselo bajo su propia responsabilidad.",
       "in-kicker":"Instalación",
       "in-title":"Instalar LUXIX",
-      "in-lead":"La instalación completa, paso a paso, solo para la GX9. Léala entera una vez antes de empezar.",
+      "in-lead-r2":"Solo para la GX9. Elija lo que quiere hacer y lea sus pasos una vez de principio a fin antes de empezar.",
+      "in-pick-h":"¿Qué quiere hacer?",
+      "in-mode-fresh-r2":"Instalar desde cero",
+      "in-mode-update-r2":"Actualizar",
+      "in-mode-lang":"Instalar un idioma",
+      "in-mode-luts":"Instalar sus propias LUT",
+      "in-mode-back":"Volver atrás o desinstalar",
+      "in-mode-help":"La cámara no arranca",
+      "in-help-link":"<b>¿La cámara no arranca?</b> <a href='#recovery'>Vea qué hacer</a>.",
+      "in-back-023":"<b>Volver a 0.2.3, la versión estable.</b> Si 0.3.2 le da problemas, descargue <code>GX9LDR.BIN</code> y <code>NOVALUTS.BIN</code> de la <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.2.3' target='_blank' rel='noopener'>versión publicada v0.2.3</a>, compruébelos con <code>SHA256SUMS</code>, póngalos en la raíz de la tarjeta en lugar de los que hay, borre los archivos de cualquier otro paquete y después haga un arranque en frío: quite la batería, espere 1 minuto, vuelva a colocarla y encienda la cámara. Sin volver a flashear.",
       "in-warn":"<b>Lea esto primero - flashear un firmware puede dejar su cámara inutilizada (brick).</b> LUXIX es experimental y <b>solo para la GX9 (MC282)</b>; nunca lo instale en una GX80 / GX85 / GX7 Mark II. La escritura de la EEPROM (paso 3) y el flasheo del firmware (paso 4) son <b>irreversibles</b>: hágalos con la <b>batería llena</b>, nunca los interrumpa y nunca retire la tarjeta durante la actualización. Sin garantía - úselo por completo bajo su propia responsabilidad.",
       "in-notstock":"<b><code>GX9__V15.bin</code> NO es el firmware de fábrica de Panasonic.</b> Es la versión modificada de LUXIX. Debe <b>ajustar la política primero (paso 3)</b>: flashearlo en una cámara que no se ha desbloqueado puede fallar o dar un error. Haga siempre los pasos en orden: primero desbloquear, después flashear. (El nombre del archivo tiene <b>dos guiones bajos</b>: <code>GX9__V15.bin</code> - es el formato exacto de Panasonic, no una errata.)",
       "in-mix":"<b>Un proyecto por tarjeta - no mezcle proyectos de GX9.</b> Varios mods de GX9 (algunos basados en el propio cargador de LUXIX) usan los mismos nombres de archivo en la tarjeta, <code>GX9LDR.BIN</code> y <code>NOVALUTS.BIN</code>. Mezclar en una tarjeta archivos de paquetes distintos, o ejecutar un archivo de tarjeta con un firmware para el que no se creó, puede dejar la cámara en un bucle de reinicios. Deje en la tarjeta solo los archivos de un paquete, use los archivos de las <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>versiones publicadas de LUXIX</a> y, como decimos en cada versión, compruebe cada archivo con <b>SHA256SUMS</b> antes de copiarlo o flashearlo. ¿Cambia de proyecto? Quite primero todos los archivos del otro paquete y haga un arranque en frío (un apagado normal puede mantener en marcha el programa anterior); para otro firmware, desinstale primero LUXIX, como se explica en <a href='#uninstall'>Desinstalar y revertir</a>.",
-      "in-mode-fresh":"Instalación nueva",
-      "in-mode-update":"Actualizar LUXIX",
       "in-upd-intro":"<b>¿Ya tiene LUXIX instalado? Actualizar es fácil - sin volver a flashear.</b> El paso de firmware se hace una sola vez. Las nuevas versiones llegan como archivos de tarjeta, así que solo sustituye archivos en la tarjeta SD; sin tarjeta, la cámara sigue volviendo a ser una GX9 de fábrica.",
       "in-upd-h":"Actualizar a la última versión de LUXIX",
       "in-upd-1":"<b>Descargue la última versión</b> desde la <a href='https://github.com/hoangphi01/luxix/releases/latest' target='_blank' rel='noopener'>página de versiones de GitHub</a>.",
-      "in-upd-2-r2":"<b>Copie el nuevo <code>GX9LDR.BIN</code> en la raíz de la tarjeta SD</b>, sustituyendo el que hay. Deje como están <code>NOVALUTS.BIN</code> (el paquete de películas) y su carpeta <code>CUSTLUTS</code>, si la tiene - una versión que trae un <code>NOVALUTS.BIN</code> nuevo lo indica en sus notas de versión.", "in-upd-3-r3":"<b>Arranque en frío</b> - quite la batería, espere 1 minuto, vuelva a colocarla y encienda la cámara. Se carga la nueva versión, y SETTINGS -> About LUXIX muestra la versión (p. ej. \"LUXIX 0.3.2 (20261226) · GX9 1.5\"), así puede confirmar qué versión tiene (hasta 0.3.1 inclusive, la fila se llama About NOVAX9). Sus ajustes guardados vuelven unos 10 segundos después de encender la cámara: es una espera de seguridad, no un fallo. Si 0.3.2 le da problemas, vuelva a 0.2.3, la versión estable.", "in-upd-guide":"Cada pantalla se explica en la <a href='pages/guide.html'>Guía</a>, sus propias LUT están en <a href='#custom-luts'>CUSTOM LUTS</a> más abajo, y lo que aún está pendiente, en <a href='pages/limitations.html'>Problemas conocidos</a>.",
+      "in-upd-2-r2":"<b>Copie el nuevo <code>GX9LDR.BIN</code> en la raíz de la tarjeta SD</b>, sustituyendo el que hay. Deje como están <code>NOVALUTS.BIN</code> (el paquete de películas) y su carpeta <code>CUSTLUTS</code>, si la tiene - una versión que trae un <code>NOVALUTS.BIN</code> nuevo lo indica en sus notas de versión.", "in-upd-3-r3":"<b>Arranque en frío</b> - quite la batería, espere 1 minuto, vuelva a colocarla y encienda la cámara. Se carga la nueva versión, y SETTINGS -> About LUXIX muestra la versión (p. ej. \"LUXIX 0.3.2 (20261226) · GX9 1.5\"), así puede confirmar qué versión tiene (hasta 0.3.1 inclusive, la fila se llama About NOVAX9). Sus ajustes guardados vuelven unos 10 segundos después de encender la cámara: es una espera de seguridad, no un fallo. Si 0.3.2 le da problemas, vuelva a 0.2.3, la versión estable.", "in-upd-guide-r2":"Cada pantalla se explica en la <a href='pages/guide.html'>Guía</a>, sus propias LUT están en <a href='#custom-luts'>Instalar sus propias LUT</a>, y lo que aún está pendiente, en <a href='pages/limitations.html'>Problemas conocidos</a>.",
       "in-upd-note":"<b>Para actualizar no hace falta volver a flashear, ni el paso de la política, ni el modo de servicio.</b> Esos son los pasos únicos de firmware que ya hizo en la primera instalación. Si alguna versión futura necesita flashear un firmware nuevo, sus notas de versión lo dirán explícitamente.",
       "in-flow-h":"El flujo de instalación de un vistazo",
       "in-flow-p":"Todo el proceso en una página. Los dos pasos en ámbar - <b>Desbloqueo</b> y <b>Flasheo</b> - son los irreversibles; todo lo demás es reversible (sin tarjeta = cámara de fábrica). Los pasos detallados siguen más abajo.",
@@ -2261,7 +2373,7 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "in-dl-h":"Descarga",
       "in-dl-p":"Obtenga el paquete en las versiones publicadas de GitHub y compruebe cada archivo con <b>SHA256SUMS</b> antes de flashear.",
       "in-dl-latest":"El firmware del paso único (<code>GX9__V15.bin</code>) nunca cambia - está en la <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.1.0' target='_blank' rel='noopener'>primera versión (0.1.0)</a>. Cada nueva versión trae solo el programa de LUXIX corregido. Así que, para instalar la versión <b>más reciente</b>: flashee una vez el firmware de 0.1.0 y después use el kit para la tarjeta <code>LUXIX-0.3.2.zip</code> de la <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.3.2' target='_blank' rel='noopener'>última versión (0.3.2)</a>: contiene <code>GX9LDR.BIN</code>, <code>NOVALUTS.BIN</code>, la carpeta <code>LUXIX</code> y <code>SHA256SUMS</code>. ¿Ya lo tiene instalado? Sustituya <code>GX9LDR.BIN</code> por el nuevo y copie la carpeta <code>LUXIX</code> del kit si su tarjeta no la tiene - sin volver a flashear (vea la pestaña <b>Actualizar LUXIX</b>). Si 0.3.2 le da problemas, <a href='https://github.com/hoangphi01/luxix/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3</a> sigue siendo la versión estable.",
-      "in-dl-btn":"Descargar el firmware del paso único (0.1.0)",
+      "in-dl-btn":"Descargar el firmware único (0.1.0)",
       "in-f1":"El firmware LUXIX - cópielo en la raíz de la tarjeta SD (paso 4)",
       "in-f2":"El programa de LUXIX - va en la raíz de la tarjeta SD",
       "in-f3":"El paquete de LUT de películas - raíz de la tarjeta SD, junto a GX9LDR.BIN",
@@ -2297,7 +2409,7 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "in-danger2":"<b>Este paso no se puede deshacer</b> (tampoco la escritura de la EEPROM del paso 3). Batería llena, nunca interrumpa la actualización, nunca retire la tarjeta ni apague la cámara mientras se ejecuta. Un flasheo interrumpido puede dejar la cámara inutilizada (brick).",
       "in-h5":"Paso 5 - Añada los archivos de la tarjeta",
       "in-p5-latest-r2":"<b>Use los archivos de tarjeta más recientes, no los de 0.1.0.</b> La versión 0.1.0 es solo para el firmware del paso único (<code>GX9__V15.bin</code>); su <code>GX9LDR.BIN</code> es una versión antigua. Descargue el kit de la última versión (para la 0.3.2: <code>LUXIX-0.3.2.zip</code>) y copie en la tarjeta el <code>GX9LDR.BIN</code>, el <code>NOVALUTS.BIN</code> y la carpeta <code>LUXIX</code> que contiene.",
-      "in-p5-btn":"Obtener los archivos de tarjeta más recientes",
+      "in-p5-btn":"Obtener los últimos archivos de tarjeta",
       "in-p5-r2":"Copie <b>GX9LDR.BIN</b>, <b>NOVALUTS.BIN</b> y la carpeta <b>LUXIX</b> del kit en la <b>raíz de la tarjeta SD</b> (uno junto a otro, no dentro de otra carpeta). La carpeta <b>LUXIX</b> contiene <code>LUXIXCFG.BIN</code>, el archivo en el que LUXIX guarda sus ajustes: LUXIX nunca crea archivos en la tarjeta, así que sin ese archivo no se guarda nada. Estos archivos le dan los looks de película y el menú en pantalla, y son totalmente reversibles: quítelos, o quite la tarjeta, y la cámara vuelve a estar de fábrica.",
       "in-h6":"Paso 6 - Arranque en frío y dispare", "in-p6-r2":"Haga un <b>arranque en frío</b>: <b>quite la batería, espere 1 minuto, vuelva a colocarla y encienda la cámara</b>. El look de película se aplica en la visión en directo. Mantenga pulsado <b>DISP</b> para abrir el menú de películas, muévase con las flechas y pulse <b>SET</b> para aplicar una película.",
       "in-c5":"<b>Arranque en frío, no reposo.</b> LUXIX se carga durante un arranque completo. Al salir del reposo (arranque en caliente) no se vuelve a cargar, así que tras un reposo largo haga otra vez un arranque en frío.", "ctrl-h-r2":"Todos los botones",
@@ -2405,18 +2517,6 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
       "lg-warn":"<b>Copie los archivos, no la carpeta.</b> Ponga el archivo LANG (y <code>OFLNOTO.TXT</code>, si el zip lo incluye) dentro de la carpeta <code>LUXIX</code> de la tarjeta. En un Mac, si deja que el Finder sustituya la carpeta <code>LUXIX</code> de la tarjeta, se borrarán sus ajustes guardados (<code>LUXIXCFG.BIN</code>) y sus otros paquetes, y LUXIX ya no podrá guardar."
     }
   };
-</script>
-<script>
-  function setInstallMode(m){
-    var upd = (m === 'update');
-    document.getElementById('freshflow').hidden = upd;
-    document.getElementById('updateflow').hidden = !upd;
-    document.getElementById('itab-fresh').className = 'button ' + (upd ? 'ghost' : 'primary');
-    document.getElementById('itab-update').className = 'button ' + (upd ? 'primary' : 'ghost');
-    document.getElementById('itab-fresh').setAttribute('aria-selected', upd ? 'false' : 'true');
-    document.getElementById('itab-update').setAttribute('aria-selected', upd ? 'true' : 'false');
-  }
-  window.setInstallMode = setInstallMode;
 </script>
 <script src="assets/js/site.js?v=16"></script>
 </body>

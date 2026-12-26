@@ -13,6 +13,22 @@ No reverse-engineering addresses, loader/payload internals or keys live here. Wh
 **Current versions:** latest **0.3.2** (released 26 Dec 2026); stable **0.2.3** (the rollback). The one-time firmware
 stays in the 0.1.0 release.
 
+## Install page by task (2026-12-26)
+
+Owner 2026-12-26: the install page asks "What do you want to do?" first. Under the title, 6 buttons (Install from
+scratch, Update, Install a language, Install your own LUTs, Go back or uninstall, Camera will not start) each open one
+panel; Install from scratch is open by default, so the bare URL still shows Steps 1-6. In every site language:
+- Without JavaScript every panel shows, in order (before, the update steps were hidden). Old links keep working:
+  `install.html#custom-luts`, `#language`, `#controls`, `#mix` and `#uninstall` open the panel that holds them, and
+  the target lands below the sticky header (before, the header covered it). The recovery section has its own anchor,
+  `#recovery`, and is no longer hidden while reading the update steps; its IBIS "stop at once" box comes first.
+- Go back or uninstall gives the steps back to 0.2.3, the stable version (`in-back-023`, the same facts as the FAQ
+  answer `a-stable-r2`).
+- Each task panel ends with a link to the recovery panel; the Update panel has its own copy of the one-project-per-card
+  warning.
+- Six existing button labels that ran past a 390 px phone are shortened (`docs/LOCALIZATION.md` rule 14): the one-time
+  firmware button (es, fr, uk, ja), the card files button (es) and the FAQ button (ru).
+
 ## 0.3.2 sweep (2026-12-26)
 
 Swept for 0.3.2 in every site language (en, vi, ja, zh, de, fr, it, ru, uk, es):
@@ -175,7 +191,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 |---|---|---|
 | `index.html` | Home (0.3.2): safety ribbon, the hero (What's new in 0.3.2, Explore themes, the layered theme picture), the scroll tour "How it works" (a real GX9 back turns flat; 5 steps ring the buttons and swap the screen; step dots are buttons, captions name the screen), "Is this your camera?" (real front + back photos), New in 0.3.2 (`#new032`), the "Since 0.3.1" showcase, "And more on the camera" carousel, "How LUXIX protects your camera", On real hardware (Gallery button), Open & free, credits | Live |
 | `get-started.html` | Onboarding (rebuilt 2026-12-23): Is this your camera?, What LUXIX adds (stock 1.5 vs LUXIX table, `#compare`), How it works, Is it safe?, What you need, The install in 6 steps, Downloads (`#downloads`), one help line | Live |
-| `install.html` | Full install guide: download, back-up, Step 3 OS tabs (`gx9_setpolicy.py`), flash, card files, custom LUTs, controls, recovery | Live |
+| `install.html` | Install by task (2026-12-26): "What do you want to do?" and 6 buttons, one panel each - install from scratch (download, back-up, Step 3 OS tabs with `gx9_setpolicy.py`, flash, card files, controls), update, language, custom LUTs, go back or uninstall, camera will not start | Live |
 | `documentation.html` | About the project (footer "About"): the GX9, why a community mod, what LUXIX is/does, how it loads, why the GX9 is harder (`#harder`), compatibility, licence | Live |
 | `faq.html` | 30 public-safe Q&A (every language) with `FAQPage` structured data generated from them | Live |
 | `changelog.html` | Every release and what changed (0.3.2 Latest, 0.2.3 Stable) | Live |

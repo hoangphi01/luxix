@@ -124,7 +124,8 @@ with check-i18n, the site build and phone screenshots in each language. Correcti
     390 px screen. When a translation is longer, shorten the wording and keep the meaning; do not change the CSS. Shortened
     on 2026-12-19: the Safety verifier button (de «Flash-Prüfwerkzeug holen», it, ru), the Install FAQ button (ja) and
     one-time firmware button (fr), the Gallery Fotollection button (fr), the home Gallery button (it) and the Contribute
-    guide button (ru).
+    guide button (ru). Shortened on 2026-12-26, measured at 390 px: the Install one-time firmware button (es, fr, uk, ja),
+    the Install card files button (es) and the Install FAQ button (ru).
 
 ## 4. Glossary
 
