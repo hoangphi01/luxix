@@ -64,7 +64,7 @@ SITEMAP_META = {"index.html": ("weekly", "1.0"), "get-started.html": ("weekly", 
                 "pages/tribute.html": ("monthly", "0.6"), "pages/christmas.html": ("monthly", "0.5"),
                 "pages/theme.html": ("monthly", "0.6"), "pages/theme/dark_night.html": ("monthly", "0.5"),
                 "pages/theme/strawberry_dark.html": ("monthly", "0.5"), "pages/theme/strawberry_light.html": ("monthly", "0.5"),
-                "pages/theme/matcha_fuji.html": ("monthly", "0.5")}
+                "pages/theme/matcha_fuji.html": ("monthly", "0.5"), "pages/languages.html": ("monthly", "0.6")}
 SITE_URL = "https://hoangphi01.github.io/luxix/"
 
 LANGS = [  # order = the menu order (English first, then by the language's own name as Fotollection does)
@@ -85,7 +85,7 @@ PAGES = [
     "pages/contribute.html", "pages/tribute.html", "pages/christmas.html",
     "pages/theme.html", "pages/theme/dark_night.html", "pages/theme/strawberry_dark.html", "pages/theme/strawberry_light.html",
     "pages/theme/matcha_fuji.html",
-    "pages/languages.html",   # 0.3.2 draft: noindex until 0.3.2 ships (pages/README rule 6)
+    "pages/languages.html",
 ]
 TEMPLATES = ["pages/_template.html", "pages/blog/_post-template.html"]  # footer-synced in site/, never published
 # The end-of-page support box (owner 2026-12-20: "box coffee nen o cuoi moi subpage") lives in the footer template between
