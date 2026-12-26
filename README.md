@@ -8,10 +8,10 @@
 
 <p align="center">
   <img alt="For GX9 / GX7 Mark III (model MC282)" src="https://img.shields.io/badge/for-GX9%20%2F%20GX7%20Mark%20III%20(MC282)-FEB518?style=flat-square">
-  <img alt="Latest release: 0.3.1" src="https://img.shields.io/badge/latest-0.3.1-3fae6e?style=flat-square">
+  <img alt="Latest release: 0.3.2" src="https://img.shields.io/badge/latest-0.3.2-3fae6e?style=flat-square">
   <a href="https://buy.stripe.com/7sYbJ10gI6Id1Ujf22es000"><img alt="Buy me a coffee" src="https://img.shields.io/badge/buy%20me%20a-coffee-635BFF?style=flat-square&logo=stripe&logoColor=white"></a>
   <img alt="Stable release: 0.2.3" src="https://img.shields.io/badge/stable-0.2.3-3fb950?style=flat-square">
-  <img alt="Released 19 Dec 2026" src="https://img.shields.io/badge/released-19%20Dec%202026-c98a52?style=flat-square">
+  <img alt="Released 26 Dec 2026" src="https://img.shields.io/badge/released-26%20Dec%202026-c98a52?style=flat-square">
   <img alt="Inspired by NOVA by frxncyyy" src="https://img.shields.io/badge/inspired%20by-NOVA%20by%20frxncyyy-blueviolet?style=flat-square">
   <img alt="Licence: GPLv3" src="https://img.shields.io/badge/licence-GPLv3-blue?style=flat-square">
 </p>
@@ -23,13 +23,13 @@
 > own interface and bespoke features.** Still for the GX9 / GX7 Mark III (MC282) only.
 > [Why the new name](#from-novax9-to-luxix).
 
-> **0.3.1 is out** - look closer at every film, fine-tune it, and a colour wheel for every look: a film DETAIL
-> screen, FINE-TUNE (strength, contrast, highlight, shadow, saturation, and a 12-hue wheel on page 2), fine-tune
-> straight from the quick switch (DOWN), and an info box on every item (DISP.). It is a card-only update for 0.1.x,
-> 0.2.x and 0.3.0 (replace `GX9LDR.BIN`, keep `NOVALUTS.BIN` and `CUSTLUTS`, then cold boot); a fresh install still
-> flashes the firmware once (see the install guide). **0.2.3 stays the stable version** - if 0.3.1 gives you trouble,
-> come back to it.
-> **[Download 0.3.1 from the releases page](https://github.com/hoangphi01/luxix/releases/tag/v0.3.1)** and follow the
+> **0.3.2 is out** - LUXIX in your language, your settings saved on the card, and film brands: English and Tiếng
+> Việt built in, Japanese and Simplified Chinese as free language packs on the card, your settings, favorites and each
+> look's fine-tune kept over a battery change, and SETTINGS > Brands to show one brand's films. It is a card-only
+> update for 0.1.x, 0.2.x and 0.3.x (replace `GX9LDR.BIN`, keep `NOVALUTS.BIN` and `CUSTLUTS`, copy the kit's `LUXIX`
+> folder if the card has none, then cold boot); a fresh install still flashes the firmware once (see the install
+> guide). **0.2.3 stays the stable version** - if 0.3.2 gives you trouble, come back to it.
+> **[Download 0.3.2 from the releases page](https://github.com/hoangphi01/luxix/releases/tag/v0.3.2)** and follow the
 > **[install guide](https://hoangphi01.github.io/luxix/install.html)**. This repo is the public landing site plus the
 > released binaries and the one-time unlock tool. LUXIX will be fully open-sourced; it opens up in stages for
 > safety - the GX9 is far harder and riskier to modify than the GX80, so the proven install path comes first and
@@ -60,6 +60,14 @@ NOVA stays the project for the GX80 / GX85 / GX7 Mark II; LUXIX is for the GX9 o
 The two latest updates. Everything before them - every release and what changed - is in the
 [Changelog](https://hoangphi01.github.io/luxix/changelog.html) (and the [known issues](https://hoangphi01.github.io/luxix/pages/limitations.html)).
 
+- **2026-12-26 - [0.3.2 released](https://github.com/hoangphi01/luxix/releases/tag/v0.3.2): your language, your
+  settings saved on the card, and film brands.** The camera's menus come in English and Tiếng Việt, with Japanese and
+  Simplified Chinese as free [language packs](https://hoangphi01.github.io/luxix/pages/languages.html) that you copy
+  into the `LUXIX` folder on the card ([translate LUXIX](TRANSLATING.md) into yours). Your settings, language,
+  favorites, the look in use and each look's fine-tune are saved in `LUXIX\LUXIXCFG.BIN` - the one file LUXIX writes,
+  and only when it is already on the card - and come back about 10 seconds after power-on; recipes are not saved yet.
+  SETTINGS > Brands shows one brand's films in FILMS. Card-only; **0.2.3 stays the stable version**. See the
+  [changelog](https://hoangphi01.github.io/luxix/changelog.html).
 - **2026-12-23 - the site in plain words, and an estimated colour match in the LUT converter.** Every page of the
   [site](https://hoangphi01.github.io/luxix/) was rewritten in shorter, plainer sentences, in all ten languages, and
   [Get Started](https://hoangphi01.github.io/luxix/get-started.html) now opens with the stock GX9 next to the same
@@ -69,15 +77,6 @@ The two latest updates. Everything before them - every release and what changed 
   It is worked out on a model of how the camera applies a LUT, not measured on a camera. Lightroom presets also show
   how many of their settings carry over. Black-and-white looks, plain or toned (sepia, for example), show no number
   yet, and a file that cannot be converted says why once, in the page's language.
-- **2026-12-19 - [0.3.1 released](https://github.com/hoangphi01/luxix/releases/tag/v0.3.1): look closer at every film,
-  fine-tune it, and a colour wheel for every look.** Press PLAY on a film for its DETAIL screen (tone curve against
-  Standard, 24 colour patches before and after, grain / colour / punch / warmth). PLAY again for FINE-TUNE: Strength,
-  Contrast, Highlight, Shadow and Saturation from -5 to +5 for films and custom LUTs, acting before the look; page 2
-  is a 12-hue colour wheel and "Reset all...". In the quick switch, DOWN opens FINE-TUNE, like the LUMIX S9. DISP.
-  opens a short description of a film, setting or row (film descriptions are no longer cut short). Also: a recipe
-  wheel from -5 to +5, one rule for the dials, HOME on two pages (SETTINGS on page 2, About LUXIX inside it), bigger
-  list text, and LUXIX stays out of the way with HDMI connected. Card-only; **0.2.3 stays the stable version**. See
-  the [changelog](https://hoangphi01.github.io/luxix/changelog.html).
 
 ## Running on a real GX9
 
@@ -120,16 +119,18 @@ the camera (0.1.3, China-market GX9). Photos: <a href="https://github.com/JimiZh
 > filename has two underscores (`GX9__V15.bin`) - Panasonic's exact format, type it exactly.
 
 > [!NOTE]
-> **0.3.1 (latest) runs on a real GX9; 0.2.3 stays the stable version.** A card-side payload applies real film /
+> **0.3.2 (latest) runs on a real GX9; 0.2.3 stays the stable version.** A card-side payload applies real film /
 > Real-Time LUTs to live view and saved photos on every cold boot, with a full-screen film menu (a HOME screen with the
 > active look, and a FILMS shelf of film boxes in 6 tabs), a live-view film-name chip, a status-bar clock, a real
 > battery level and an About page. Since 0.3.0: your own LUTs (CUSTOM LUTS), a quick switch in live view (hold
-> AF/AE LOCK), favorites, colour recipes, a strength for every look, and settings. New in 0.3.1: a film DETAIL screen,
-> FINE-TUNE with a colour wheel for every look, and an info box on every item. With an autofocus lens the camera's
+> AF/AE LOCK), favorites, colour recipes, a strength for every look, and settings. Since 0.3.1: a film DETAIL screen,
+> FINE-TUNE with a colour wheel for every look, and an info box on every item. New in 0.3.2: the menus in your
+> language (English and Tiếng Việt built in, more as language packs), your settings saved on the card, and film
+> brands. With an autofocus lens the camera's
 > menu may still show for a moment on open. Card out = stock GX9.
 > LUXIX is **experimental** - read the install guide fully; a firmware flash can brick a camera.
 
-## Status (updated 2026-12-19)
+## Status (updated 2026-12-26)
 
 What works today and what is next. (Feature-level; the project opens up in stages for safety - the GX9 is far riskier to modify than the GX80.)
 
@@ -144,7 +145,7 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | Viewfinder (EVF) view | ![fixed in 0.2.0](https://img.shields.io/badge/fixed-0.2.0-3fae6e?style=flat-square) | Bringing your eye to the viewfinder no longer loses the view (regression since 0.1.2) |
 | Freeze on autofocus half-press | ![fixed in 0.2.0](https://img.shields.io/badge/fixed-0.2.0-3fae6e?style=flat-square) | Tester-confirmed on 0.1.3FIXFREEZE; included in 0.2.0 |
 | Menu frozen under white stripes after a quick off/on ([#7](https://github.com/hoangphi01/luxix/issues/7)) | ![fixed in 0.2.3](https://img.shields.io/badge/fixed-0.2.3-3fae6e?style=flat-square) | 0.2.3 detects every new power-on: switching off and on with the menu open returns to a clean live view (verified on hardware) |
-| Olympus lenses: menu freeze / AF stretch ([#9](https://github.com/hoangphi01/luxix/issues/9), [#5](https://github.com/hoangphi01/luxix/issues/5)) | ![open](https://img.shields.io/badge/open-6b7280?style=flat-square) | Still open; recovery: power off, or battery + card out together for ~20 s. Lens reports help; the stretch also happens with no film selected, and a new report shows it with the Panasonic Leica 12-60mm mostly when handheld, and a tester could not reproduce it on 0.3.0 - if you still see it on 0.3.1, tell us in #5 |
+| Olympus lenses: menu freeze / AF stretch ([#9](https://github.com/hoangphi01/luxix/issues/9), [#5](https://github.com/hoangphi01/luxix/issues/5)) | ![open](https://img.shields.io/badge/open-6b7280?style=flat-square) | Still open; recovery: power off, or battery + card out together for ~20 s. Lens reports help; the stretch also happens with no film selected, and a new report shows it with the Panasonic Leica 12-60mm mostly when handheld, and a tester could not reproduce it on 0.3.0 - if you still see it on 0.3.2, tell us in #5 |
 | Film look after a restart without changing film ([#12](https://github.com/hoangphi01/luxix/issues/12)) | ![fixed in 0.2.1](https://img.shields.io/badge/fixed-0.2.1-3fae6e?style=flat-square) | Tested fine on 0.2.0; 0.2.1 marks every power-on as new, so the camera always reloads the film you pick |
 | A quick button press in the menu is sometimes ignored | ![improved in 0.2.1](https://img.shields.io/badge/improved-0.2.1-c98a52?style=flat-square) | The camera does not read the buttons while the menu redraws; 0.2.1 redraws 2.4x faster so it is much rarer. If a press is missed, press again or a little slower |
 | Films far down the list take a little longer to apply | ![fixed in 0.2.3](https://img.shields.io/badge/fixed-0.2.3-3fae6e?style=flat-square) | Was up to about 0.6 s longer from the later tabs; 0.2.3 jumps straight to the film |
@@ -162,9 +163,9 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | Quick switch in live view | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Hold AF/AE LOCK: rear dial / Left-Right change the look, front dial the strength; SET or half-press keeps, Q.MENU puts back. A short press stays the camera's AF/AE LOCK |
 | Favorites | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Up to 10 films and custom LUTs (hold SET); the quick switch steps through them |
 | Strength for every look | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Each look keeps its own strength, 10 % steps; the HOME bar is the strength of the look in use; LUT ON / LUT OFF pill |
-| Settings | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Status chip On/Off, quick switch On/Off (gives AF/AE LOCK back), reset; on HOME page 2 since 0.3.1; Language arrives in 0.3.2 |
+| Settings | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Status chip On/Off, quick switch On/Off (gives AF/AE LOCK back), reset; on HOME page 2 since 0.3.1; Brands and Language since 0.3.2 |
 | Camera menu showing for a moment when opening the menu from the quick switch | ![fixed in 0.3.0](https://img.shields.io/badge/fixed-0.3.0-3fae6e?style=flat-square) | One way into the menu: DISP or Down from the quick switch opens with nothing in between |
-| Fine-tune values, favorites, recipes and settings kept over a battery pull | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | 0.3.1 keeps them in memory only (kept over the power switch); saving to the card comes with its own safety checks |
+| Settings saved on the card | ![new in 0.3.2](https://img.shields.io/badge/new-0.3.2-3fae6e?style=flat-square) | Settings, language, favorites, recent looks, the look in use and each look's strength / FINE-TUNE / colour wheel, in `LUXIX\LUXIXCFG.BIN` - the only file LUXIX writes, and only when it is already on the card; back about 10 s after power-on. Recipes not yet |
 | Colour recipes | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Up to 3 recipes on a look: WHEEL (12 hues), HSL (8 colours), CURVE (RGB/R/G/B), WB (warmth/tint); live view and saved photos |
 | Film DETAIL screen | ![new in 0.3.1](https://img.shields.io/badge/new-0.3.1-3fae6e?style=flat-square) | PLAY on a film: tone curve against Standard, 24 colour patches before and after, grain / colour / punch / warmth; LEFT / RIGHT through the films, strength and apply on the same screen |
 | FINE-TUNE | ![new in 0.3.1](https://img.shields.io/badge/new-0.3.1-3fae6e?style=flat-square) | PLAY again: Strength, Contrast, Highlight, Shadow, Saturation from -5 to +5 for films and custom LUTs, before the look; each look keeps its own tuning; SET keeps, Q.MENU cancels |
@@ -172,7 +173,9 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | Fine-tune from live view | ![new in 0.3.1](https://img.shields.io/badge/new-0.3.1-3fae6e?style=flat-square) | In the quick switch, DOWN opens FINE-TUNE for the look you are on (like the LUMIX S9); SET or Q.MENU back to live view |
 | Info on every item | ![new in 0.3.1](https://img.shields.io/badge/new-0.3.1-3fae6e?style=flat-square) | DISP. opens a short description of a film, setting or fine-tune row; DISP. again closes it |
 | HDMI | ![new in 0.3.1](https://img.shields.io/badge/new-0.3.1-3fae6e?style=flat-square) | With a monitor or TV connected, LUXIX stays out of the way; unplug and it comes back |
-| Next - 0.3.2 | ![next](https://img.shields.io/badge/next-0.3.2-c98a52?style=flat-square) | The camera's menus in Vietnamese, then Chinese and Japanese (Language in SETTINGS) |
+| The camera's menus in your language | ![new in 0.3.2](https://img.shields.io/badge/new-0.3.2-3fae6e?style=flat-square) | English and Tiếng Việt built in; Japanese and Simplified Chinese as free [language packs](https://hoangphi01.github.io/luxix/pages/languages.html) on the card (SETTINGS > Language); [translate LUXIX](TRANSLATING.md) into yours |
+| Film brands | ![new in 0.3.2](https://img.shields.io/badge/new-0.3.2-3fae6e?style=flat-square) | SETTINGS > Brands: FILMS shows one brand's films; All brands shows them all again |
+| Next | ![next](https://img.shields.io/badge/next-c98a52?style=flat-square) | Recipes saved on the card too; more language packs from the community |
 | V-Log capture + more LUTs | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
 | Cinema video (open gate, 4K, bitrate) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
 | S9-style menu + touch | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
@@ -196,9 +199,11 @@ What works today and what is next. (Feature-level; the project opens up in stage
 > [GX9-MAPPING.md - the GXLD header](docs/GX9-MAPPING.md#the-gxld-card-payload-header).
 
 1. **Download** - the one-time firmware `GX9__V15.bin` and the unlock tool `gx9_setpolicy.py` from
-   **[0.1.0](https://github.com/hoangphi01/luxix/releases/tag/v0.1.0)**, and the latest card files `GX9LDR.BIN` +
-   `NOVALUTS.BIN` from **[0.3.1, the latest](https://github.com/hoangphi01/luxix/releases/tag/v0.3.1)**, or **[0.2.3, the stable version](https://github.com/hoangphi01/luxix/releases/tag/v0.2.3)**
-   to roll back (each release has its own `SHA256SUMS`). Already installed? Just replace `GX9LDR.BIN` - no re-flash.
+   **[0.1.0](https://github.com/hoangphi01/luxix/releases/tag/v0.1.0)**, and the latest card files - the kit
+   `LUXIX-0.3.2.zip` with `GX9LDR.BIN`, `NOVALUTS.BIN` and the `LUXIX` folder (`LUXIXCFG.BIN`, the settings file) -
+   from **[0.3.2, the latest](https://github.com/hoangphi01/luxix/releases/tag/v0.3.2)**, or **[0.2.3, the stable version](https://github.com/hoangphi01/luxix/releases/tag/v0.2.3)**
+   to roll back (each release has its own `SHA256SUMS`). Already installed? Replace `GX9LDR.BIN`, and copy the `LUXIX`
+   folder only if the card has none (never replace yours: it holds your saved settings) - no re-flash.
 2. Read the **[install guide](https://hoangphi01.github.io/luxix/install.html)** fully, then:
    back up, run the one-time unlock, flash the firmware (it shows as **Ver 1.6**), copy the card files, cold boot.
 3. Verify each file against `SHA256SUMS`. **GX9 only** (MC282, firmware 1.5). Full battery; never interrupt the flash.

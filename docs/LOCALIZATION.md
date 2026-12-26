@@ -1,15 +1,15 @@
-# Localization - the NOVAX9 site
+# Localization - the LUXIX site
 
 > **Name:** From 2026-12-23 the project is renamed LUXIX, with a direction focused on
-> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written. **On the site, write
+> LUMIX: its own interface and bespoke features. NOVAX9 stays only where it names what builds up to 0.3.1 show. **On the site, write
 > LUXIX in every language**; keep NOVAX9 only where the text names what a built camera shows (builds up to 0.3.1):
 > the version label (NOVAX9 0.3.1, NOVAX9 0.3.x), the SETTINGS row About NOVAX9, quoted screen text.
 
 > Status: living. Last reviewed: 2026-12-23.
 
 This page is the single source for the site's languages: which languages exist, how a page is built in each, the
-rules every translation follows, and the shared glossary. The camera's own menu languages are a separate track
-(0.3.2: Vietnamese first, then Chinese + Japanese); they will reuse this glossary.
+rules every translation follows, and the shared glossary. The camera's own menu languages are a separate track:
+since 0.3.2 English and Vietnamese are built in and every other language is a card pack ([TRANSLATING.md](../TRANSLATING.md)).
 
 ## 1. Languages
 
@@ -51,14 +51,14 @@ with check-i18n, the site build and phone screenshots in each language. Correcti
 - Only the changelog may be partial: a key a language lacks stays English and is marked `lang="en"`; the
   `cl-older` line says so. While more than half of it is English in a language, that language's changelog is
   `noindex` and out of hreflang and the sitemap (the build decides; translating it brings it back).
-- Search snippets: `meta-title` at most 65 display width and naming the page, NOVAX9 and the GX9; `meta-desc` 110-160
+- Search snippets: `meta-title` at most 65 display width and naming the page, LUXIX and the GX9; `meta-desc` 110-160
   (CJK characters count 2); no release numbers in the home description. The build warns when a page is over.
   `og-image-alt` (in `site/_foot.js`) is the alt text of the share image in each language.
 - No font is downloaded for Japanese or Chinese: kana and hanzi come from the reader's system fonts
   (`:lang(ja)` / `:lang(zh-Hans)` rules in `site/assets/css/site.css`), so the site works behind any firewall.
 - Be Vietnam Pro has no Cyrillic. Russian and Ukrainian pages set `--serif` / `--sans` to the system sans (San Francisco, Segoe UI,
   Roboto, Noto Sans - all carry Cyrillic; `:root:is(:lang(ru),:lang(uk))` in `site.css`) instead of mixing two faces in one sentence;
-  nothing is downloaded. The NOVAX9 wordmark keeps Be Vietnam Pro; small uppercase labels get less tracking; headings
+  nothing is downloaded. The LUXIX wordmark keeps Be Vietnam Pro; small uppercase labels get less tracking; headings
   may hyphenate; the header labels stay on one line from 1100 px up.
 
 ## 3. Rules for every translation
@@ -66,9 +66,12 @@ with check-i18n, the site build and phone screenshots in each language. Correcti
 1. **Keep what the reader types or sees on the camera.** Commands, file names (`GX9LDR.BIN`, `GX9__V15.bin`,
    `CUSTLUTS`), versions, numbers, links and everything inside `<code>` stay exactly as in English.
    `tools/check-i18n.py` fails when one changes.
-2. **The camera's NOVAX9 screens are in English until 0.3.2.** Screen and button names written in capitals or bold
+2. **Screen and button names stay as the English camera shows them.** Names written in capitals or bold
    in English (HOME, CUSTOM LUTS, SETTINGS, FAVORITES, MENU/SET, DISP., Fn1, AF/AE LOCK, PLAY) stay in Latin
-   letters, so the reader finds them on the camera. A short gloss in brackets on first use is fine. Film and LUT
+   letters, so the reader finds them on the camera. A short gloss in brackets on first use is fine. Since 0.3.2
+   the camera speaks Vietnamese: Vietnamese text adds the camera's own label in brackets on first use
+   (SETTINGS (CÀI ĐẶT), FAVORITES (YÊU THÍCH), RECIPES (CÔNG THỨC)) and uses the camera's words in running text
+   (yêu thích, công thức); captions of English screen pictures keep the English labels. Film and LUT
    names never change.
 3. **Panasonic's own words for the camera** (glossary, section 4): readers know them from their menus and manuals.
 4. **Same markup.** Every HTML tag and attribute of the English string comes back unchanged; only the text between
@@ -76,7 +79,7 @@ with check-i18n, the site build and phone screenshots in each language. Correcti
 5. **No emoji, no em or en dash.** Japanese and Chinese use their own full-width punctuation (、。「」 / ，。“”；：)
    instead of the English " - "; brackets are full-width （）.
 6. **Safety text keeps its strength.** A danger stays a danger (警告 / 警告); a warning is not softened into advice.
-7. **Never "port".** NOVAX9 is its own firmware, inspired by NOVA and built on community GX9 research:
+7. **Never "port".** LUXIX is its own firmware, inspired by NOVA and built on community GX9 research:
    ja 「NOVA に着想を得た」, zh 「灵感来自 NOVA」. Never 移植 / 移植版 / ポート. Credits are thanks:
    謝辞 / 致谢.
 8. **Japanese:** です・ます prose, 〜してください for steps; labels and headings end in a noun. Loanwords keep the
@@ -87,10 +90,10 @@ with check-i18n, the site build and phone screenshots in each language. Correcti
    digits (SD 卡, 0.3.0 版本). The body is 松下 LUMIX DC-GX9; mention once that the Japanese model is DC-GX7MK3.
 10. **Russian:** вы in lowercase; steps in the imperative (Вставьте, Нажмите); «ёлочки» quotes; ё written where it
     belongs (плёнка); a decimal comma (0,6 с) and a space before units; the house short dash ` - ` instead of the
-    Russian em dash. NOVAX9 is «вдохновлённая NOVA», never порт / портирование. Memory the battery clears is
+    Russian em dash. LUXIX is «вдохновлённая NOVA», never порт / портирование. Memory the battery clears is
     «оперативная память (RAM)», never a bare «память». File names: «до 8 латинских букв или цифр» (the camera shows
     Cyrillic as ?). The header link to the FAQ is «FAQ» (as de / fr / it); the page itself says «Вопросы и ответы».
-    NOVAX9 on its own is feminine, because it is a прошивка («NOVAX9 предназначена», «она загружается»); a sentence
+    LUXIX on its own is feminine, because it is a прошивка («LUXIX предназначена», «она загружается»); a sentence
     that calls it «проект» agrees with проект. In the danger texts the act of flashing is «перепрошивка» (a bare
     «прошивка» also means the firmware itself). The cursor keys are «кнопки курсора» (never джойстик or стрелки); their
     directions are written «Вверх / Вниз / Влево / Вправо», with the label printed on the key in brackets
@@ -98,7 +101,7 @@ with check-i18n, the site build and phone screenshots in each language. Correcti
     Half-press = «нажатие кнопки затвора наполовину» («нажатие наполовину» in short labels).
 11. **Ukrainian:** real Ukrainian, not Russian with swapped letters (налаштування, оновлення, вимкніть, якщо, також;
     no russisms such as являється / слідуючий / на протязі). ви in lowercase; imperative steps (Вставте, Натисніть);
-    the apostrophe is ’ (пам’ять); «ёлочки»; decimal comma; ` - ` for the dash. NOVAX9 is «натхненна NOVA», never
+    the apostrophe is ’ (пам’ять); «ёлочки»; decimal comma; ` - ` for the dash. LUXIX is «натхненна NOVA», never
     порт / портування; memory = «оперативна пам’ять (RAM)». The header FAQ link is «FAQ». No «при» + condition
     (за яскравого світла, під час напівнатискання, якщо / коли ...). The card is «карта» on purpose (the community word,
     and what the pages have used from the start), although Panasonic's Ukrainian manuals write «картка пам’яті»: keep
@@ -109,7 +112,7 @@ with check-i18n, the site build and phone screenshots in each language. Correcti
     «перепрошивка» (a bare «прошивка» also means the firmware); the cursor keys are «кнопки курсору», as Panasonic's
     Ukrainian manual writes them.
 12. **Spanish:** neutral Spanish for Spain and Latin America: usted, imperative steps (Inserte, Pulse); no vosotros,
-    no ordenador / computadora (el PC, su equipo), no coger; ¿ ¡ always; ` - ` for the dash. NOVAX9 is "inspirado
+    no ordenador / computadora (el PC, su equipo), no coger; ¿ ¡ always; ` - ` for the dash. LUXIX is "inspirado
     en NOVA", never portado; memory = "memoria RAM". The header FAQ link is "FAQ". Flashing is "flashear / flasheo"
     (never "grabar", which Panasonic's manuals use for recording photos and video); "actualización del firmware" stays
     for Panasonic's own update. The cursor directions are written "Arriba / Abajo / Izquierda / Derecha", with the label
@@ -177,6 +180,8 @@ manuals of the same menu generation (no Spanish DC-GX9 advanced manual was found
 | LUT converter | LUTコンバーター | LUT 转换器 | LUT-Konverter | convertisseur de LUT | convertitore LUT | конвертер LUT | конвертер LUT | conversor de LUT |
 | language pack (a card file, LANGxx.BIN in A:\LUXIX\; 0.3.2) | 言語パック | 语言包 | Sprachpaket | pack de langue | pacchetto lingua | языковой пакет | мовний пакет | paquete de idioma |
 | built in (a language inside LUXIX itself: English, Vietnamese; vi "có sẵn", as the camera) | 内蔵 | 内置 | integriert | intégré | integrato | встроенный | вбудований | integrado |
+| the kit (the release zip with the card files: GX9LDR.BIN, NOVALUTS.BIN, the LUXIX folder; 0.3.2; vi "bộ cài") | キット | 安装包 | Kit (not Paket: that is a language or film pack) | kit | kit | комплект | комплект | kit |
+| settings file (LUXIX\LUXIXCFG.BIN, the one file LUXIX writes; vi "file cài đặt") | 設定ファイル | 设置文件 | Einstellungsdatei | fichier de réglages | file delle impostazioni | файл настроек | файл налаштувань | archivo de ajustes |
 | Get started / Install / Guide | はじめに / インストール / ガイド | 快速上手 / 安装 / 使用指南 | Erste Schritte / Installation / Anleitung | Premiers pas / Installation / Guide | Per iniziare / Installazione / Guida | Начало работы / Установка / Руководство | Початок роботи / Встановлення / Посібник | Primeros pasos / Instalación / Guía |
 | FAQ / Documentation / Changelog | よくあるご質問 / ドキュメント / 更新履歴 | 常见问题 / 文档 / 更新日志 | FAQ / Dokumentation / Änderungsprotokoll | FAQ / Documentation / Journal des modifications | FAQ / Documentazione / Registro modifiche | FAQ (Вопросы и ответы) / Документация / Журнал изменений | FAQ (Питання та відповіді) / Документація / Журнал змін | FAQ (Preguntas frecuentes) / Documentación / Registro de cambios |
 | Safety / Limitations | 安全 / 制限事項 | 安全 / 已知限制 | Sicherheit / Einschränkungen | Sécurité / Limitations | Sicurezza / Limitazioni | Безопасность / Ограничения | Безпека / Обмеження | Seguridad / Limitaciones |

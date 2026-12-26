@@ -1,6 +1,6 @@
-# Contributing to NOVAX9
+# Contributing to LUXIX
 
-Thanks for helping. NOVAX9 is a community firmware mod for the Panasonic LUMIX **GX9 (model MC282) only**.
+Thanks for helping. LUXIX is a community firmware mod for the Panasonic LUMIX **GX9 (model MC282) only**.
 Everyone is welcome - photographers, translators, testers and developers.
 
 Before you start, read [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md) (safety) and [DEVELOPER.md](docs/DEVELOPER.md)
@@ -9,18 +9,20 @@ Before you start, read [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md) (safety) 
 ## What we welcome right now
 
 - **Website, docs and i18n** improvements (this repo) - copy, design, accessibility, SEO, and new translations.
+- **Camera language packs** - LUXIX on the camera in your language: [TRANSLATING.md](TRANSLATING.md) has the steps
+  and the template.
 - **Hardware testing and reports** - install on your own GX9, tell us what worked, and share recovery experiences.
 - **Film suggestions and looks** - film stocks or looks to add to the library, as a short description in an issue or
   as `.cube` LUT sets in the [`luts/`](luts/) folder (see [luts/README.md](luts/README.md)).
 - **Bug reports and FAQ additions.**
-- **Other LUMIX bodies (GX8, G90, ...)** - read-only research only. NOVAX9 itself stays GX9 only, but the colour
+- **Other LUMIX bodies (GX8, G90, ...)** - read-only research only. LUXIX itself stays GX9 only, but the colour
   engine ([`code/colour`](code/colour)), the design tokens ([`code/ui`](code/ui)), the payload interface headers and the LUT
   tools are not tied to the GX9: try them on a computer today. Run `tools/gx9_updinfo.py` on your body's firmware file
-  and post the result in the [Other LUMIX bodies thread (Q&A #19)](https://github.com/hoangphi01/novax9/discussions/19).
-  **Never put NOVAX9 files on another camera** - they are built for the GX9's addresses and can leave it unable to start.
+  and post the result in the [Other LUMIX bodies thread (Q&A #19)](https://github.com/hoangphi01/luxix/discussions/19).
+  **Never put LUXIX files on another camera** - they are built for the GX9's addresses and can leave it unable to start.
 - **Reverse-engineering** on the open bugs. The current open work is the live-view **geometry / display** bugs -
   the autofocus half-press stretch and the menu corruption/freeze (both look like a plane geometry value latched
-  once and going stale) - tracked on the [issue tracker](https://github.com/hoangphi01/novax9/issues).
+  once and going stale) - tracked on the [issue tracker](https://github.com/hoangphi01/luxix/issues).
   Disassembly notes, a better model of the display/capture path, or a candidate fix are all welcome. The display
   map is public: [docs/GX9-DISPLAY.md](docs/GX9-DISPLAY.md) (read its hazards section first). The
   saved-photo / capture-path bug is **fixed in 0.1.3**, but its published map (the develop/capture addresses, what
@@ -29,19 +31,19 @@ Before you start, read [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md) (safety) 
   "Where to start" map in [DEVELOPER.md](docs/DEVELOPER.md).
 
 The project opens up in *stages*, for safety (see docs/IMPORTANT_NOTICE.md). The colour / capture-path RE and the
-install/boot loader *map* (DEVELOPER.md "How NOVAX9 loads") are open now because testers are already disassembling
+install/boot loader *map* (DEVELOPER.md "How LUXIX loads") are open now because testers are already disassembling
 the shipped binaries, so sharing them helps and enables nothing dangerous on their own. The content **key**, the
 firmware-signing key, and the full loader/payload source are **not** public - so RE contributions are welcome,
 but we cannot take ones that depend on that key material or turnkey source. More opens up as it becomes safe.
 
 ## Reporting issues - where things go
 
-- **Questions** about installing or using NOVAX9 (not a bug, not code): [Discussions - Q&A](https://github.com/hoangphi01/novax9/discussions/categories/q-a).
-- **Ideas and feature or film requests**: [Discussions - Ideas](https://github.com/hoangphi01/novax9/discussions/categories/ideas).
-  [docs/SCOPE.md](docs/SCOPE.md) says what NOVAX9 takes on and what it does not.
-- **Bugs and code**: a GitHub [issue](https://github.com/hoangphi01/novax9/issues/new/choose). The bug form asks for
-  what we always need: the camera (GX9 / DC-GX7MK3), the NOVAX9 version from HOME -> About, the lens, the card, the
-  steps, and a photo or short video. Blank issues are off, so the form is the way in.
+- **Questions** about installing or using LUXIX (not a bug, not code): [Discussions - Q&A](https://github.com/hoangphi01/luxix/discussions/categories/q-a).
+- **Ideas and feature or film requests**: [Discussions - Ideas](https://github.com/hoangphi01/luxix/discussions/categories/ideas).
+  [docs/SCOPE.md](docs/SCOPE.md) says what LUXIX takes on and what it does not.
+- **Bugs and code**: a GitHub [issue](https://github.com/hoangphi01/luxix/issues/new/choose). The bug form asks for
+  what we always need: the camera (GX9 / DC-GX7MK3), the LUXIX version from SETTINGS -> About LUXIX (About NOVAX9
+  up to 0.3.1), the lens, the card, the steps, and a photo or short video. Blank issues are off, so the form is the way in.
 - **Labels** we use: `bug`, `lens-specific`, `install`, `bootloop / IBIS`, `need more info`, `translation`,
   `help wanted`, `good first issue`, `resolved` (fixed and shipped, kept open for discussion).
 
@@ -75,5 +77,5 @@ as the project (use, study, modify and share; do not sell the software itself).
 
 ## Be kind
 
-Be respectful and helpful. NOVAX9 is an unofficial community project, GX9 only, not affiliated with or endorsed
+Be respectful and helpful. LUXIX is an unofficial community project, GX9 only, not affiliated with or endorsed
 by Panasonic, with no warranty.
