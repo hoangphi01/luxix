@@ -27,11 +27,19 @@ Swept for 0.3.2 in every site language (en, vi, ja, zh, de, fr, it, ru, uk, es):
   21 days.
 - `pages/languages.html` (the language packs): indexed (`index, follow`), in `SITEMAP_META`, so the sitemap lists it
   in every language.
-- `pages/limitations.html`: the AF-lens flash (`i18-notes`) is "still open in 0.3.2". `pages/contribute.html`: the
-  tester asks (`ct-n1p`, `ct-n2p`, `ct-n3t`) say "on 0.3.2" in the page markup too (the dictionaries already did).
+- `pages/limitations.html`: the AF-lens flash rows (`i18`, `i19`) are removed: no user has reported the flash since
+  0.2.3, so it is not a known issue (the known issues are #9 and #5). FAQ `a12` says the 0.2.3 fix is not yet tested
+  with an autofocus lens and asks for reports. `pages/contribute.html`: the tester asks (`ct-n1p`, `ct-n2p`, `ct-n3t`)
+  say "on 0.3.2" in the page markup too (the dictionaries already did); `ct-n2t` / `ct-n2p` keep the AF-lens ask.
 - Already 0.3.2 before this sweep: the changelog's 0.3.2 (Latest) entry, the home page's New in 0.3.2 and its head
   meta / JSON-LD, the Get Started card-files link (v0.3.2), the theme pages' 0.3.2 text; the pictures are in the
   next section.
+- Facts pass after the release, every language, against the 0.3.2 release notes: no `LUXIX` folder on the card means
+  copy the kit's (LUXIX never creates files; install, FAQ, language packs, guide); English for about 10 seconds after
+  a cold boot; the brand choice is not saved yet, like recipes (home, changelog, guide, safety, limitations); the
+  changelog's 0.3.2 entry warns against Finder's "Replace" and names the greyed "needs newer LUXIX"; What LUXIX
+  does has a 0.3.2 line (`d-l4c`); the install flow's card files include the `LUXIX` folder, and its editable
+  diagram (`docs/install-flow.drawio`) says LUXIX; README and `docs/DEVELOPER.md` / `docs/OPEN-PROBLEMS.md` say 0.3.2.
 
 ## 0.3.2 pictures (2026-12-26)
 
@@ -158,7 +166,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 | `get-started.html` | Onboarding (rebuilt 2026-12-23): Is this your camera?, What LUXIX adds (stock 1.5 vs LUXIX table, `#compare`), How it works, Is it safe?, What you need, The install in 6 steps, Downloads (`#downloads`), one help line | Live |
 | `install.html` | Full install guide: download, back-up, Step 3 OS tabs (`gx9_setpolicy.py`), flash, card files, custom LUTs, controls, recovery | Live |
 | `documentation.html` | About the project (footer "About"): the GX9, why a community mod, what LUXIX is/does, how it loads, why the GX9 is harder (`#harder`), compatibility, licence | Live |
-| `faq.html` | 28 public-safe Q&A (every language) with `FAQPage` structured data generated from them | Live |
+| `faq.html` | 30 public-safe Q&A (every language) with `FAQPage` structured data generated from them | Live |
 | `changelog.html` | Every release and what changed (0.3.2 Latest, 0.2.3 Stable) | Live |
 | `pages/guide.html` | The user guide, screen by screen | Live |
 | `pages/languages.html` | Language packs: one tab per LUXIX version, each pack with its code, file, the version it is made for, the zip on the GitHub release and its SHA-256; Install a pack | Live (indexed since 0.3.2) |

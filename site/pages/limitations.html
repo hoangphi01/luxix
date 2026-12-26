@@ -86,13 +86,6 @@
               </thead>
               <tbody>
                 <tr>
-                  <td data-i="i18-issue"><b>With an autofocus lens on the rear screen, the camera's menu can show for a moment when LUXIX opens</b></td>
-                  <td><span data-i="by-testing">Found in testing</span></td>
-                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
-                  <td class="nowrap">-</td>
-                  <td data-i="i18-notes">New in 0.2.3 (known issue), still open in 0.3.2. With an autofocus lens the rear screen runs at a different size, so LUXIX cannot prepare the menu ahead and the camera's own menu can show for a moment on open, as in 0.2.2. Closing, the viewfinder and manual lenses are not affected. Reports with your lens model help.</td>
-                </tr>
-                <tr>
                   <td data-i="i13-issue"><b>A quick button press in the menu is sometimes ignored</b></td>
                   <td><span data-i="by-testing">Found in testing</span></td>
                   <td><span class="wip prog"><i data-lucide="circle-dashed"></i><span data-i="st-prog">In prog</span></span></td>
@@ -100,11 +93,11 @@
                   <td data-i="i13-notes"><b>Improved in 0.2.1, not gone yet.</b> Pressing the arrow buttons quickly in the LUXIX menu can skip a press: while the menu is redrawing, the camera does not read the buttons, so a tap that starts and ends inside a redraw is lost. 0.2.1 redraws the menu 2.4x faster, so it happens much less often. If a press is missed, press again or a little slower. The camera's own menu does not have this.</td>
                 </tr>
                 <tr>
-                  <td data-i="i21-issue-r2"><b>Recipes are not saved to the card yet</b></td>
+                  <td data-i="i21-issue-r2"><b>Recipes and the brand choice are not saved to the card yet</b></td>
                   <td><span data-i="by-design-r2">By design (0.3.2)</span></td>
                   <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
                   <td class="nowrap">-</td>
-                  <td data-i="i21-notes-r2">Since 0.3.2 favorites, the look in use, fine-tune values, strengths and settings are saved on the card, in <code>LUXIX\LUXIXCFG.BIN</code>, and come back after a battery change. Recipes are not saved yet: they stay over a normal power-off with the switch and are cleared when the battery comes out, as in 0.3.1 (see <a href='safety.html#v030'>Safety</a>).</td>
+                  <td data-i="i21-notes-r2">Since 0.3.2 favorites, the look in use, fine-tune values, strengths and settings are saved on the card, in <code>LUXIX\LUXIXCFG.BIN</code>, and come back after a battery change. Recipes and the brand choice are not saved yet: they stay over a normal power-off with the switch and are cleared when the battery comes out (see <a href='safety.html#v030'>Safety</a>).</td>
                 </tr>
                 <tr>
                   <td data-i="i16-issue"><b>Some film descriptions are cut short (cosmetic)</b></td>
@@ -119,13 +112,6 @@
                   <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">Fixed</span></span></td>
                   <td class="nowrap"><b>0.3.0</b></td>
                   <td data-i="i22-notes"><b>Fixed in 0.3.0.</b> Up to 0.2.3 every look reached the camera with its two colour-difference channels the wrong way round, on the screen and in the saved photo alike. Neutral greys were right, so most films only looked a little off, but a warm shift came out cool and a teal-orange LUT swapped its tints. 0.3.0 hands the camera its looks the way the camera reads them (verified on hardware with a warm white balance), so films look a little different from 0.2.3 - this time as designed.</td>
-                </tr>
-                <tr>
-                  <td data-i="i19-issue"><b>The camera's own menu showed for a moment as LUXIX opened and closed</b></td>
-                  <td><span data-i="by-testing">Found in testing</span></td>
-                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">Fixed</span></span></td>
-                  <td class="nowrap"><b>0.2.3</b></td>
-                  <td data-i="i19-notes"><b>Fixed in 0.2.3.</b> Since 0.2.2 (the clean menu), holding DISP showed the camera's own menu for a moment before LUXIX opened, and again on close. 0.2.3 prepares the menu while you hold DISP and shows it on the very first frame, so LUXIX opens and closes with nothing in between (verified on hardware). With an autofocus lens on the rear screen it can still show on open - see the open issue above.</td>
                 </tr>
                 <tr>
                   <td data-i="i20-issue"><b>The rear screen dimmed or flickered while moving in the menu (bright light, Monitor Luminance AUTO)</b></td>
@@ -202,14 +188,14 @@
                   <td><a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a></td>
                   <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
                   <td class="nowrap">-</td>
-                  <td data-i="i8-notes">Still open in 0.3.1. With the Olympus 14-150mm f4-5.6 or 12-40mm f2.8, opening the film menu can freeze the camera on the film screen; changing to a different lens while it is frozen releases it. Applying a film without opening the menu is fine, and the other lenses tested (Olympus 17mm f1.8, 45mm f1.8, Panasonic 12-32mm kit, 20mm f1.7) do not reproduce it. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait about 20 seconds, then retry. Reports with your lens model help a lot. Reported on 0.1.0 and 0.1.3; likely related to the autofocus stretch below.</td>
+                  <td data-i="i8-notes">Still open in 0.3.2. With the Olympus 14-150mm f4-5.6 or 12-40mm f2.8, opening the film menu can freeze the camera on the film screen; changing to a different lens while it is frozen releases it. Applying a film without opening the menu is fine, and the other lenses tested (Olympus 17mm f1.8, 45mm f1.8, Panasonic 12-32mm kit, 20mm f1.7) do not reproduce it. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait about 20 seconds, then retry. Reports with your lens model help a lot. Reported on 0.1.0 and 0.1.3; likely related to the autofocus stretch below.</td>
                 </tr>
                 <tr>
                   <td data-i="i1-issue"><b>Live view stretched during autofocus half-press</b> (<a href="https://github.com/hoangphi01/luxix/issues/5" target="_blank" rel="noopener">#5</a>)</td>
                   <td><a href="https://github.com/hxhc" target="_blank" rel="noopener">@hxhc</a>, <a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a>, <a href="https://github.com/Ameridru" target="_blank" rel="noopener">@Ameridru</a></td>
                   <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
                   <td class="nowrap">-</td>
-                  <td data-i="i1-notes">Still open in 0.3.1. With some Olympus lenses, half-pressing the shutter to autofocus can stretch the live-view image - even with no film selected, so the film look itself is not the cause (the colour stays correct). Field testing on real hardware (thank you @kaweewattt) has narrowed it down: only the picture stretches (the camera's icons and the LUXIX label stay put); it shows in bright light (or with exposure compensation lowered) and almost never in dim light, not on every half-press, and usually clears once focus locks; it is independent of focus peaking and AFS/AFC, so far reproduces with the Olympus 12-40mm f2.8, and does not happen with the card out or with pin-point AF. The 0.1.1 attempt made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. 0.2.0 fixes the related half-press freeze; the stretch itself is still being worked on. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait about 20 seconds, then retry. A new data point (thank you @Ameridru, Panasonic Leica DG 12-60mm, 0.2.0): the stretch showed while holding the camera by hand but not with the camera resting on a table, where only a brightness flicker remained. On 0.3.0 a tester could not reproduce it any more; if you still see it, please tell us in <a href='https://github.com/hoangphi01/luxix/issues/5'>#5</a>.</td>
+                  <td data-i="i1-notes">Still open in 0.3.2. With some Olympus lenses, half-pressing the shutter to autofocus can stretch the live-view image - even with no film selected, so the film look itself is not the cause (the colour stays correct). Field testing on real hardware (thank you @kaweewattt) has narrowed it down: only the picture stretches (the camera's icons and the LUXIX label stay put); it shows in bright light (or with exposure compensation lowered) and almost never in dim light, not on every half-press, and usually clears once focus locks; it is independent of focus peaking and AFS/AFC, so far reproduces with the Olympus 12-40mm f2.8, and does not happen with the card out or with pin-point AF. The 0.1.1 attempt made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. 0.2.0 fixes the related half-press freeze; the stretch itself is still being worked on. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait about 20 seconds, then retry. A new data point (thank you @Ameridru, Panasonic Leica DG 12-60mm, 0.2.0): the stretch showed while holding the camera by hand but not with the camera resting on a table, where only a brightness flicker remained. On 0.3.0 a tester could not reproduce it any more; if you still see it, please tell us in <a href='https://github.com/hoangphi01/luxix/issues/5'>#5</a>.</td>
                 </tr>
                 <tr>
                   <td data-i="i5-issue"><b>Saved photos don't follow a film switch (and the on-screen review can look wrong)</b></td>
@@ -356,15 +342,11 @@
         "i15-notes":"<b>Fixed in 0.2.3.</b> Applying a film from the later tabs could take up to about 0.6 s longer than one from the first tab, because LUXIX read its film file on the card from the start. 0.2.3 jumps straight to the film, so every film applies quickly (verified on hardware).",
         "i16-issue":"<b>Some film descriptions are cut short (cosmetic)</b>",
         "i16-notes":"<b>Fixed in 0.3.1.</b> Up to 0.3.0 some longer film descriptions did not fit on one line and ended in \"...\". Now DISP. on a film opens its full description in an info box, so nothing is cut short.",
-        "i18-issue":"<b>With an autofocus lens on the rear screen, the camera's menu can show for a moment when LUXIX opens</b>",
-        "i21-issue-r2":"<b>Recipes are not saved to the card yet</b>",
+        "i21-issue-r2":"<b>Recipes and the brand choice are not saved to the card yet</b>",
         "by-design-r2":"By design (0.3.2)",
-        "i21-notes-r2":"Since 0.3.2 favorites, the look in use, fine-tune values, strengths and settings are saved on the card, in <code>LUXIX\\LUXIXCFG.BIN</code>, and come back after a battery change. Recipes are not saved yet: they stay over a normal power-off with the switch and are cleared when the battery comes out, as in 0.3.1 (see <a href='safety.html#v030'>Safety</a>).",
+        "i21-notes-r2":"Since 0.3.2 favorites, the look in use, fine-tune values, strengths and settings are saved on the card, in <code>LUXIX\\LUXIXCFG.BIN</code>, and come back after a battery change. Recipes and the brand choice are not saved yet: they stay over a normal power-off with the switch and are cleared when the battery comes out (see <a href='safety.html#v030'>Safety</a>).",
         "i22-issue":"<b>Looks were shown with their colour shift mirrored (warm came out cool, teal and orange swapped)</b>",
         "i22-notes":"<b>Fixed in 0.3.0.</b> Up to 0.2.3 every look reached the camera with its two colour-difference channels the wrong way round, on the screen and in the saved photo alike. Neutral greys were right, so most films only looked a little off, but a warm shift came out cool and a teal-orange LUT swapped its tints. 0.3.0 hands the camera its looks the way the camera reads them (verified on hardware with a warm white balance), so films look a little different from 0.2.3 - this time as designed.",
-        "i18-notes":"New in 0.2.3 (known issue), still open in 0.3.2. With an autofocus lens the rear screen runs at a different size, so LUXIX cannot prepare the menu ahead and the camera's own menu can show for a moment on open, as in 0.2.2. Closing, the viewfinder and manual lenses are not affected. Reports with your lens model help.",
-        "i19-issue":"<b>The camera's own menu showed for a moment as LUXIX opened and closed</b>",
-        "i19-notes":"<b>Fixed in 0.2.3.</b> Since 0.2.2 (the clean menu), holding DISP showed the camera's own menu for a moment before LUXIX opened, and again on close. 0.2.3 prepares the menu while you hold DISP and shows it on the very first frame, so LUXIX opens and closes with nothing in between (verified on hardware). With an autofocus lens on the rear screen it can still show on open - see the open issue above.",
         "i20-issue":"<b>The rear screen dimmed or flickered while moving in the menu (bright light, Monitor Luminance AUTO)</b>",
         "i20-notes":"<b>Fixed in 0.2.3.</b> On the rear screen in bright light with Monitor Luminance on AUTO, each move in the menu could make the screen dim or flicker for a moment. 0.2.3 draws the menu in a way that no longer disturbs the screen, so it stays steady (verified on hardware).",
         "by-video":"video",
@@ -432,15 +414,11 @@
       "i15-notes":"<b>Đã sửa ở 0.2.3.</b> Trước đây áp một phim ở các tab sau có thể chậm hơn tới khoảng 0,6 giây so với phim ở tab đầu, vì LUXIX đọc file phim trên thẻ từ đầu. 0.2.3 nhảy thẳng tới phim, nên phim nào cũng áp nhanh (đã kiểm trên máy thật).",
       "i16-issue":"<b>Một số dòng mô tả phim bị cắt ngắn (thẩm mỹ)</b>",
       "i16-notes":"<b>Đã sửa ở 0.3.1.</b> Tới 0.3.0, một số dòng mô tả phim dài không vừa một dòng và kết thúc bằng \"...\". Giờ bấm DISP. trên một phim sẽ mở toàn bộ mô tả trong một hộp thông tin, không còn bị cắt.",
-      "i18-issue":"<b>Khi gắn ống kính lấy nét tự động và dùng màn hình sau, menu của máy có thể hiện lên một chút lúc LUXIX mở</b>",
-      "i21-issue-r2":"<b>Công thức chưa được lưu ra thẻ</b>",
+      "i21-issue-r2":"<b>Công thức và lựa chọn hãng film chưa được lưu ra thẻ</b>",
       "by-design-r2":"Theo thiết kế (0.3.2)",
-      "i21-notes-r2":"Từ 0.3.2, danh sách yêu thích, look đang dùng, giá trị tinh chỉnh, cường độ và cài đặt được lưu trên thẻ, trong <code>LUXIX\\LUXIXCFG.BIN</code>, và vẫn còn sau khi thay pin. Công thức thì chưa được lưu: chúng còn nguyên khi tắt mở bằng công tắc, và bị xóa khi tháo pin, như ở 0.3.1 (xem <a href='safety.html#v030'>An toàn</a>).",
+      "i21-notes-r2":"Từ 0.3.2, danh sách yêu thích, look đang dùng, giá trị tinh chỉnh, cường độ và cài đặt được lưu trên thẻ, trong <code>LUXIX\\LUXIXCFG.BIN</code>, và vẫn còn sau khi thay pin. Công thức và lựa chọn hãng film thì chưa được lưu: chúng còn nguyên khi tắt mở bằng công tắc, và bị xóa khi tháo pin (xem <a href='safety.html#v030'>An toàn</a>).",
       "i22-issue":"<b>Look bị hiển thị với độ lệch màu bị lật ngược (ấm ra lạnh, teal và cam đảo cho nhau)</b>",
       "i22-notes":"<b>Đã sửa ở 0.3.0.</b> Tới 0.2.3, mọi look được đưa vào máy với hai kênh màu bị đặt ngược, cả trên màn hình lẫn ảnh lưu. Màu xám trung tính vẫn đúng nên đa số film chỉ hơi lệch, nhưng chỉnh ấm lại ra lạnh và LUT teal-cam bị đảo tông. 0.3.0 đưa look vào máy đúng cách máy đọc (đã kiểm trên máy thật với cân bằng trắng ấm), nên film trông hơi khác 0.2.3 - lần này đúng như thiết kế.",
-      "i18-notes":"Mới ở 0.2.3 (lỗi đã biết), vẫn còn ở 0.3.2. Khi gắn ống kính lấy nét tự động, màn hình sau chạy ở kích thước khác, nên LUXIX không chuẩn bị sẵn menu được và menu của máy có thể hiện lên một chút lúc mở, giống 0.2.2. Lúc đóng menu, khung ngắm EVF và ống kính manual không bị ảnh hưởng. Báo cáo kèm tên ống kính sẽ giúp rất nhiều.",
-      "i19-issue":"<b>Menu của máy hiện lên một chút khi LUXIX mở và đóng</b>",
-      "i19-notes":"<b>Đã sửa ở 0.2.3.</b> Từ 0.2.2 (menu sạch), giữ DISP sẽ hiện menu của máy một chút trước khi LUXIX mở, và lần nữa khi đóng. 0.2.3 chuẩn bị sẵn menu trong lúc bạn giữ DISP và hiện nó ngay khung hình đầu tiên, nên LUXIX mở và đóng mà không có gì ở giữa (đã kiểm trên máy thật). Khi gắn ống kính lấy nét tự động và dùng màn hình sau, menu của máy vẫn có thể hiện lúc mở - xem lỗi đang mở ở trên.",
       "i20-issue":"<b>Màn hình sau tối đi hoặc chớp khi di chuyển trong menu (trời sáng, Monitor Luminance AUTO)</b>",
       "i20-notes":"<b>Đã sửa ở 0.2.3.</b> Trên màn hình sau, khi trời sáng và Monitor Luminance để AUTO, mỗi lần di chuyển trong menu có thể làm màn hình tối đi hoặc chớp một chút. 0.2.3 vẽ menu theo cách không còn làm nhiễu màn hình, nên màn hình đứng yên (đã kiểm trên máy thật).",
       "by-video":"video",
@@ -510,15 +488,11 @@
       "i15-notes":"<b>Behoben in 0.2.3.</b> Das Anwenden eines Films aus den hinteren Tabs konnte bis zu etwa 0,6 s länger dauern als bei einem aus dem ersten Tab, weil LUXIX seine Filmdatei auf der Karte von Anfang an las. 0.2.3 springt direkt zum Film, daher wird jeder Film schnell angewendet (auf Hardware geprüft).",
       "i16-issue":"<b>Einige Filmbeschreibungen werden abgeschnitten (kosmetisch)</b>",
       "i16-notes":"<b>Behoben in 0.3.1.</b> Bis 0.3.0 passten einige längere Filmbeschreibungen nicht in eine Zeile und endeten mit „...“. Jetzt öffnet DISP. auf einem Film die ganze Beschreibung in einem Infofeld, nichts wird mehr abgeschnitten.",
-      "i18-issue":"<b>Mit einem Autofokus-Objektiv auf dem Monitor kann beim Öffnen von LUXIX kurz das Kameramenü erscheinen</b>",
-      "i21-issue-r2":"<b>Rezepte werden noch nicht auf der Karte gespeichert</b>",
+      "i21-issue-r2":"<b>Rezepte und die Markenwahl werden noch nicht auf der Karte gespeichert</b>",
       "by-design-r2":"Beabsichtigt (0.3.2)",
-      "i21-notes-r2":"Seit 0.3.2 werden Favoriten, der aktive Look, Feinabstimmungswerte, Stärken und Einstellungen auf der Karte gespeichert, in <code>LUXIX\\LUXIXCFG.BIN</code>, und kommen nach einem Akkuwechsel zurück. Rezepte werden noch nicht gespeichert: Sie bleiben bei normalem Ausschalten mit dem Schalter erhalten und werden gelöscht, wenn der Akku herausgenommen wird, wie in 0.3.1 (siehe <a href='safety.html#v030'>Sicherheit</a>).",
+      "i21-notes-r2":"Seit 0.3.2 werden Favoriten, der aktive Look, Feinabstimmungswerte, Stärken und Einstellungen auf der Karte gespeichert, in <code>LUXIX\\LUXIXCFG.BIN</code>, und kommen nach einem Akkuwechsel zurück. Rezepte und die Markenwahl werden noch nicht gespeichert: Sie bleiben bei normalem Ausschalten mit dem Schalter erhalten und werden gelöscht, wenn der Akku herausgenommen wird (siehe <a href='safety.html#v030'>Sicherheit</a>).",
       "i22-issue":"<b>Looks wurden mit gespiegelter Farbverschiebung angezeigt (warm wurde kühl, Teal und Orange vertauscht)</b>",
       "i22-notes":"<b>Behoben in 0.3.0.</b> Bis 0.2.3 erreichte jeder Look die Kamera mit vertauschten Farbdifferenz-Kanälen, auf dem Bildschirm ebenso wie im gespeicherten Foto. Neutrale Grautöne stimmten, daher wirkten die meisten Filme nur etwas daneben, aber eine warme Verschiebung wurde kühl, und eine Teal-Orange-LUT vertauschte ihre Tönungen. 0.3.0 übergibt der Kamera ihre Looks so, wie die Kamera sie liest (auf Hardware mit warmem Weißabgleich geprüft), daher sehen Filme etwas anders aus als in 0.2.3, diesmal wie vorgesehen.",
-      "i18-notes":"Neu in 0.2.3 (bekanntes Problem), in 0.3.2 noch offen. Mit einem Autofokus-Objektiv läuft der Monitor in einer anderen Größe, daher kann LUXIX das Menü nicht vorbereiten, und beim Öffnen kann kurz das kameraeigene Menü erscheinen, wie in 0.2.2. Das Schließen, der Sucher und manuelle Objektive sind nicht betroffen. Berichte mit Ihrem Objektivmodell helfen.",
-      "i19-issue":"<b>Beim Öffnen und Schließen von LUXIX erschien kurz das kameraeigene Menü</b>",
-      "i19-notes":"<b>Behoben in 0.2.3.</b> Seit 0.2.2 (dem sauberen Menü) zeigte das Gedrückthalten von DISP kurz das kameraeigene Menü, bevor LUXIX sich öffnete, und erneut beim Schließen. 0.2.3 bereitet das Menü vor, während Sie DISP gedrückt halten, und zeigt es gleich im ersten Bild, sodass LUXIX sich ohne Zwischenbild öffnet und schließt (auf Hardware geprüft). Mit einem Autofokus-Objektiv auf dem Monitor kann es beim Öffnen noch erscheinen: siehe das offene Problem oben.",
       "i20-issue":"<b>Der Monitor wurde beim Bewegen im Menü dunkler oder flackerte (helles Licht, Monitor-Luminanz AUTO)</b>",
       "i20-notes":"<b>Behoben in 0.2.3.</b> Auf dem Monitor konnte bei hellem Licht und Monitor-Luminanz auf AUTO jede Bewegung im Menü den Bildschirm kurz dunkler werden oder flackern lassen. 0.2.3 zeichnet das Menü so, dass es den Bildschirm nicht mehr stört; er bleibt ruhig (auf Hardware geprüft).",
       "by-video":"Video",
@@ -587,15 +561,11 @@
       "i15-notes":"<b>已在 0.2.3 中修复。</b>从后面的标签页应用胶卷，可能比从第一个标签页应用多花约 0.6 秒，因为 LUXIX 从头读取卡上的胶卷文件。0.2.3 会直接跳到该胶卷，因此每款胶卷都能快速应用（已在真机上验证）。",
       "i16-issue":"<b>部分胶卷说明被截断（仅影响外观）</b>",
       "i16-notes":"<b>已在 0.3.1 中修复。</b>在 0.3.0 及之前，部分较长的胶卷说明一行放不下，以“...”结尾。现在在胶卷上按 DISP. 会在信息框中显示完整说明，不再被截断。",
-      "i18-issue":"<b>在显示屏上使用自动对焦镜头时，打开 LUXIX 时相机的菜单可能短暂显示</b>",
-      "i21-issue-r2":"<b>配方暂时还不会保存到卡上</b>",
+      "i21-issue-r2":"<b>配方和品牌选择暂时还不会保存到卡上</b>",
       "by-design-r2":"设计如此（0.3.2）",
-      "i21-notes-r2":"自 0.3.2 起，收藏、正在使用的风格、微调值、浓度和设置都保存在卡上的 <code>LUXIX\\LUXIXCFG.BIN</code> 中，更换电池后也会恢复。配方暂时还不会保存：用电源开关正常关机时会保留，取出电池后会被清除，与 0.3.1 相同（参阅<a href='safety.html#v030'>安全</a>）。",
+      "i21-notes-r2":"自 0.3.2 起，收藏、正在使用的风格、微调值、浓度和设置都保存在卡上的 <code>LUXIX\\LUXIXCFG.BIN</code> 中，更换电池后也会恢复。配方和品牌选择暂时还不会保存：用电源开关正常关机时会保留，取出电池后会被清除（参阅<a href='safety.html#v030'>安全</a>）。",
       "i22-issue":"<b>风格的色偏被镜像显示（暖色变成冷色，青色和橙色互换）</b>",
       "i22-notes":"<b>已在 0.3.0 中修复。</b>在 0.2.3 及更早版本中，每种风格传给相机时，其两个色差通道都是反的，屏幕上和保存的照片中都是如此。中性灰是正确的，所以大多数胶卷看起来只是略有偏差，但暖色偏移会变成冷色，青橙 LUT 的色调也会互换。0.3.0 按照相机读取的方式把风格交给相机（已在真机上用偏暖的白平衡验证），因此胶卷看起来与 0.2.3 略有不同，这一次是符合设计的效果。",
-      "i18-notes":"0.2.3 新出现（已知问题），在 0.3.2 中仍未解决。使用自动对焦镜头时，显示屏以不同的尺寸运行，因此 LUXIX 无法提前准备菜单，打开时相机自身的菜单可能短暂显示，与 0.2.2 相同。关闭菜单、使用取景器以及手动镜头均不受影响。附上您镜头型号的报告会有帮助。",
-      "i19-issue":"<b>LUXIX 打开和关闭时，相机自身的菜单会短暂显示</b>",
-      "i19-notes":"<b>已在 0.2.3 中修复。</b>从 0.2.2（干净菜单）起，按住 DISP 时，相机自身的菜单会在 LUXIX 打开前短暂显示，关闭时也会再次出现。0.2.3 会在您按住 DISP 期间准备好菜单，并在第一帧就显示出来，因此 LUXIX 打开和关闭时中间不会出现任何其他画面（已在真机上验证）。在显示屏上使用自动对焦镜头时，打开时仍可能出现，请参阅上方的未解决问题。",
       "i20-issue":"<b>在菜单中移动时显示屏变暗或闪烁（强光下，显示屏亮度为 AUTO）</b>",
       "i20-notes":"<b>已在 0.2.3 中修复。</b>在强光下使用显示屏、且显示屏亮度设为 AUTO 时，在菜单中每移动一次，屏幕都可能短暂变暗或闪烁。0.2.3 改变了菜单的绘制方式，不再干扰屏幕，因此画面保持稳定（已在真机上验证）。",
       "by-video":"视频",
@@ -664,15 +634,11 @@
       "i15-notes":"<b>0.2.3で修正済み。</b>LUXIXがカード上のフィルムファイルを先頭から読み込んでいたため、後ろのタブにあるフィルムは、最初のタブのフィルムより適用が最大で約0.6秒遅れることがありました。0.2.3では目的のフィルムへ直接移動するため、どのフィルムもすぐに適用されます（実機で検証済み）。",
       "i16-issue":"<b>一部のフィルムの説明文が途中で切れる（見た目のみの問題）</b>",
       "i16-notes":"<b>0.3.1で修正しました。</b>0.3.0までは、長めのフィルムの説明文の一部が1行に収まらず、末尾が「...」になっていました。現在は、フィルムの上でDISP.を押すと説明文全体が情報ボックスに表示され、途中で切れることはありません。",
-      "i18-issue":"<b>モニター表示でAFレンズを使っていると、LUXIXを開くときにカメラのメニューが一瞬表示されることがある</b>",
-      "i21-issue-r2":"<b>レシピがまだカードに保存されない</b>",
+      "i21-issue-r2":"<b>レシピとブランドの選択がまだカードに保存されない</b>",
       "by-design-r2":"仕様（0.3.2）",
-      "i21-notes-r2":"0.3.2からは、お気に入り、使用中のルック、微調整の値、濃度、設定がカードの<code>LUXIX\\LUXIXCFG.BIN</code>に保存され、バッテリーを交換したあとも残ります。レシピはまだ保存されません。電源スイッチによる通常の電源オフでは残り、バッテリーを抜くと消去されます。0.3.1と同じです（<a href='safety.html#v030'>安全</a>を参照）。",
+      "i21-notes-r2":"0.3.2からは、お気に入り、使用中のルック、微調整の値、濃度、設定がカードの<code>LUXIX\\LUXIXCFG.BIN</code>に保存され、バッテリーを交換したあとも残ります。レシピとブランドの選択はまだ保存されません。電源スイッチによる通常の電源オフでは残り、バッテリーを抜くと消去されます（<a href='safety.html#v030'>安全</a>を参照）。",
       "i22-issue":"<b>ルックの色ずれが反転して表示されていた（暖色が寒色になり、ティールとオレンジが入れ替わる）</b>",
       "i22-notes":"<b>0.3.0で修正済み。</b>0.2.3までは、すべてのルックが2つの色差チャンネルを逆にした状態でカメラに渡されており、画面表示でも保存される写真でも同じでした。ニュートラルなグレーは正しかったため、ほとんどのフィルムは少しずれて見える程度でしたが、暖色寄りの色ずれは寒色に、ティール＆オレンジのLUTは色味が入れ替わっていました。0.3.0では、カメラが読み取る形式どおりにルックを渡すようにしたため（暖色寄りのホワイトバランスで実機検証済み）、フィルムの見え方は0.2.3とは少し異なります。今度こそ設計どおりの色です。",
-      "i18-notes":"0.2.3で発生した既知の問題で、0.3.2でも未解決です。AFレンズを装着しているとモニターの表示サイズが異なるため、LUXIXがメニューを事前に準備できず、0.2.2と同様に、開くときにカメラ本来のメニューが一瞬表示されることがあります。閉じるとき、ファインダー使用時、MFレンズでは影響はありません。お使いのレンズの型番を添えて報告していただけると助かります。",
-      "i19-issue":"<b>LUXIXの開閉時に、カメラ本来のメニューが一瞬表示されていた</b>",
-      "i19-notes":"<b>0.2.3で修正済み。</b>0.2.2（メニューがクリーンになった版）以降、DISPを長押しするとLUXIXが開く前にカメラ本来のメニューが一瞬表示され、閉じるときにも同様に表示されていました。0.2.3では、DISPを押している間にメニューを準備し、最初のフレームから表示するため、LUXIXの開閉時に余計な画面が挟まりません（実機で検証済み）。モニター表示でAFレンズを使っている場合は、開くときにまだ表示されることがあります。上記の未解決の問題をご覧ください。",
       "i20-issue":"<b>メニュー操作中にモニターが暗くなったりちらついたりしていた（明るい場所、［モニター輝度］AUTO）</b>",
       "i20-notes":"<b>0.2.3で修正済み。</b>明るい場所で［モニター輝度］を［AUTO］にしてモニターを使っていると、メニューで操作するたびに画面が一瞬暗くなったりちらついたりすることがありました。0.2.3では、画面に影響しない方法でメニューを描画するため、表示は安定しています（実機で検証済み）。",
       "by-video":"動画",
@@ -741,15 +707,11 @@
       "i15-notes":"<b>Corrigé dans la 0.2.3.</b> Appliquer une pellicule des derniers onglets pouvait prendre jusqu'à environ 0,6 s de plus qu'une pellicule du premier onglet, car LUXIX lisait son fichier de pellicules sur la carte depuis le début. La 0.2.3 saute directement à la pellicule : chaque pellicule s'applique donc rapidement (vérifié sur le matériel).",
       "i16-issue":"<b>Certaines descriptions de pellicules sont tronquées (esthétique)</b>",
       "i16-notes":"<b>Corrigé dans la 0.3.1.</b> Jusqu'à la 0.3.0, certaines descriptions de pellicule plus longues ne tenaient pas sur une ligne et se terminaient par « ... ». Désormais, DISP. sur une pellicule ouvre sa description complète dans une fenêtre d'info : plus rien n'est coupé.",
-      "i18-issue":"<b>Avec un objectif autofocus, sur l'écran arrière, le menu de l'appareil peut apparaître un instant à l'ouverture de LUXIX</b>",
-      "i21-issue-r2":"<b>Les recettes ne sont pas encore enregistrées sur la carte</b>",
+      "i21-issue-r2":"<b>Les recettes et le choix de la marque ne sont pas encore enregistrés sur la carte</b>",
       "by-design-r2":"Voulu (0.3.2)",
-      "i21-notes-r2":"Depuis la 0.3.2, les favoris, le rendu utilisé, les réglages fins, les intensités et les réglages sont enregistrés sur la carte, dans <code>LUXIX\\LUXIXCFG.BIN</code>, et reviennent après un changement de batterie. Les recettes ne sont pas encore enregistrées : elles sont conservées lors d'une mise hors tension normale par l'interrupteur, et effacées quand la batterie est retirée, comme dans la 0.3.1 (voir <a href='safety.html#v030'>Sécurité</a>).",
+      "i21-notes-r2":"Depuis la 0.3.2, les favoris, le rendu utilisé, les réglages fins, les intensités et les réglages sont enregistrés sur la carte, dans <code>LUXIX\\LUXIXCFG.BIN</code>, et reviennent après un changement de batterie. Les recettes et le choix de la marque ne sont pas encore enregistrés : ils sont conservés lors d'une mise hors tension normale par l'interrupteur, et effacés quand la batterie est retirée (voir <a href='safety.html#v030'>Sécurité</a>).",
       "i22-issue":"<b>Les rendus s'affichaient avec leur décalage de couleur inversé (le chaud devenait froid, le bleu-vert et l'orange échangés)</b>",
       "i22-notes":"<b>Corrigé dans la 0.3.0.</b> Jusqu'à la 0.2.3, chaque rendu arrivait dans l'appareil avec ses deux canaux de différence de couleur inversés, à l'écran comme sur la photo enregistrée. Les gris neutres étaient justes, la plupart des pellicules semblaient donc seulement un peu décalées, mais un décalage chaud devenait froid et une LUT bleu-vert et orange échangeait ses teintes. La 0.3.0 transmet ses rendus à l'appareil de la façon dont l'appareil les lit (vérifié sur le matériel avec une balance des blancs chaude) : les pellicules sont donc un peu différentes de la 0.2.3 - cette fois comme prévu.",
-      "i18-notes":"Nouveau dans la 0.2.3 (problème connu), toujours ouvert dans la 0.3.2. Avec un objectif autofocus, l'écran arrière fonctionne à une autre taille : LUXIX ne peut donc pas préparer le menu à l'avance et le menu de l'appareil peut apparaître un instant à l'ouverture, comme dans la 0.2.2. La fermeture, le viseur et les objectifs manuels ne sont pas concernés. Les rapports avec le modèle de votre objectif aident.",
-      "i19-issue":"<b>Le menu de l'appareil apparaissait un instant à l'ouverture et à la fermeture de LUXIX</b>",
-      "i19-notes":"<b>Corrigé dans la 0.2.3.</b> Depuis la 0.2.2 (le menu épuré), maintenir DISP affichait un instant le menu de l'appareil avant l'ouverture de LUXIX, et de nouveau à la fermeture. La 0.2.3 prépare le menu pendant que vous maintenez DISP et l'affiche dès la toute première image : LUXIX s'ouvre et se ferme donc sans rien entre les deux (vérifié sur le matériel). Avec un objectif autofocus, sur l'écran arrière, il peut encore apparaître à l'ouverture - voir le problème ouvert ci-dessus.",
       "i20-issue":"<b>L'écran s'assombrissait ou scintillait lors des déplacements dans le menu (forte lumière, Luminance écran sur AUTO)</b>",
       "i20-notes":"<b>Corrigé dans la 0.2.3.</b> Sur l'écran en forte lumière, avec la Luminance écran sur AUTO, chaque déplacement dans le menu pouvait assombrir l'écran ou le faire scintiller un instant. La 0.2.3 dessine le menu d'une façon qui ne perturbe plus l'écran : il reste stable (vérifié sur le matériel).",
       "by-video":"vidéo",
@@ -818,15 +780,11 @@
       "i15-notes":"<b>Risolto nella 0.2.3.</b> Applicare una pellicola dalle ultime schede poteva richiedere fino a circa 0,6 s in più rispetto a una della prima scheda, perché LUXIX leggeva il file delle pellicole sulla scheda dall'inizio. La 0.2.3 salta direttamente alla pellicola, quindi ogni pellicola si applica rapidamente (verificato su hardware).",
       "i16-issue":"<b>Alcune descrizioni delle pellicole vengono troncate (estetico)</b>",
       "i16-notes":"<b>Risolto nella 0.3.1.</b> Fino alla 0.3.0 alcune descrizioni più lunghe non stavano su una riga e terminavano con «...». Ora DISP. su una pellicola apre la descrizione completa in un riquadro informativo, senza più tagli.",
-      "i18-issue":"<b>Con un obiettivo autofocus, sul monitor il menu della fotocamera può apparire per un attimo all'apertura di LUXIX</b>",
-      "i21-issue-r2":"<b>Le ricette non vengono ancora salvate sulla scheda</b>",
+      "i21-issue-r2":"<b>Le ricette e la scelta della marca non vengono ancora salvate sulla scheda</b>",
       "by-design-r2":"Per scelta (0.3.2)",
-      "i21-notes-r2":"Dalla 0.3.2 preferiti, look in uso, valori di regolazione fine, intensità e impostazioni vengono salvati sulla scheda, in <code>LUXIX\\LUXIXCFG.BIN</code>, e tornano dopo un cambio di batteria. Le ricette non vengono ancora salvate: restano dopo un normale spegnimento con l'interruttore, e vengono cancellate quando si toglie la batteria, come nella 0.3.1 (vedi <a href='safety.html#v030'>Sicurezza</a>).",
+      "i21-notes-r2":"Dalla 0.3.2 preferiti, look in uso, valori di regolazione fine, intensità e impostazioni vengono salvati sulla scheda, in <code>LUXIX\\LUXIXCFG.BIN</code>, e tornano dopo un cambio di batteria. Le ricette e la scelta della marca non vengono ancora salvate: restano dopo un normale spegnimento con l'interruttore, e vengono cancellate quando si toglie la batteria (vedi <a href='safety.html#v030'>Sicurezza</a>).",
       "i22-issue":"<b>I look venivano mostrati con la dominante di colore specchiata (il caldo risultava freddo, teal e arancione scambiati)</b>",
       "i22-notes":"<b>Risolto nella 0.3.0.</b> Fino alla 0.2.3 ogni look arrivava alla fotocamera con i suoi due canali di differenza colore invertiti, sullo schermo come nella foto salvata. I grigi neutri erano corretti, quindi la maggior parte delle pellicole sembrava solo un po' diversa, ma una dominante calda risultava fredda e una LUT teal-orange scambiava le sue tinte. La 0.3.0 passa alla fotocamera i look nel modo in cui la fotocamera li legge (verificato su hardware con un bilanciamento del bianco caldo), quindi le pellicole hanno un aspetto un po' diverso rispetto alla 0.2.3, questa volta come previsto.",
-      "i18-notes":"Nuovo nella 0.2.3 (problema noto), ancora aperto nella 0.3.2. Con un obiettivo autofocus il monitor funziona a una dimensione diversa, quindi LUXIX non può preparare il menu in anticipo e il menu della fotocamera può apparire per un attimo all'apertura, come nella 0.2.2. La chiusura, il mirino e gli obiettivi manuali non sono interessati. Le segnalazioni con il modello del tuo obiettivo aiutano.",
-      "i19-issue":"<b>Il menu della fotocamera appariva per un attimo all'apertura e alla chiusura di LUXIX</b>",
-      "i19-notes":"<b>Risolto nella 0.2.3.</b> Dalla 0.2.2 (il menu pulito), tenendo premuto DISP il menu della fotocamera appariva per un attimo prima dell'apertura di LUXIX, e di nuovo alla chiusura. La 0.2.3 prepara il menu mentre tieni premuto DISP e lo mostra fin dal primo fotogramma, quindi LUXIX si apre e si chiude senza nulla in mezzo (verificato su hardware). Con un obiettivo autofocus, sul monitor può ancora apparire all'apertura: vedi il problema aperto qui sopra.",
       "i20-issue":"<b>Il monitor si scuriva o sfarfallava spostandosi nel menu (luce intensa, Luminanza monitor AUTO)</b>",
       "i20-notes":"<b>Risolto nella 0.2.3.</b> Sul monitor con luce intensa e Luminanza monitor su AUTO, ogni spostamento nel menu poteva far scurire o sfarfallare lo schermo per un attimo. La 0.2.3 disegna il menu in un modo che non disturba più lo schermo, che quindi resta stabile (verificato su hardware).",
       "by-video":"video",
@@ -895,15 +853,11 @@
       "i15-notes":"<b>Исправлено в 0.2.3.</b> Применение плёнки с последних вкладок могло занимать примерно на 0,6 с дольше, чем с первой вкладки, потому что LUXIX читала файл плёнок на карте с самого начала. 0.2.3 переходит сразу к нужной плёнке, поэтому каждая плёнка применяется быстро (проверено на камере).",
       "i16-issue":"<b>Некоторые описания плёнок обрезаны (косметическая проблема)</b>",
       "i16-notes":"<b>Исправлено в 0.3.1.</b> До 0.3.0 некоторые длинные описания плёнок не помещались в одну строку и заканчивались на «...». Теперь DISP. на плёнке открывает полное описание в информационном окне, ничего не обрезается.",
-      "i18-issue":"<b>С автофокусным объективом на мониторе меню камеры может на мгновение появиться при открытии LUXIX</b>",
-      "i21-issue-r2":"<b>Рецепты пока не сохраняются на карту</b>",
+      "i21-issue-r2":"<b>Рецепты и выбор бренда пока не сохраняются на карту</b>",
       "by-design-r2":"Так задумано (0.3.2)",
-      "i21-notes-r2":"Начиная с 0.3.2 избранное, текущий стиль, значения точной настройки, интенсивность и настройки сохраняются на карте, в <code>LUXIX\\LUXIXCFG.BIN</code>, и возвращаются после замены аккумулятора. Рецепты пока не сохраняются: они остаются при обычном выключении переключателем и стираются, когда вы вынимаете аккумулятор, как в 0.3.1 (см. <a href='safety.html#v030'>Безопасность</a>).",
+      "i21-notes-r2":"Начиная с 0.3.2 избранное, текущий стиль, значения точной настройки, интенсивность и настройки сохраняются на карте, в <code>LUXIX\\LUXIXCFG.BIN</code>, и возвращаются после замены аккумулятора. Рецепты и выбор бренда пока не сохраняются: они остаются при обычном выключении переключателем и стираются, когда вы вынимаете аккумулятор (см. <a href='safety.html#v030'>Безопасность</a>).",
       "i22-issue":"<b>Стили показывались с зеркально отражённым цветовым сдвигом (тёплое выходило холодным, бирюзовый и оранжевый менялись местами)</b>",
       "i22-notes":"<b>Исправлено в 0.3.0.</b> До 0.2.3 включительно каждый стиль попадал в камеру с перепутанными местами двумя цветоразностными каналами - и на экране, и на сохранённом фото. Нейтральные серые были правильными, поэтому большинство плёнок выглядели лишь немного не так, но тёплый сдвиг выходил холодным, а бирюзово-оранжевая (teal-orange) LUT меняла оттенки местами. 0.3.0 передаёт камере стили так, как камера их читает (проверено на камере с тёплым балансом белого), поэтому плёнки выглядят немного иначе, чем в 0.2.3 - на этот раз так, как задумано.",
-      "i18-notes":"Новое в 0.2.3 (известная проблема), всё ещё не исправлено в 0.3.2. С автофокусным объективом монитор работает в другом разрешении, поэтому LUXIX не может подготовить меню заранее, и собственное меню камеры может на мгновение появиться при открытии, как в 0.2.2. Закрытие, видоискатель и объективы с ручной фокусировкой не затронуты. Сообщения с указанием модели объектива помогают.",
-      "i19-issue":"<b>Собственное меню камеры на мгновение появлялось при открытии и закрытии LUXIX</b>",
-      "i19-notes":"<b>Исправлено в 0.2.3.</b> Начиная с 0.2.2 (чистое меню) при удержании DISP собственное меню камеры на мгновение появлялось перед открытием LUXIX и ещё раз при закрытии. 0.2.3 готовит меню, пока вы удерживаете DISP, и показывает его с самого первого кадра, поэтому LUXIX открывается и закрывается без промежуточных экранов (проверено на камере). С автофокусным объективом на мониторе оно всё ещё может появиться при открытии - см. открытую проблему выше.",
       "i20-issue":"<b>Монитор тускнел или мерцал при перемещении по меню (яркий свет, Monitor Luminance AUTO)</b>",
       "i20-notes":"<b>Исправлено в 0.2.3.</b> На мониторе при ярком свете и с Monitor Luminance (яркость монитора) в режиме AUTO каждое перемещение по меню могло на мгновение сделать экран тусклее или вызвать мерцание. 0.2.3 рисует меню так, что оно больше не влияет на экран, и изображение остаётся стабильным (проверено на камере).",
       "by-video":"видео",
@@ -972,15 +926,11 @@
       "i15-notes":"<b>Виправлено в 0.2.3.</b> Застосування плівки з дальших вкладок могло тривати приблизно на 0,6 с довше, ніж з першої вкладки, бо LUXIX читала файл плівок на карті з самого початку. 0.2.3 переходить одразу до потрібної плівки, тож кожна плівка застосовується швидко (перевірено на справжній камері).",
       "i16-issue":"<b>Деякі описи плівок обрізано (косметична проблема)</b>",
       "i16-notes":"<b>Виправлено в 0.3.1.</b> До 0.3.0 деякі довші описи плівок не вміщувалися в один рядок і закінчувалися на «...». Тепер DISP. на плівці відкриває повний опис в інформаційному вікні, нічого не обрізається.",
-      "i18-issue":"<b>З автофокусним об’єктивом на моніторі меню камери може на мить з’явитися під час відкриття LUXIX</b>",
-      "i21-issue-r2":"<b>Рецепти поки що не зберігаються на карту</b>",
+      "i21-issue-r2":"<b>Рецепти й вибір бренду поки що не зберігаються на карту</b>",
       "by-design-r2":"Так задумано (0.3.2)",
-      "i21-notes-r2":"Починаючи з 0.3.2 обране, поточний стиль, значення точного налаштування, інтенсивність і налаштування зберігаються на карті, у <code>LUXIX\\LUXIXCFG.BIN</code>, і повертаються після заміни акумулятора. Рецепти поки що не зберігаються: вони залишаються після звичайного вимкнення перемикачем і стираються, коли ви виймаєте акумулятор, як у 0.3.1 (див. <a href='safety.html#v030'>Безпека</a>).",
+      "i21-notes-r2":"Починаючи з 0.3.2 обране, поточний стиль, значення точного налаштування, інтенсивність і налаштування зберігаються на карті, у <code>LUXIX\\LUXIXCFG.BIN</code>, і повертаються після заміни акумулятора. Рецепти й вибір бренду поки що не зберігаються: вони залишаються після звичайного вимкнення перемикачем і стираються, коли ви виймаєте акумулятор (див. <a href='safety.html#v030'>Безпека</a>).",
       "i22-issue":"<b>Стилі показувалися з дзеркально переверненим колірним зсувом (теплий виходив холодним, бірюзовий і помаранчевий мінялися місцями)</b>",
       "i22-notes":"<b>Виправлено в 0.3.0.</b> До 0.2.3 включно кожен стиль потрапляв у камеру з двома каналами колірної різниці, переставленими навпаки, - і на екрані, і на збереженому фото. Нейтральні сірі були правильними, тож більшість плівок виглядали лише трохи не так, але теплий зсув виходив холодним, а LUT teal-orange міняла відтінки місцями. 0.3.0 передає камері стилі так, як камера їх зчитує (перевірено на справжній камері з теплим балансом білого), тож плівки виглядають трохи інакше, ніж у 0.2.3, - цього разу так, як задумано.",
-      "i18-notes":"Нове в 0.2.3 (відома проблема), досі не виправлено в 0.3.2. З автофокусним об’єктивом монітор працює з іншим розміром кадру, тож LUXIX не може підготувати меню заздалегідь, і власне меню камери може на мить з’явитися під час відкриття, як у 0.2.2. Закриття, видошукач і об’єктиви з ручним фокусуванням це не зачіпає. Повідомлення з моделлю вашого об’єктива допомагають.",
-      "i19-issue":"<b>Власне меню камери на мить з’являлося під час відкриття й закриття LUXIX</b>",
-      "i19-notes":"<b>Виправлено в 0.2.3.</b> Починаючи з 0.2.2 (чисте меню), утримання DISP на мить показувало власне меню камери, перш ніж відкривалася LUXIX, і знову під час закриття. 0.2.3 готує меню, поки ви утримуєте DISP, і показує його з першого ж кадру, тож LUXIX відкривається й закривається без жодних проміжних екранів (перевірено на справжній камері). З автофокусним об’єктивом на моніторі меню камери ще може з’явитися під час відкриття - див. відкриту проблему вище.",
       "i20-issue":"<b>Монітор тьмянів або мерехтів під час переміщення в меню (яскраве світло, Monitor Luminance AUTO)</b>",
       "i20-notes":"<b>Виправлено в 0.2.3.</b> На моніторі за яскравого світла з Monitor Luminance у режимі AUTO кожне переміщення в меню могло на мить зробити екран тьмянішим або спричинити мерехтіння. 0.2.3 малює меню так, що це більше не впливає на екран, і він залишається стабільним (перевірено на справжній камері).",
       "by-video":"відео",
@@ -1049,15 +999,11 @@
       "i15-notes":"<b>Corregido en 0.2.3.</b> Aplicar una película de las últimas pestañas podía tardar hasta unos 0,6 s más que una de la primera pestaña, porque LUXIX leía su archivo de películas en la tarjeta desde el principio. 0.2.3 salta directamente a la película, así que todas se aplican rápido (verificado en hardware).",
       "i16-issue":"<b>Algunas descripciones de películas aparecen cortadas (estético)</b>",
       "i16-notes":"<b>Corregido en 0.3.1.</b> Hasta la 0.3.0, algunas descripciones largas de películas no cabían en una línea y terminaban en \"...\". Ahora DISP. sobre una película abre su descripción completa en un cuadro de información, sin cortes.",
-      "i18-issue":"<b>Con un objetivo autofoco y el monitor trasero, el menú de la cámara puede aparecer un momento al abrir LUXIX</b>",
-      "i21-issue-r2":"<b>Las recetas aún no se guardan en la tarjeta</b>",
+      "i21-issue-r2":"<b>Las recetas y la elección de marca aún no se guardan en la tarjeta</b>",
       "by-design-r2":"Intencionado (0.3.2)",
-      "i21-notes-r2":"Desde la 0.3.2, los favoritos, el look en uso, los valores de ajuste fino, las intensidades y los ajustes se guardan en la tarjeta, en <code>LUXIX\\LUXIXCFG.BIN</code>, y vuelven tras un cambio de batería. Las recetas aún no se guardan: se mantienen tras un apagado normal con el interruptor y se borran cuando se quita la batería, como en la 0.3.1 (vea <a href='safety.html#v030'>Seguridad</a>).",
+      "i21-notes-r2":"Desde la 0.3.2, los favoritos, el look en uso, los valores de ajuste fino, las intensidades y los ajustes se guardan en la tarjeta, en <code>LUXIX\\LUXIXCFG.BIN</code>, y vuelven tras un cambio de batería. Las recetas y la elección de marca aún no se guardan: se mantienen tras un apagado normal con el interruptor y se borran cuando se quita la batería (vea <a href='safety.html#v030'>Seguridad</a>).",
       "i22-issue":"<b>Los looks se mostraban con su desplazamiento de color invertido (lo cálido salía frío, el verde azulado y el naranja intercambiados)</b>",
       "i22-notes":"<b>Corregido en 0.3.0.</b> Hasta 0.2.3, cada look llegaba a la cámara con sus dos canales de diferencia de color al revés, tanto en pantalla como en la foto guardada. Los grises neutros eran correctos, así que la mayoría de las películas solo se veían un poco desviadas, pero un desplazamiento cálido salía frío y una LUT teal-orange intercambiaba sus tintes. 0.3.0 entrega a la cámara sus looks tal como la cámara los lee (verificado en hardware con un balance de blancos cálido), por lo que las películas se ven un poco distintas que en 0.2.3 - esta vez tal como se diseñaron.",
-      "i18-notes":"Nuevo en 0.2.3 (problema conocido), sigue abierto en 0.3.2. Con un objetivo autofoco, el monitor trasero funciona con otro tamaño, así que LUXIX no puede preparar el menú por adelantado y el menú propio de la cámara puede aparecer un momento al abrir, como en 0.2.2. El cierre, el visor y los objetivos manuales no se ven afectados. Los informes con el modelo de su objetivo ayudan.",
-      "i19-issue":"<b>El menú propio de la cámara aparecía un momento al abrir y cerrar LUXIX</b>",
-      "i19-notes":"<b>Corregido en 0.2.3.</b> Desde 0.2.2 (el menú limpio), al mantener pulsado DISP se veía un momento el menú propio de la cámara antes de abrirse LUXIX, y otra vez al cerrarlo. 0.2.3 prepara el menú mientras usted mantiene pulsado DISP y lo muestra desde el primer fotograma, así que LUXIX se abre y se cierra sin nada en medio (verificado en hardware). Con un objetivo autofoco y el monitor trasero aún puede aparecer al abrir - vea el problema abierto más arriba.",
       "i20-issue":"<b>El monitor trasero se atenuaba o parpadeaba al moverse por el menú (luz intensa, Luminancia monitor AUTO)</b>",
       "i20-notes":"<b>Corregido en 0.2.3.</b> En el monitor trasero con luz intensa y Luminancia monitor en AUTO, cada movimiento en el menú podía atenuar la pantalla o hacerla parpadear un momento. 0.2.3 dibuja el menú de una forma que ya no altera la pantalla, así que se mantiene estable (verificado en hardware).",
       "by-video":"vídeo",

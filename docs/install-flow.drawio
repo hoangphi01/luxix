@@ -1,10 +1,10 @@
 <mxfile host="app.diagrams.net" modified="2026-12-10T00:00:00.000Z" agent="NOVAX9" version="24.0.0" type="device">
-  <diagram id="novax9-install-flow" name="NOVAX9 install flow">
+  <diagram id="novax9-install-flow" name="LUXIX install flow">
     <mxGraphModel dx="900" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title" value="NOVAX9 - install flow (GX9 / MC282)" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;fontColor=#1c1712;" vertex="1" parent="1">
+        <mxCell id="title" value="LUXIX - install flow (GX9 / MC282)" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;fontColor=#1c1712;" vertex="1" parent="1">
           <mxGeometry x="60" y="20" width="520" height="30" as="geometry" />
         </mxCell>
         <mxCell id="legend" value="Amber steps are irreversible - do them on a full battery and never interrupt them." style="text;html=1;fontSize=12;align=left;verticalAlign=middle;fontColor=#6b5a3a;" vertex="1" parent="1">
@@ -19,10 +19,10 @@
         <mxCell id="n3" value="3. Unlock (one-time)&#10;set the policy via the on-card service menu" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3a2d1b;strokeColor=#feb518;fontColor=#ffffff;fontSize=13;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="160" y="300" width="300" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="n4" value="4. Flash NOVAX9 firmware&#10;GX9__V15.bin - must show as Ver 1.6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3a2d1b;strokeColor=#feb518;fontColor=#ffffff;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="n4" value="4. Flash LUXIX firmware&#10;GX9__V15.bin - must show as Ver 1.6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3a2d1b;strokeColor=#feb518;fontColor=#ffffff;fontSize=13;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="160" y="400" width="300" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="n5" value="5. Copy card files&#10;runtime + film pack to a FAT32 SD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5efe6;strokeColor=#c98a52;fontColor=#1c1712;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="n5" value="5. Copy card files&#10;runtime + film pack + LUXIX folder to a FAT32 SD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5efe6;strokeColor=#c98a52;fontColor=#1c1712;fontSize=13;" vertex="1" parent="1">
           <mxGeometry x="160" y="500" width="300" height="64" as="geometry" />
         </mxCell>
         <mxCell id="n6" value="6. Cold boot&#10;battery out and back in (not just power off)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5efe6;strokeColor=#c98a52;fontColor=#1c1712;fontSize=13;" vertex="1" parent="1">

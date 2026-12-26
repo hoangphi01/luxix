@@ -23,7 +23,7 @@ addresses), the [developer guide](DEVELOPER.md), and
 - **Retest the autofocus stretch on the latest build ([#5](https://github.com/hoangphi01/luxix/issues/5)).** With an
   autofocus lens (for example an Olympus 12-40 or 14-150), half-press and watch live view, and report whether the
   stretch or flicker still happens on the current release. A tester could not reproduce it on 0.3.0, so a report
-  from 0.3.1 - seen or not seen - tells us the most. A short clip helps. New lead (@Ameridru, Panasonic Leica
+  from 0.3.2 - seen or not seen - tells us the most. A short clip helps. New lead (@Ameridru, Panasonic Leica
   DG 12-60mm): the stretch showed handheld but not with the camera resting on a table - try both.
 
 ## Reverse-engineering wanted
@@ -45,7 +45,8 @@ addresses), the [developer guide](DEVELOPER.md), and
 
 - **Film DETAIL screen and FINE-TUNE - done in 0.3.1.** PLAY on a film shows it up close; PLAY again tunes strength,
   contrast, highlight, shadow, saturation and a 12-hue colour wheel for any look. Kept here as a record.
-- **Next - 0.3.2: the camera's menus in Vietnamese, then Chinese and Japanese.** In progress.
+- **The camera's menus in your language - done in 0.3.2.** English and Vietnamese are built in; Japanese and
+  Simplified Chinese come as free language packs on the card. Kept here as a record.
 - **Disable in-camera noise reduction ([#8](https://github.com/hoangphi01/luxix/issues/8)).** A requested option;
   needs the NR control located.
 - **Film grain ([#16](https://github.com/hoangphi01/luxix/issues/16)).** A requested idea. A 3D LUT cannot carry
@@ -56,9 +57,9 @@ addresses), the [developer guide](DEVELOPER.md), and
 - **Custom LUTs from the card - done in 0.3.0.** Up to 16 `.S5L` + 16 `.CUB` files load from `A:\CUSTLUTS` (names of
   at most 8 letters; see the [install guide](https://hoangphi01.github.io/luxix/install.html#custom-luts)). Kept here
   as a record.
-- **Save fine-tune values, favorites, recipes and settings to the card.** In 0.3.1 they live in memory only: kept over the power
-  switch, cleared when the battery comes out. Writing to the card is the riskiest thing a mod can do, so it gets its
-  own safety programme (a simulator, an independent review, spare-card tests) before it ships. No date yet.
+- **Save recipes and the brand choice to the card.** Since 0.3.2 your favorites, the look in use, each look's
+  fine-tune, the settings and the language are saved in `LUXIX\LUXIXCFG.BIN`, the one file LUXIX writes. Recipes and
+  the brand choice are not saved yet: they stay until the battery comes out. No date yet.
 
 ## The hardest part: the display
 
@@ -67,8 +68,8 @@ Issues [#5](https://github.com/hoangphi01/luxix/issues/5), [#7](https://github.c
 several engines on the GPU. This is the deepest and riskiest work: a careless change there can trigger a reboot loop
 that actuates the in-body stabiliser (see the field notes). It is where LUXIX has spent the most effort; the map is
 now public in [GX9-DISPLAY.md](GX9-DISPLAY.md) (start with its hazards section). Open there right now: the AF
-half-press stretch ([#5](https://github.com/hoangphi01/luxix/issues/5)), the film-menu freeze with some Olympus
-lenses ([#9](https://github.com/hoangphi01/luxix/issues/9)), and the camera-menu flash on open with an AF lens.
+half-press stretch ([#5](https://github.com/hoangphi01/luxix/issues/5)) and the film-menu freeze with some Olympus
+lenses ([#9](https://github.com/hoangphi01/luxix/issues/9)).
 
 ## Before you dig in
 
