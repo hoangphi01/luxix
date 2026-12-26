@@ -316,10 +316,10 @@ menu - on both the rear screen and the electronic viewfinder. Since 0.3.0 you ca
 and switch looks in live view with one button (hold AF/AE LOCK).
 
 <p align="center">
-  <img alt="0.2.0 film menu - the FILMS shelf, COLOUR tab" src="site/assets/img/shots/v020-film-grid.png" width="760">
+  <img alt="The 0.3.2 film menu - the FILMS shelf, COLOUR tab" src="site/assets/img/v032/films.png" width="760">
 </p>
 
-The 0.2.0 menu above is the real LUXIX interface; photos of it on a real
+The 0.3.2 menu above is the real LUXIX interface; photos of LUXIX on a real
 GX9 are in [Running on a real GX9](#running-on-a-real-gx9).
 
 ## Contributing and development

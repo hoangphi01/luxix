@@ -41,12 +41,16 @@ captions and alt texts name the screen only, in all 10 languages. The old `v030/
   - `chip` and `hero` (jpg + webp, 1440x960), the live-view chip and the quick-switch bar over the owner's photos:
     0.3.2 draws the same pixels, so they are byte-identical copies of the `v030/` files.
   - `stage/`: the tour's camera-back images with the 0.3.2 screens - `gx9-home`, `gx9-homebar`, `gx9-custluts`,
-    `gx9-creative` (1200x698 webp).
+    `gx9-creative` (1200x698 webp) - and `real-back` (1200x708 transparent webp): the owner's GX9 photo from the
+    back with the 0.3.2 FILM > CREATIVE screen on its rear LCD (the photo's own light and colour), the back half
+    of the home page's front / back pair (`#gx9`).
   - `hero-layers.png` / `.webp` (2144x1440, transparent): the landing hero, the HOME screens of the six themes
     layered with Classic on top, re-shot with the 09:41 clock.
-- The home page still uses four files from `v030/stage/`: `gx9-qs` and `gx9-chip` (their screens are unchanged in
-  0.3.2) and the real photos `real-front` and `real-back`. `real-back` still shows NOVAX9 0.3.0 on the rear screen
-  until a new photo is taken. No page points at `v031/` any more.
+- The home page still uses three files from `v030/stage/`: `gx9-qs` and `gx9-chip` (their screens are unchanged in
+  0.3.2) and the real photo `real-front`. The old `v030/stage/real-back` (NOVAX9 0.3.0 on the rear screen) stays
+  for history; no page points at it. No page points at `v031/` any more.
+- README: "The look LUXIX brings" shows `v032/films.png` (the FILMS shelf, COLOUR tab); no README picture points
+  at `shots/v020-*.png` any more (the files stay for old links).
 - Guide: 13 Language and 14 Brands now have pictures (the LANGUAGE list, How to add languages page 2, the BRANDS
   list) in the guide's showcase rows.
 - Theme pages: DARK NIGHT, Strawberry Dark, Strawberry Light (`assets/img/themes/darknight`, `sbdark`, `sblight`) and
