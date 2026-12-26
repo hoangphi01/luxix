@@ -42,8 +42,9 @@ A pack made for an older LUXIX still works on a newer one. Texts it does not hav
    only for now.
 6. Send the file as a GitHub issue
    ([the Translation form](https://github.com/hoangphi01/luxix/issues/new?template=translation.yml)) or as a pull
-   request. We build the pack, check every screen and publish it as r1 for that LUXIX version; a corrected file becomes
-   r2. Your name from `@translator` is credited on the website, not on the camera. By sending the file you agree that
+   request. We build the pack, check every screen and publish it as r1 for that LUXIX version, on its own GitHub
+   release with its own name (never mixed into a LUXIX release), and the install guide's language list links it; a
+   corrected file becomes r2. Your name from `@translator` is credited on the website, not on the camera. By sending the file you agree that
    it is published under the GPLv3 with LUXIX.
 7. A new LUXIX version comes with a new template. We carry your translations over; texts that changed show in English
    until they are translated again.
