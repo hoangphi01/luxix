@@ -126,6 +126,13 @@ with check-i18n, the site build and phone screenshots in each language. Correcti
     one-time firmware button (fr), the Gallery Fotollection button (fr), the home Gallery button (it) and the Contribute
     guide button (ru). Shortened on 2026-12-26, measured at 390 px: the Install one-time firmware button (es, fr, uk, ja),
     the Install card files button (es) and the Install FAQ button (ru).
+    **Measure the icon, not only the text.** A `.button` is a flex box: its icon shrinks before the one-line label
+    overflows, so a label can "fit" with its icon squeezed to nothing. A label fits only when the icon keeps its full
+    19 px (check the `svg` width at 390 px, not `scrollWidth` alone). Measured that way on 2026-12-26: the Install
+    one-time firmware button got a new English label (`in-dl-btn-r2`, every language), the card files button (es, fr,
+    ru, uk) and the FAQ button (es, fr, uk) shorter labels, and the German Go back or uninstall button "Zurück oder
+    deinstallieren". The Install chooser uses the existing `.grid.two` (one column up to 720 px), so its labels keep
+    their icons at every width from 320 to 1100 px.
 
 ## 4. Glossary
 

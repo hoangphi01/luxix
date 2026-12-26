@@ -28,6 +28,16 @@ panel; Install from scratch is open by default, so the bare URL still shows Step
   warning.
 - Six existing button labels that ran past a 390 px phone are shortened (`docs/LOCALIZATION.md` rule 14): the one-time
   firmware button (es, fr, uk, ja), the card files button (es) and the FAQ button (ru).
+- Follow-up the same day, after an independent review of the live page:
+  - The six buttons use the existing two-column grid (one column up to 720 px). Before, from 536 to 744 px, labels in
+    9 languages squeezed their icons and the German back label ran past its button.
+  - Every button keeps its full icon at 390 px, measured with the icon (rule 14): the one-time firmware button has a
+    new English label, "Get the one-time firmware (0.1.0)" (`in-dl-btn-r2`); shorter card files (es, fr, ru, uk)
+    and FAQ (es, fr, uk) labels; German "Zurück oder deinstallieren".
+  - The Download box (`in-dl-latest-r2`) links the Update panel instead of naming a tab that no longer exists, says new
+    releases change only the card files, and lists `README.txt` in the kit.
+  - The Update panel shows the one-project-per-card box before its steps; the language and LUT panels end with the
+    "Camera will not start?" line like the others; the ru and uk lead lines say "the steps you need".
 
 ## 0.3.2 sweep (2026-12-26)
 
