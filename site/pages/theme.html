@@ -85,7 +85,7 @@
       <div class="wrap">
         <div class="grid" style="margin-top:0">
           <div class="card"><div class="ic"><i data-lucide="palette"></i></div><h3 data-i="th-w1t">Same LUXIX, new colours</h3><p data-i="th-w1p">Each theme is its own GX9LDR.BIN of the same LUXIX version as the regular release. The films, recipes, controls and every safety check are identical; only the colours and a little decoration change.</p></div>
-          <div class="card"><div class="ic"><i data-lucide="hard-drive"></i></div><h3 data-i="th-w2t">Installs the same way</h3><p data-i="th-w2p-r2">Copy the theme's GX9LDR.BIN to the root of the card in place of the regular one - about a minute, no firmware flash. Then cold boot: take the battery out, wait 1 minute, put it back and switch on. NOVAX9 0.3.x must already be on your GX9. To go back, copy the regular GX9LDR.BIN back and cold boot again.</p></div>
+          <div class="card"><div class="ic"><i data-lucide="hard-drive"></i></div><h3 data-i="th-w2t">Installs the same way</h3><p data-i="th-w2p-r2">Copy the theme's GX9LDR.BIN to the root of the card in place of the regular one - about a minute, no firmware flash. Then cold boot: take the battery out, wait 1 minute, put it back and switch on. The free LUXIX 0.3.2 must already be on your GX9. To go back, copy the regular GX9LDR.BIN back and cold boot again.</p></div>
           <div class="card"><div class="ic"><i data-lucide="heart"></i></div><h3 data-i="th-w3t">The regular LUXIX stays free</h3><p data-i="th-w3p">Themes are optional. The regular LUXIX is free and always will be - <a href="../get-started.html">get it here</a>.</p></div>
         </div>
 
@@ -125,10 +125,8 @@
             <a href="theme/matcha_fuji.html" style="display:block;margin-bottom:18px"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/themes/matcha/home.webp"><img src="../assets/img/themes/matcha/home.png" alt="HOME screen in the Matcha Fuji theme" data-i-alt="th-alt-mf" width="720" height="480" loading="lazy"></picture></figure></a>
             <h3 data-i="th-mf-n">Matcha Fuji</h3>
             <p data-i="th-mf-p">Deep plum screens, rice-white text, a matcha-green focus and a large Mount Fuji with its foot in a fading sea of seigaiha waves. For LUXIX 0.3.2.</p>
-            <span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="th-soon">€5 - coming soon</span></span>
-            <!-- No Stripe link yet (LUXIX 0.3.2 theme): when it goes on sale, give the Buy its Stripe link as its href (target="_blank"
-                 rel="noopener"), drop aria-disabled, switch the label to th-buy and the badge to th-avail (wip done, circle-check). -->
-            <div class="buy-row"><a class="button primary" style="--accent:#95CA41;--brand:#95CA41;--brand-ink:#1F090D" aria-disabled="true"><i data-lucide="gift"></i><span data-i="th-buy-soon">Buy - €5 (soon)</span></a><a class="button ghost" href="theme/matcha_fuji.html"><i data-lucide="images"></i><span data-i="th-see">See the screens</span></a></div>
+            <span class="wip done"><i data-lucide="circle-check"></i><span data-i="th-avail">Available - €5</span></span>
+            <div class="buy-row"><a class="button primary" style="--accent:#95CA41;--brand:#95CA41;--brand-ink:#1F090D" href="https://buy.stripe.com/14A7sL7Ja7MhbuT5rses005" target="_blank" rel="noopener"><i data-lucide="gift"></i><span data-i="th-buy">Buy - €5</span></a><a class="button ghost" href="theme/matcha_fuji.html"><i data-lucide="images"></i><span data-i="th-see">See the screens</span></a></div>
           </div>
         </div>
       </div>
@@ -204,9 +202,6 @@
 <!-- footer:end -->
 
   <script>
-    // DRAFT: only en + vi for now (as pages/_template.html). Before this page goes into PAGES in tools/build-site.py,
-    // add the other 8 languages (de, es, fr, it, ru, uk, ja, zh): the build publishes only the languages EVERY page
-    // in PAGES has, so a page with en + vi alone would drop the other 8 from the whole site.
     window.I18N = {
     en: {
       "meta-title":"Themes - LUXIX for the LUMIX GX9",
@@ -230,7 +225,7 @@
       "th-w1t":"Same LUXIX, new colours",
       "th-w1p":"Each theme is its own GX9LDR.BIN of the same LUXIX version as the regular release. The films, recipes, controls and every safety check are identical; only the colours and a little decoration change.",
       "th-w2t":"Installs the same way",
-      "th-w2p-r2":"Copy the theme's GX9LDR.BIN to the root of the card in place of the regular one - about a minute, no firmware flash. Then cold boot: take the battery out, wait 1 minute, put it back and switch on. NOVAX9 0.3.x must already be on your GX9. To go back, copy the regular GX9LDR.BIN back and cold boot again.",
+      "th-w2p-r2":"Copy the theme's GX9LDR.BIN to the root of the card in place of the regular one - about a minute, no firmware flash. Then cold boot: take the battery out, wait 1 minute, put it back and switch on. The free LUXIX 0.3.2 must already be on your GX9. To go back, copy the regular GX9LDR.BIN back and cold boot again.",
       "th-w3t":"The regular LUXIX stays free",
       "th-w3p":"Themes are optional. The regular LUXIX is free and always will be - <a href='../get-started.html'>get it here</a>.",
       "th-pick":"Pick a theme",
@@ -250,8 +245,6 @@
       "th-alt-sbd":"HOME screen in the Strawberry Dark theme",
       "th-alt-sbl":"HOME screen in the Strawberry Light theme",
       "th-mf-p":"Deep plum screens, rice-white text, a matcha-green focus and a large Mount Fuji with its foot in a fading sea of seigaiha waves. For LUXIX 0.3.2.",
-      "th-soon":"€5 - coming soon",
-      "th-buy-soon":"Buy - €5 (soon)",
       "th-alt-mf":"HOME screen in the Matcha Fuji theme",
       "th-mf-n":"Matcha Fuji"
     },
@@ -276,7 +269,7 @@
       "th-lead":"Theme chỉ đổi giao diện LUXIX trên GX9 của bạn, không đổi gì khác. Mỗi theme bạn mua là một đóng góp nhỏ cho việc bảo trì và phát triển LUXIX; các theme không đặt nặng lợi nhuận. Mua theme một lần, bạn nhận mọi phiên bản mới của theme đó miễn phí.",
       "th-w1t":"Vẫn LUXIX, màu mới",
       "th-w1p":"Mỗi theme là một file GX9LDR.BIN riêng, cùng phiên bản LUXIX với bản phát hành thường. Film, công thức, phím bấm và mọi lớp kiểm tra an toàn đều giống hệt; chỉ màu sắc và chút họa tiết thay đổi.",
-      "th-w2t":"Cài y như cũ", "th-w2p-r2":"Chép GX9LDR.BIN của theme vào thư mục gốc của thẻ, thay cho file thường - khoảng một phút, không flash firmware. Rồi cold boot: tháo pin, chờ 1 phút, lắp lại rồi bật. GX9 của bạn cần có sẵn NOVAX9 0.3.x. Muốn quay lại, chép GX9LDR.BIN thường vào lại rồi cold boot lần nữa.",
+      "th-w2t":"Cài y như cũ", "th-w2p-r2":"Chép GX9LDR.BIN của theme vào thư mục gốc của thẻ, thay cho file thường - khoảng một phút, không flash firmware. Rồi cold boot: tháo pin, chờ 1 phút, lắp lại rồi bật. GX9 của bạn cần có sẵn bản LUXIX 0.3.2 miễn phí. Muốn quay lại, chép GX9LDR.BIN thường vào lại rồi cold boot lần nữa.",
       "th-w3t":"Bản LUXIX thường vẫn miễn phí",
       "th-w3p":"Theme là tùy chọn. Bản LUXIX thường luôn miễn phí và sẽ mãi như vậy - <a href='../get-started.html'>tải tại đây</a>.",
       "th-pick":"Chọn một theme",
@@ -296,8 +289,6 @@
       "th-alt-sbd":"Màn hình HOME với theme Strawberry Dark",
       "th-alt-sbl":"Màn hình HOME với theme Strawberry Light",
       "th-mf-p":"Màn hình màu mận sẫm, chữ trắng gạo, focus xanh matcha và một núi Phú Sĩ lớn với chân núi chìm trong biển sóng seigaiha nhạt dần. Dành cho LUXIX 0.3.2.",
-      "th-soon":"5 € - sắp ra mắt",
-      "th-buy-soon":"Mua - 5 € (sắp có)",
       "th-alt-mf":"Màn hình HOME với theme Matcha Fuji",
       "th-mf-n":"Matcha Fuji"
     },
@@ -322,7 +313,7 @@
       "th-lead":"Ein Theme ändert nur, wie LUXIX auf Ihrer GX9 aussieht, sonst nichts. Jedes Theme, das Sie kaufen, ist ein kleiner Beitrag zu Pflege und Weiterentwicklung von LUXIX - um Gewinn geht es bei den Themes nicht. Sie kaufen ein Theme einmal, und jede neue Version davon erhalten Sie ohne weitere Kosten.",
       "th-w1t":"Dasselbe LUXIX, neue Farben",
       "th-w1p":"Jedes Theme ist eine eigene GX9LDR.BIN derselben LUXIX-Version wie die normale Veröffentlichung. Filme, Rezepte, Bedienung und jede Sicherheitsprüfung sind identisch; nur die Farben und etwas Dekoration ändern sich.",
-      "th-w2t":"Gleiche Installation", "th-w2p-r2":"Kopieren Sie die GX9LDR.BIN des Themes anstelle der normalen in das Hauptverzeichnis der Karte - etwa eine Minute, kein Firmware-Flash. Machen Sie dann einen Kaltstart: Akku herausnehmen, 1 Minute warten, wieder einsetzen und einschalten. NOVAX9 0.3.x muss bereits auf Ihrer GX9 sein. Zum Zurückwechseln kopieren Sie die normale GX9LDR.BIN wieder auf die Karte und machen erneut einen Kaltstart.",
+      "th-w2t":"Gleiche Installation", "th-w2p-r2":"Kopieren Sie die GX9LDR.BIN des Themes anstelle der normalen in das Hauptverzeichnis der Karte - etwa eine Minute, kein Firmware-Flash. Machen Sie dann einen Kaltstart: Akku herausnehmen, 1 Minute warten, wieder einsetzen und einschalten. Das kostenlose LUXIX 0.3.2 muss bereits auf Ihrer GX9 sein. Zum Zurückwechseln kopieren Sie die normale GX9LDR.BIN wieder auf die Karte und machen erneut einen Kaltstart.",
       "th-w3t":"Das normale LUXIX bleibt kostenlos",
       "th-w3p":"Themes sind optional. Das normale LUXIX ist kostenlos und bleibt es auch - <a href='../get-started.html'>hier herunterladen</a>.",
       "th-pick":"Theme auswählen",
@@ -342,8 +333,6 @@
       "th-alt-sbd":"HOME-Bildschirm im Theme Strawberry Dark",
       "th-alt-sbl":"HOME-Bildschirm im Theme Strawberry Light",
       "th-mf-p":"Bildschirme in tiefem Pflaumenton, reisweiße Schrift, ein matchagrüner Fokus und ein großer Fuji, dessen Fuß in einem verblassenden Meer aus Seigaiha-Wellen steht. Für LUXIX 0.3.2.",
-      "th-soon":"5 € - bald erhältlich",
-      "th-buy-soon":"Kaufen - 5 € (bald)",
       "th-alt-mf":"HOME-Bildschirm im Theme Matcha Fuji",
       "th-mf-n":"Matcha Fuji"
     },
@@ -368,7 +357,7 @@
       "th-lead":"Un tema cambia el aspecto de LUXIX en su GX9, y nada más. Cada tema que compra es una pequeña contribución al mantenimiento y al desarrollo de LUXIX - los temas no buscan beneficio. Compre un tema una vez y cada nueva versión de ese tema será suya, gratis.",
       "th-w1t":"La misma LUXIX, colores nuevos",
       "th-w1p":"Cada tema es su propio GX9LDR.BIN, de la misma versión de LUXIX que la publicación normal. Las películas, las recetas, los controles y todas las comprobaciones de seguridad son idénticos; solo cambian los colores y un poco de decoración.",
-      "th-w2t":"Se instala igual", "th-w2p-r2":"Copie el GX9LDR.BIN del tema en la raíz de la tarjeta en lugar del normal - cerca de un minuto, sin flashear el firmware. Después haga un arranque en frío: quite la batería, espere 1 minuto, vuelva a colocarla y encienda la cámara. Su GX9 ya debe tener NOVAX9 0.3.x. Para volver atrás, copie de nuevo el GX9LDR.BIN normal y vuelva a hacer un arranque en frío.",
+      "th-w2t":"Se instala igual", "th-w2p-r2":"Copie el GX9LDR.BIN del tema en la raíz de la tarjeta en lugar del normal - cerca de un minuto, sin flashear el firmware. Después haga un arranque en frío: quite la batería, espere 1 minuto, vuelva a colocarla y encienda la cámara. Su GX9 ya debe tener la LUXIX 0.3.2 gratuita. Para volver atrás, copie de nuevo el GX9LDR.BIN normal y vuelva a hacer un arranque en frío.",
       "th-w3t":"La LUXIX normal sigue siendo gratuita",
       "th-w3p":"Los temas son opcionales. La LUXIX normal es gratuita y siempre lo será - <a href='../get-started.html'>consígala aquí</a>.",
       "th-pick":"Elija un tema",
@@ -388,8 +377,6 @@
       "th-alt-sbd":"Pantalla HOME con el tema Strawberry Dark",
       "th-alt-sbl":"Pantalla HOME con el tema Strawberry Light",
       "th-mf-p":"Pantallas color ciruela oscuro, texto blanco arroz, un foco verde matcha y un gran monte Fuji con sus faldas en un mar de olas seigaiha que se desvanece. Para LUXIX 0.3.2.",
-      "th-soon":"5 € - próximamente",
-      "th-buy-soon":"Comprar - 5 € (pronto)",
       "th-alt-mf":"Pantalla HOME con el tema Matcha Fuji",
       "th-mf-n":"Matcha Fuji"
     },
@@ -414,7 +401,7 @@
       "th-lead":"Un thème change l'apparence de LUXIX sur votre GX9, et rien d'autre. Chaque thème que vous achetez est une petite contribution à l'entretien et au développement de LUXIX - les thèmes ne visent pas le profit. Achetez un thème une fois, et chaque nouvelle version de ce thème vous revient sans frais supplémentaires.",
       "th-w1t":"Le même LUXIX, de nouvelles couleurs",
       "th-w1p":"Chaque thème est un GX9LDR.BIN à part, de la même version de LUXIX que la version normale. Les pellicules, les recettes, les commandes et chaque contrôle de sécurité sont identiques ; seules les couleurs et un peu de décoration changent.",
-      "th-w2t":"S'installe de la même façon", "th-w2p-r2":"Copiez le GX9LDR.BIN du thème à la racine de la carte, à la place du fichier normal - environ une minute, sans flash du firmware. Puis faites un démarrage à froid : retirez la batterie, attendez 1 minute, remettez-la et allumez l'appareil. NOVAX9 0.3.x doit déjà être installé sur votre GX9. Pour revenir en arrière, recopiez le GX9LDR.BIN normal et refaites un démarrage à froid.",
+      "th-w2t":"S'installe de la même façon", "th-w2p-r2":"Copiez le GX9LDR.BIN du thème à la racine de la carte, à la place du fichier normal - environ une minute, sans flash du firmware. Puis faites un démarrage à froid : retirez la batterie, attendez 1 minute, remettez-la et allumez l'appareil. Le LUXIX 0.3.2 gratuit doit déjà être installé sur votre GX9. Pour revenir en arrière, recopiez le GX9LDR.BIN normal et refaites un démarrage à froid.",
       "th-w3t":"Le LUXIX normal reste gratuit",
       "th-w3p":"Les thèmes sont facultatifs. Le LUXIX normal est gratuit et le restera - <a href='../get-started.html'>obtenez-le ici</a>.",
       "th-pick":"Choisissez un thème",
@@ -434,8 +421,6 @@
       "th-alt-sbd":"Écran HOME avec le thème Strawberry Dark",
       "th-alt-sbl":"Écran HOME avec le thème Strawberry Light",
       "th-mf-p":"Écrans prune foncé, texte blanc riz, un focus vert matcha et un grand mont Fuji dont le pied baigne dans une mer de vagues seigaiha qui s'estompe. Pour LUXIX 0.3.2.",
-      "th-soon":"5 € - bientôt disponible",
-      "th-buy-soon":"Acheter - 5 € (bientôt)",
       "th-alt-mf":"Écran HOME avec le thème Matcha Fuji",
       "th-mf-n":"Matcha Fuji"
     },
@@ -460,7 +445,7 @@
       "th-lead":"Un tema cambia l'aspetto di LUXIX sulla tua GX9, e nient'altro. Ogni tema che acquisti è un piccolo contributo alla manutenzione e allo sviluppo di LUXIX - i temi non nascono per il profitto. Acquista un tema una volta e ogni sua nuova versione è tua, gratis.",
       "th-w1t":"Stessa LUXIX, nuovi colori",
       "th-w1p":"Ogni tema è un GX9LDR.BIN a sé, della stessa versione di LUXIX della release normale. Pellicole, ricette, comandi e ogni controllo di sicurezza sono identici; cambiano solo i colori e qualche decorazione.",
-      "th-w2t":"Si installa allo stesso modo", "th-w2p-r2":"Copia il GX9LDR.BIN del tema nella radice della scheda al posto di quello normale - circa un minuto, nessuna scrittura del firmware. Poi fai un avvio a freddo: togli la batteria, attendi 1 minuto, reinseriscila e accendi. Sulla tua GX9 deve esserci già NOVAX9 0.3.x. Per tornare indietro, ricopia il GX9LDR.BIN normale e fai di nuovo un avvio a freddo.",
+      "th-w2t":"Si installa allo stesso modo", "th-w2p-r2":"Copia il GX9LDR.BIN del tema nella radice della scheda al posto di quello normale - circa un minuto, nessuna scrittura del firmware. Poi fai un avvio a freddo: togli la batteria, attendi 1 minuto, reinseriscila e accendi. Sulla tua GX9 deve esserci già la LUXIX 0.3.2 gratuita. Per tornare indietro, ricopia il GX9LDR.BIN normale e fai di nuovo un avvio a freddo.",
       "th-w3t":"La LUXIX normale resta gratuita",
       "th-w3p":"I temi sono facoltativi. La LUXIX normale è gratuita e lo resterà sempre - <a href='../get-started.html'>scaricala qui</a>.",
       "th-pick":"Scegli un tema",
@@ -480,8 +465,6 @@
       "th-alt-sbd":"Schermata HOME con il tema Strawberry Dark",
       "th-alt-sbl":"Schermata HOME con il tema Strawberry Light",
       "th-mf-p":"Schermate color prugna intenso, testo bianco riso, un focus verde matcha e un grande monte Fuji con i piedi immersi in un mare di onde seigaiha che sfuma. Per LUXIX 0.3.2.",
-      "th-soon":"5 € - presto disponibile",
-      "th-buy-soon":"Acquista - 5 € (in arrivo)",
       "th-alt-mf":"Schermata HOME con il tema Matcha Fuji",
       "th-mf-n":"Matcha Fuji"
     },
@@ -506,7 +489,7 @@
       "th-lead":"Тема меняет только внешний вид LUXIX на вашей GX9 - и ничего больше. Каждая купленная вами тема - это небольшой вклад в поддержку и развитие LUXIX; темы делаются не ради прибыли. Купите тему один раз - и все её новые версии вы получите бесплатно.",
       "th-w1t":"Та же LUXIX, новые цвета",
       "th-w1p":"Каждая тема - это отдельный GX9LDR.BIN той же версии LUXIX, что и обычный выпуск. Плёнки, рецепты, управление и все проверки безопасности те же самые; меняются только цвета и немного декора.",
-      "th-w2t":"Устанавливается так же", "th-w2p-r2":"Скопируйте GX9LDR.BIN темы в корень карты вместо обычного - около минуты, без перепрошивки. Затем выполните холодный старт: выньте аккумулятор, подождите 1 минуту, вставьте его обратно и включите камеру. На вашей GX9 уже должна стоять NOVAX9 0.3.x. Чтобы вернуться, скопируйте обратно обычный GX9LDR.BIN и снова выполните холодный старт.",
+      "th-w2t":"Устанавливается так же", "th-w2p-r2":"Скопируйте GX9LDR.BIN темы в корень карты вместо обычного - около минуты, без перепрошивки. Затем выполните холодный старт: выньте аккумулятор, подождите 1 минуту, вставьте его обратно и включите камеру. На вашей GX9 уже должна стоять бесплатная LUXIX 0.3.2. Чтобы вернуться, скопируйте обратно обычный GX9LDR.BIN и снова выполните холодный старт.",
       "th-w3t":"Обычная LUXIX остаётся бесплатной",
       "th-w3p":"Темы необязательны. Обычная версия LUXIX бесплатна и всегда такой останется - <a href='../get-started.html'>скачать здесь</a>.",
       "th-pick":"Выберите тему",
@@ -526,8 +509,6 @@
       "th-alt-sbd":"Экран HOME в теме Strawberry Dark",
       "th-alt-sbl":"Экран HOME в теме Strawberry Light",
       "th-mf-p":"Тёмно-сливовые экраны, рисово-белый текст, фокус цвета матча и большая гора Фудзи, подножие которой уходит в постепенно исчезающее море волн сэйгайха. Для LUXIX 0.3.2.",
-      "th-soon":"5 € - скоро в продаже",
-      "th-buy-soon":"Купить - 5 € (скоро)",
       "th-alt-mf":"Экран HOME в теме Matcha Fuji",
       "th-mf-n":"Matcha Fuji"
     },
@@ -552,7 +533,7 @@
       "th-lead":"Тема змінює лише вигляд LUXIX на вашій GX9 - і нічого більше. Кожна куплена вами тема - це невеликий внесок у підтримку й розвиток LUXIX; теми створюються не заради прибутку. Купіть тему один раз - і всі її нові версії ви отримаєте безкоштовно.",
       "th-w1t":"Та сама LUXIX, нові кольори",
       "th-w1p":"Кожна тема - це окремий GX9LDR.BIN тієї ж версії LUXIX, що й звичайний випуск. Плівки, рецепти, керування й усі перевірки безпеки ті самі; змінюються лише кольори й трохи декору.",
-      "th-w2t":"Встановлюється так само", "th-w2p-r2":"Скопіюйте GX9LDR.BIN теми в корінь карти замість звичайного - близько хвилини, без перепрошивки. Потім зробіть холодний старт: вийміть акумулятор, зачекайте 1 хвилину, вставте його назад і ввімкніть камеру. На вашій GX9 уже має бути NOVAX9 0.3.x. Щоб повернутися, скопіюйте назад звичайний GX9LDR.BIN і знову зробіть холодний старт.",
+      "th-w2t":"Встановлюється так само", "th-w2p-r2":"Скопіюйте GX9LDR.BIN теми в корінь карти замість звичайного - близько хвилини, без перепрошивки. Потім зробіть холодний старт: вийміть акумулятор, зачекайте 1 хвилину, вставте його назад і ввімкніть камеру. На вашій GX9 уже має бути безкоштовна LUXIX 0.3.2. Щоб повернутися, скопіюйте назад звичайний GX9LDR.BIN і знову зробіть холодний старт.",
       "th-w3t":"Звичайна LUXIX залишається безкоштовною",
       "th-w3p":"Теми необов’язкові. Звичайна версія LUXIX безкоштовна й завжди такою буде - <a href='../get-started.html'>завантажити тут</a>.",
       "th-pick":"Оберіть тему",
@@ -572,8 +553,6 @@
       "th-alt-sbd":"Екран HOME у темі Strawberry Dark",
       "th-alt-sbl":"Екран HOME у темі Strawberry Light",
       "th-mf-p":"Темно-сливові екрани, рисово-білий текст, фокус кольору матча й велика гора Фудзі, підніжжя якої занурюється в море хвиль сейгайха, що поступово зникає. Для LUXIX 0.3.2.",
-      "th-soon":"5 € - незабаром у продажу",
-      "th-buy-soon":"Купити - 5 € (незабаром)",
       "th-alt-mf":"Екран HOME у темі Matcha Fuji",
       "th-mf-n":"Matcha Fuji"
     },
@@ -598,7 +577,7 @@
       "th-lead":"テーマが変えるのは、GX9に表示されるLUXIXの見た目だけです。テーマのご購入は、LUXIXの維持と開発へのささやかな支援になります。テーマは利益のためのものではありません。一度ご購入いただければ、そのテーマの新しいバージョンはすべて追加料金なしでお使いいただけます。",
       "th-w1t":"同じLUXIX、新しい色",
       "th-w1p":"各テーマは、通常版と同じバージョンのLUXIXから作られた専用のGX9LDR.BINです。フィルム、レシピ、操作、すべての安全チェックは同じで、変わるのは色とわずかな装飾だけです。",
-      "th-w2t":"インストール方法も同じ", "th-w2p-r2":"テーマのGX9LDR.BINを、通常版の代わりにカードのルートにコピーしてください。1分ほどで終わり、ファームウェアの書き込みは不要です。次にコールドブートします。バッテリーを抜いて1分待ち、入れ直してから電源を入れてください。GX9にNOVAX9 0.3.xがインストール済みである必要があります。元に戻すには、通常版のGX9LDR.BINをコピーし直して、もう一度コールドブートしてください。",
+      "th-w2t":"インストール方法も同じ", "th-w2p-r2":"テーマのGX9LDR.BINを、通常版の代わりにカードのルートにコピーしてください。1分ほどで終わり、ファームウェアの書き込みは不要です。次にコールドブートします。バッテリーを抜いて1分待ち、入れ直してから電源を入れてください。GX9に無料のLUXIX 0.3.2がインストール済みである必要があります。元に戻すには、通常版のGX9LDR.BINをコピーし直して、もう一度コールドブートしてください。",
       "th-w3t":"通常版のLUXIXは無料のまま",
       "th-w3p":"テーマは任意です。通常版のLUXIXは無料で、これからもずっと変わりません。<a href='../get-started.html'>こちらから入手</a>できます。",
       "th-pick":"テーマを選ぶ",
@@ -618,8 +597,6 @@
       "th-alt-sbd":"Strawberry DarkテーマのHOME画面",
       "th-alt-sbl":"Strawberry LightテーマのHOME画面",
       "th-mf-p":"深いプラム色の画面、米のように白い文字、抹茶グリーンのフォーカス、そしてしだいに薄れていく青海波の海にふもとをひたした大きな富士山。LUXIX 0.3.2用です。",
-      "th-soon":"5ユーロ - 近日発売",
-      "th-buy-soon":"購入 - 5ユーロ（近日発売）",
       "th-alt-mf":"Matcha FujiテーマのHOME画面",
       "th-mf-n":"Matcha Fuji"
     },
@@ -644,7 +621,7 @@
       "th-lead":"主题只改变 LUXIX 在您的 GX9 上的外观，其他一概不变。您购买的每个主题，都是对 LUXIX 维护与开发的一份小小支持；主题并不以盈利为目的。主题只需购买一次，此后该主题的每个新版本都无需再付费。",
       "th-w1t":"还是 LUXIX，换上新颜色",
       "th-w1p":"每个主题都是独立的 GX9LDR.BIN，LUXIX 版本与普通版相同。胶卷、配方、操作和每一项安全检查完全一致；只有颜色和少许装饰不同。",
-      "th-w2t":"安装方式不变", "th-w2p-r2":"请将主题的 GX9LDR.BIN 复制到卡的根目录，替换普通版的文件。大约一分钟，无需刷写固件。然后冷启动：取出电池，等待 1 分钟，装回后开机。您的 GX9 上必须已装有 NOVAX9 0.3.x。如需换回，请把普通版 GX9LDR.BIN 复制回去，然后再次冷启动。",
+      "th-w2t":"安装方式不变", "th-w2p-r2":"请将主题的 GX9LDR.BIN 复制到卡的根目录，替换普通版的文件。大约一分钟，无需刷写固件。然后冷启动：取出电池，等待 1 分钟，装回后开机。您的 GX9 上必须已装有免费的 LUXIX 0.3.2。如需换回，请把普通版 GX9LDR.BIN 复制回去，然后再次冷启动。",
       "th-w3t":"普通版 LUXIX 依然免费",
       "th-w3p":"主题是可选的。普通版 LUXIX 一直免费，以后也是如此：<a href='../get-started.html'>在这里获取</a>。",
       "th-pick":"选择主题",
@@ -664,8 +641,6 @@
       "th-alt-sbd":"Strawberry Dark 主题的 HOME 界面",
       "th-alt-sbl":"Strawberry Light 主题的 HOME 界面",
       "th-mf-p":"深梅子色的界面、米白色文字、抹茶绿焦点，以及一座山脚没入渐渐淡去的青海波海浪中的巨大富士山。适用于 LUXIX 0.3.2。",
-      "th-soon":"5 欧元 - 即将推出",
-      "th-buy-soon":"购买 - 5 欧元（即将推出）",
       "th-alt-mf":"Matcha Fuji 主题的 HOME 界面",
       "th-mf-n":"Matcha Fuji"
     }

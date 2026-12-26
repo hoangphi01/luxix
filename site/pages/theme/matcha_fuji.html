@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <!--
-  Theme page (2026-12-26, LUXIX 0.3.2 draft): in PAGES, every language; linked from pages/theme.html. noindex until the
-  owner opens sales (pages/README.md rule 6): no Stripe link exists yet, so Buy is the disabled "(soon)" state the other
-  theme pages used before their links (8ae5eee). One level deeper than pages/: every path back to the site root is ../../,
-  pages/ is ../. Screens: assets/img/themes/matcha/ (HOME, FILMS, the LUTS tab, ABOUT from the final 0.3.2 theme build,
-  2026-12-26). Model: pages/theme/matcha_fuji.html.
+  Theme page (2026-12-26, LUXIX 0.3.2): in PAGES, every language; linked from pages/theme.html. One level deeper than
+  pages/: every path back to the site root is ../../, pages/ is ../. Screens: assets/img/themes/matcha/ (HOME, FILMS,
+  the LUTS tab, ABOUT from the final 0.3.2 theme build, 2026-12-26). Model: pages/theme/matcha_fuji.html.
 -->
 <html lang="en" data-theme="dark" class="theme-matcha">
 <head>
@@ -27,7 +25,7 @@
 <link rel="canonical" href="https://hoangphi01.github.io/luxix/pages/theme/matcha_fuji.html" />
 <meta name="theme-color" content="#230a0e" />
 <meta name="author" content="hoangphi01" />
-<meta name="robots" content="noindex, follow" />
+<meta name="robots" content="index, follow" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="LUXIX" />
 <meta property="og:title" content="Matcha Fuji theme - LUXIX for the LUMIX GX9" />
@@ -53,7 +51,7 @@
      disabled until the theme's Stripe link exists. */
   .button.primary[aria-disabled="true"]{cursor:default;box-shadow:inset 0 1px 0 rgb(255 255 255 / .25)}
   /* Matcha Fuji page skin (as the other theme pages: "each theme page in its own theme"): the site variables re-pointed
-     to the camera theme (nova_theme_matcha.h: plum ground and cards, rice-white text, matcha-green focus), a rice-white
+     to the camera theme (plum ground and cards, rice-white text, matcha-green focus), a rice-white
      line on the header and footer, a large Mount Fuji behind the content and a sea of seigaiha waves over its foot that
      fades upward (static: no motion). */
   html.theme-matcha{--bg:#230a0e;--surface:#301317;--surface-2:#3e171d;--ink:#f7e9d7;--ink-2:#d4c0b3;--muted:#b8a096;
@@ -97,10 +95,8 @@
         <div class="kicker"><i data-lucide="sparkles"></i><span data-i="tp-kicker">Matcha Fuji theme</span></div>
         <h1 style="font-size:clamp(34px,5vw,52px)" data-i="tp-title">LUXIX at the foot of Mount Fuji</h1>
         <p class="lead" data-i="tp-lead">A plum and matcha skin for LUXIX 0.3.2: deep plum screens, rice-white text and a large Mount Fuji with its foot in a fading sea of seigaiha waves. A matcha-green focus marks where you are, so every screen works as before.</p>
-        <!-- No Stripe link yet: when it goes on sale, give the Buy its Stripe link as its href (target="_blank" rel="noopener"), drop
-             aria-disabled and the "(soon)" label (key tp-buy), flip robots to index, as dark_night.html. -->
-        <div class="cta" style="margin-top:22px"><a class="button primary" style="--accent:#95CA41;--brand:#95CA41;--brand-ink:#1F090D" aria-disabled="true"><i data-lucide="gift"></i><span data-i="tp-buy">Buy - €5 (soon)</span></a><a class="button ghost" href="../theme.html"><i data-lucide="layout-grid"></i><span data-i="tp-all">All themes</span></a></div>
-        <p class="small" style="margin-top:10px;color:var(--muted)" data-i="tp-req">For LUXIX 0.3.2 on the LUMIX GX9. €5, release date to come. Buy it once and every new version of this theme is yours, free - a small way to help LUXIX along.</p>
+        <div class="cta" style="margin-top:22px"><a class="button primary" style="--accent:#95CA41;--brand:#95CA41;--brand-ink:#1F090D" href="https://buy.stripe.com/14A7sL7Ja7MhbuT5rses005" target="_blank" rel="noopener"><i data-lucide="gift"></i><span data-i="tp-buy">Buy - €5</span></a><a class="button ghost" href="../theme.html"><i data-lucide="layout-grid"></i><span data-i="tp-all">All themes</span></a></div>
+        <p class="small" style="margin-top:10px;color:var(--muted)" data-i="tp-req">For the LUMIX GX9, with the free LUXIX 0.3.2 installed first. €5; the download link appears right after payment. Buy it once and every new version of this theme is yours, free - a small way to help LUXIX along.</p>
         <div class="prose" style="margin-top:0"><p class="small" style="font-size:13px;margin-top:6px;color:var(--muted)" data-i="tp-free">The regular LUXIX is free and always will be - <a href="../../get-started.html">get it here</a>.</p></div>
       </div>
     </section>
@@ -220,8 +216,8 @@
       "tp-lead":"A plum and matcha skin for LUXIX 0.3.2: deep plum screens, rice-white text and a large Mount Fuji with its foot in a fading sea of seigaiha waves. A matcha-green focus marks where you are, so every screen works as before.",
       "tp-colours":"Deep plum surfaces with rice-white text, warm and easy to read. Matcha green marks the focus.",
       "tp-deco":"A large Mount Fuji behind the menus, its foot in a sea of seigaiha waves that fades away, and a small Fuji after the version on HOME.",
-      "tp-buy":"Buy - €5 (soon)",
-      "tp-req":"For LUXIX 0.3.2 on the LUMIX GX9. €5, release date to come. Buy it once and every new version of this theme is yours, free - a small way to help LUXIX along.",
+      "tp-buy":"Buy - €5",
+      "tp-req":"For the LUMIX GX9, with the free LUXIX 0.3.2 installed first. €5; the download link appears right after payment. Buy it once and every new version of this theme is yours, free - a small way to help LUXIX along.",
       "tp-free":"The regular LUXIX is free and always will be - <a href='../../get-started.html'>get it here</a>.",
       "tp-all":"All themes",
       "tp-colours-h":"Colours",
@@ -256,8 +252,8 @@
       "tp-lead":"Một lớp áo mận và matcha cho LUXIX 0.3.2: màn hình màu mận sẫm, chữ trắng gạo và một núi Phú Sĩ lớn với chân núi chìm trong biển sóng seigaiha nhạt dần. Focus xanh matcha đánh dấu chỗ bạn đang đứng, nên mọi màn hình dùng y như cũ.",
       "tp-colours":"Nền màu mận sẫm với chữ trắng gạo, ấm áp và dễ đọc. Xanh matcha đánh dấu focus.",
       "tp-deco":"Một núi Phú Sĩ lớn phía sau các menu, chân núi chìm trong biển sóng seigaiha nhạt dần, và một núi Phú Sĩ nhỏ sau số phiên bản ở HOME.",
-      "tp-buy":"Mua - 5 € (sắp có)",
-      "tp-req":"Dành cho LUXIX 0.3.2 trên LUMIX GX9. Giá 5 €, ngày phát hành sẽ báo sau. Mua một lần, bạn nhận mọi phiên bản mới của theme này miễn phí - một cách nhỏ để góp sức cho LUXIX.",
+      "tp-buy":"Mua - 5 €",
+      "tp-req":"Dành cho LUMIX GX9, cần cài bản LUXIX 0.3.2 miễn phí trước. Giá 5 €; link tải hiện ngay sau khi thanh toán. Mua một lần, bạn nhận mọi phiên bản mới của theme này miễn phí - một cách nhỏ để góp sức cho LUXIX.",
       "tp-free":"Bản LUXIX thường luôn miễn phí và sẽ mãi như vậy - <a href='../../get-started.html'>tải tại đây</a>.",
       "tp-all":"Tất cả theme",
       "tp-colours-h":"Màu sắc",
@@ -292,8 +288,8 @@
       "tp-lead":"Ein Design in Pflaume und Matcha für LUXIX 0.3.2: Bildschirme in tiefem Pflaumenton, reisweiße Schrift und ein großer Fuji, dessen Fuß in einem verblassenden Meer aus Seigaiha-Wellen steht. Ein matchagrüner Fokus zeigt, wo Sie sind, also funktioniert jeder Bildschirm wie gewohnt.",
       "tp-colours":"Flächen in tiefem Pflaumenton mit reisweißer Schrift, warm und gut lesbar. Matchagrün markiert den Fokus.",
       "tp-deco":"Ein großer Fuji hinter den Menüs, sein Fuß in einem Meer aus Seigaiha-Wellen, das nach und nach verblasst, und ein kleiner Fuji hinter der Versionsnummer auf HOME.",
-      "tp-buy":"Kaufen - 5 € (bald)",
-      "tp-req":"Für LUXIX 0.3.2 auf der LUMIX GX9. 5 €, Erscheinungstermin folgt. Einmal gekauft, erhalten Sie jede neue Version dieses Themes ohne weitere Kosten - ein kleiner Beitrag, der LUXIX voranbringt.",
+      "tp-buy":"Kaufen - 5 €",
+      "tp-req":"Für die LUMIX GX9 - das kostenlose LUXIX 0.3.2 muss zuerst installiert sein. 5 €; der Download-Link erscheint direkt nach der Zahlung. Einmal gekauft, erhalten Sie jede neue Version dieses Themes ohne weitere Kosten - ein kleiner Beitrag, der LUXIX voranbringt.",
       "tp-free":"Das normale LUXIX ist kostenlos und bleibt es auch - <a href='../../get-started.html'>hier herunterladen</a>.",
       "tp-all":"Alle Themes",
       "tp-colours-h":"Farben",
@@ -328,8 +324,8 @@
       "tp-lead":"Una apariencia en ciruela y matcha para LUXIX 0.3.2: pantallas color ciruela oscuro, texto blanco arroz y un gran monte Fuji con sus faldas en un mar de olas seigaiha que se desvanece. Un foco verde matcha marca dónde está, así que cada pantalla funciona como antes.",
       "tp-colours":"Superficies color ciruela oscuro con texto blanco arroz, cálidas y fáciles de leer. El verde matcha marca el foco.",
       "tp-deco":"Un gran monte Fuji detrás de los menús, con sus faldas en un mar de olas seigaiha que se desvanece, y un pequeño Fuji tras la versión en HOME.",
-      "tp-buy":"Comprar - 5 € (pronto)",
-      "tp-req":"Para LUXIX 0.3.2 en la LUMIX GX9. 5 €, fecha de lanzamiento por anunciar. Cómprelo una vez y cada nueva versión de este tema será suya, gratis - una pequeña forma de ayudar a que LUXIX siga adelante.",
+      "tp-buy":"Comprar - 5 €",
+      "tp-req":"Para la LUMIX GX9, con la LUXIX 0.3.2 gratuita ya instalada. 5 €; el enlace de descarga aparece justo después del pago. Cómprelo una vez y cada nueva versión de este tema será suya, gratis - una pequeña forma de ayudar a que LUXIX siga adelante.",
       "tp-free":"La LUXIX normal es gratuita y siempre lo será - <a href='../../get-started.html'>consígala aquí</a>.",
       "tp-all":"Todos los temas",
       "tp-colours-h":"Colores",
@@ -364,8 +360,8 @@
       "tp-lead":"Un habillage prune et matcha pour LUXIX 0.3.2 : écrans prune foncé, texte blanc riz et un grand mont Fuji dont le pied baigne dans une mer de vagues seigaiha qui s'estompe. Un focus vert matcha indique où vous êtes, donc chaque écran fonctionne comme avant.",
       "tp-colours":"Surfaces prune foncé avec texte blanc riz, chaudes et faciles à lire. Le vert matcha marque le focus.",
       "tp-deco":"Un grand mont Fuji derrière les menus, le pied dans une mer de vagues seigaiha qui s'efface peu à peu, et un petit Fuji après le numéro de version sur HOME.",
-      "tp-buy":"Acheter - 5 € (bientôt)",
-      "tp-req":"Pour LUXIX 0.3.2 sur le LUMIX GX9. 5 €, date de sortie à venir. Achetez-le une fois et chaque nouvelle version de ce thème vous revient sans frais supplémentaires - une petite façon de soutenir LUXIX.",
+      "tp-buy":"Acheter - 5 €",
+      "tp-req":"Pour le LUMIX GX9, avec le LUXIX 0.3.2 gratuit installé au préalable. 5 € ; le lien de téléchargement s'affiche juste après le paiement. Achetez-le une fois et chaque nouvelle version de ce thème vous revient sans frais supplémentaires - une petite façon de soutenir LUXIX.",
       "tp-free":"Le LUXIX normal est gratuit et le restera - <a href='../../get-started.html'>obtenez-le ici</a>.",
       "tp-all":"Tous les thèmes",
       "tp-colours-h":"Couleurs",
@@ -400,8 +396,8 @@
       "tp-lead":"Una veste prugna e matcha per LUXIX 0.3.2: schermate color prugna intenso, testo bianco riso e un grande monte Fuji con i piedi immersi in un mare di onde seigaiha che sfuma. Un focus verde matcha indica dove ti trovi, quindi ogni schermata funziona come prima.",
       "tp-colours":"Superfici color prugna intenso con testo bianco riso, calde e facili da leggere. Il verde matcha indica il focus.",
       "tp-deco":"Un grande monte Fuji dietro i menu, con i piedi in un mare di onde seigaiha che svanisce, e un piccolo Fuji dopo la versione in HOME.",
-      "tp-buy":"Acquista - 5 € (in arrivo)",
-      "tp-req":"Per LUXIX 0.3.2 sulla LUMIX GX9. 5 €, data di uscita da annunciare. Acquistalo una volta e ogni nuova versione di questo tema è tua, gratis - un piccolo modo per aiutare LUXIX ad andare avanti.",
+      "tp-buy":"Acquista - 5 €",
+      "tp-req":"Per la LUMIX GX9, con la LUXIX 0.3.2 gratuita già installata. 5 €; il link per il download compare subito dopo il pagamento. Acquistalo una volta e ogni nuova versione di questo tema è tua, gratis - un piccolo modo per aiutare LUXIX ad andare avanti.",
       "tp-free":"La LUXIX normale è gratuita e lo resterà sempre - <a href='../../get-started.html'>scaricala qui</a>.",
       "tp-all":"Tutti i temi",
       "tp-colours-h":"Colori",
@@ -436,8 +432,8 @@
       "tp-lead":"Оформление в цветах сливы и матча для LUXIX 0.3.2: тёмно-сливовые экраны, рисово-белый текст и большая гора Фудзи, подножие которой уходит в постепенно исчезающее море волн сэйгайха. Фокус цвета матча показывает, где вы находитесь, поэтому каждый экран работает как раньше.",
       "tp-colours":"Тёмно-сливовый фон с рисово-белым текстом - тёплый и легко читаемый. Зелёным цветом матча отмечен фокус.",
       "tp-deco":"Большая гора Фудзи за меню, её подножие - в постепенно исчезающем море волн сэйгайха, и маленькая Фудзи после номера версии на экране HOME.",
-      "tp-buy":"Купить - 5 € (скоро)",
-      "tp-req":"Для LUXIX 0.3.2 на LUMIX GX9. Цена 5 €, дата выхода будет объявлена позже. Купите один раз - и все новые версии этой темы вы получите бесплатно. Это небольшой способ поддержать LUXIX.",
+      "tp-buy":"Купить - 5 €",
+      "tp-req":"Для LUMIX GX9, с заранее установленной бесплатной LUXIX 0.3.2. Цена 5 €; ссылка на скачивание появится сразу после оплаты. Купите один раз - и все новые версии этой темы вы получите бесплатно. Это небольшой способ поддержать LUXIX.",
       "tp-free":"Обычная версия LUXIX бесплатна и всегда такой останется - <a href='../../get-started.html'>скачать здесь</a>.",
       "tp-all":"Все темы",
       "tp-colours-h":"Цвета",
@@ -472,8 +468,8 @@
       "tp-lead":"Оформлення в кольорах сливи й матча для LUXIX 0.3.2: темно-сливові екрани, рисово-білий текст і велика гора Фудзі, підніжжя якої занурюється в море хвиль сейгайха, що поступово зникає. Фокус кольору матча показує, де ви є, тож кожен екран працює як раніше.",
       "tp-colours":"Темно-сливове тло з рисово-білим текстом - тепле й легке для читання. Зеленим кольором матча позначено фокус.",
       "tp-deco":"Велика гора Фудзі за меню, її підніжжя - у морі хвиль сейгайха, що поступово зникає, і маленька Фудзі після номера версії на екрані HOME.",
-      "tp-buy":"Купити - 5 € (незабаром)",
-      "tp-req":"Для LUXIX 0.3.2 на LUMIX GX9. Ціна 5 €, дату виходу буде оголошено пізніше. Купіть один раз - і всі нові версії цієї теми ви отримаєте безкоштовно. Це невеликий спосіб підтримати LUXIX.",
+      "tp-buy":"Купити - 5 €",
+      "tp-req":"Для LUMIX GX9, із заздалегідь встановленою безкоштовною LUXIX 0.3.2. Ціна 5 €; посилання на завантаження з’явиться одразу після оплати. Купіть один раз - і всі нові версії цієї теми ви отримаєте безкоштовно. Це невеликий спосіб підтримати LUXIX.",
       "tp-free":"Звичайна версія LUXIX безкоштовна й завжди такою буде - <a href='../../get-started.html'>завантажити тут</a>.",
       "tp-all":"Усі теми",
       "tp-colours-h":"Кольори",
@@ -508,8 +504,8 @@
       "tp-lead":"LUXIX 0.3.2のプラムと抹茶の着せ替え：深いプラム色の画面、米のように白い文字、そしてしだいに薄れていく青海波の海にふもとをひたした大きな富士山。今いる場所は抹茶グリーンのフォーカスで示されるので、どの画面も使い方は同じです。",
       "tp-colours":"深いプラム色の面に米のように白い文字。温かみがあり、読みやすい配色です。フォーカスは抹茶グリーンで示されます。",
       "tp-deco":"メニューの背後に、しだいに薄れていく青海波の海にふもとをひたした大きな富士山、HOMEのバージョン表示の後ろに小さな富士山。",
-      "tp-buy":"購入 - 5ユーロ（近日発売）",
-      "tp-req":"LUMIX GX9のLUXIX 0.3.2用です。価格は5ユーロで、発売日は後日お知らせします。一度ご購入いただければ、このテーマの新しいバージョンはすべて追加料金なしでお使いいただけます。LUXIXを支える、ささやかな方法です。",
+      "tp-buy":"購入 - 5ユーロ",
+      "tp-req":"LUMIX GX9用です。無料のLUXIX 0.3.2を先にインストールしておく必要があります。価格は5ユーロで、お支払い後すぐにダウンロードリンクが表示されます。一度ご購入いただければ、このテーマの新しいバージョンはすべて追加料金なしでお使いいただけます。LUXIXを支える、ささやかな方法です。",
       "tp-free":"通常版のLUXIXは無料で、これからもずっと変わりません。<a href='../../get-started.html'>こちらから入手</a>できます。",
       "tp-all":"すべてのテーマ",
       "tp-colours-h":"配色",
@@ -544,8 +540,8 @@
       "tp-lead":"LUXIX 0.3.2 的梅子与抹茶外观：深梅子色的界面、米白色文字，以及一座山脚没入渐渐淡去的青海波海浪中的巨大富士山。抹茶绿焦点标示当前位置，所以每个界面的用法都和以前一样。",
       "tp-colours":"深梅子色底色配米白色文字，温暖且易于阅读。抹茶绿用于标示焦点。",
       "tp-deco":"菜单背后是一座巨大的富士山，山脚没入渐渐淡去的青海波海浪中；HOME 上的版本号后面还有一座小小的富士山。",
-      "tp-buy":"购买 - 5 欧元（即将推出）",
-      "tp-req":"适用于 LUMIX GX9 上的 LUXIX 0.3.2。价格 5 欧元，发布日期稍后公布。只需购买一次，此主题的每个新版本都无需再付费；这也是支持 LUXIX 的一种小小方式。",
+      "tp-buy":"购买 - 5 欧元",
+      "tp-req":"适用于 LUMIX GX9，需先安装免费的 LUXIX 0.3.2。价格 5 欧元，付款后立即显示下载链接。只需购买一次，此主题的每个新版本都无需再付费；这也是支持 LUXIX 的一种小小方式。",
       "tp-free":"普通版 LUXIX 一直免费，以后也是如此：<a href='../../get-started.html'>在这里获取</a>。",
       "tp-all":"全部主题",
       "tp-colours-h":"配色",
