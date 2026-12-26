@@ -83,7 +83,7 @@ PAGES = [
     "pages/guide.html", "pages/convert.html", "pages/gallery.html", "pages/safety.html", "pages/limitations.html",
     "pages/contribute.html", "pages/tribute.html", "pages/christmas.html",
     "pages/theme.html", "pages/theme/dark_night.html", "pages/theme/strawberry_dark.html", "pages/theme/strawberry_light.html",
-    "pages/languages.html",   # 0.3.2 draft: noindex until 0.3.2 ships (pages/README rule 6)
+    "pages/theme/matcha_fuji.html", "pages/languages.html",   # 0.3.2 drafts: noindex until 0.3.2 ships (pages/README rule 6)
 ]
 TEMPLATES = ["pages/_template.html", "pages/blog/_post-template.html"]  # footer-synced in site/, never published
 # The end-of-page support box (owner 2026-12-20: "box coffee nen o cuoi moi subpage") lives in the footer template between
@@ -92,7 +92,7 @@ TEMPLATES = ["pages/_template.html", "pages/blog/_post-template.html"]  # footer
 # The theme pages carry none (owner 2026-12-22: a theme you buy is already the contribution, so no coffee box there).
 SUPPORT_OWN = {"index.html", "install.html", "changelog.html", "faq.html",
                "pages/theme.html", "pages/christmas.html", "pages/theme/dark_night.html",
-               "pages/theme/strawberry_dark.html", "pages/theme/strawberry_light.html"}
+               "pages/theme/strawberry_dark.html", "pages/theme/strawberry_light.html", "pages/theme/matcha_fuji.html"}
 
 
 def footer_for(tpl, page):
