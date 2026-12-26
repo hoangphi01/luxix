@@ -2,10 +2,12 @@
 <!--
   Language packs (2026-12-26, LUXIX 0.3.2): in PAGES and SITEMAP_META, every language, indexed; linked from install.html#language,
   get-started.html#downloads and the home page's New in 0.3.2 block (nav: its parent, Install).
-  The zips are assets of the GitHub release v0.3.2.
+  The ja / zh-Hans zips are assets of the GitHub release v0.3.2; a community pack's zip is an asset of its own release
+  (Spanish: lang-es-r1), and its row names the translator under the language (lp-by-<code>).
   One tab per LUXIX version: the .ostab-* tab component of install.html, without the .ostabs wrapper and with data-ver
   (not data-os), so site.js's operating-system memory never hides these panels. Add a version = a button + a panel.
-  The SHA-256 cells (data-sha256 = the zip name) hold the 0.3.2 release's SHA256SUMS values (2026-12-26).
+  The SHA-256 cells (data-sha256 = the zip name) hold the SHA256SUMS values of each pack's release (ja, zh-Hans: v0.3.2,
+  2026-12-26).
 -->
 <html lang="en" data-theme="dark">
 <head>
@@ -24,7 +26,7 @@
   });
 </script>
 <title>Language packs - LUXIX for the LUMIX GX9</title>
-<meta name="description" content="LUXIX language packs for the LUMIX GX9: Japanese and Simplified Chinese, one zip per language and LUXIX version. English and Vietnamese are built in." />
+<meta name="description" content="LUXIX language packs for the LUMIX GX9: Japanese, Simplified Chinese and Spanish, one zip per language and LUXIX version. English and Vietnamese are built in." />
 <link rel="canonical" href="https://hoangphi01.github.io/luxix/pages/languages.html" />
 <meta name="theme-color" content="#1c1712" />
 <meta name="author" content="hoangphi01" />
@@ -32,7 +34,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="LUXIX" />
 <meta property="og:title" content="Language packs - LUXIX for the LUMIX GX9" />
-<meta property="og:description" content="LUXIX language packs for the LUMIX GX9: Japanese and Simplified Chinese, one zip per language and LUXIX version. English and Vietnamese are built in." />
+<meta property="og:description" content="LUXIX language packs for the LUMIX GX9: Japanese, Simplified Chinese and Spanish, one zip per language and LUXIX version. English and Vietnamese are built in." />
 <meta property="og:url" content="https://hoangphi01.github.io/luxix/pages/languages.html" />
 <meta property="og:image" content="https://hoangphi01.github.io/luxix/assets/img/banner-luxix.png" />
 <meta property="og:locale" content="en_US" />
@@ -91,11 +93,12 @@
                     <tr><td><span lang="vi">Tiếng Việt</span><span class="muted small" style="display:block" data-i="lp-n-vi">Vietnamese</span></td><td><code>vi</code></td><td data-i="lp-builtin">Built in</td><td>-</td><td>-</td><td>-</td></tr>
                     <tr><td><span lang="ja">日本語</span><span class="muted small" style="display:block" data-i="lp-n-ja">Japanese</span></td><td><code>ja</code></td><td><code>LANGJA.BIN</code></td><td>0.3.2 r1</td><td><a href="https://github.com/hoangphi01/luxix/releases/download/v0.3.2/LUXIX-0.3.2-lang-ja-r1.zip">LUXIX-0.3.2-lang-ja-r1.zip</a></td><td><code data-sha256="LUXIX-0.3.2-lang-ja-r1.zip">850e335969cd058223d763a00c52547767b9a7271a51df105c9d35aadfae1f1a</code></td></tr>
                     <tr><td><span lang="zh-Hans">简体中文</span><span class="muted small" style="display:block" data-i="lp-n-zh">Simplified Chinese</span></td><td><code>zh-Hans</code></td><td><code>LANGZHS.BIN</code></td><td>0.3.2 r1</td><td><a href="https://github.com/hoangphi01/luxix/releases/download/v0.3.2/LUXIX-0.3.2-lang-zh-Hans-r1.zip">LUXIX-0.3.2-lang-zh-Hans-r1.zip</a></td><td><code data-sha256="LUXIX-0.3.2-lang-zh-Hans-r1.zip">dc2e42711be5749445a6b7723ad5995ee63fd7c7b8f387791b677b545684f5c4</code></td></tr>
+                    <tr><td><span lang="es">Español</span><span class="muted small" style="display:block" data-i="lp-n-es">Spanish</span><span class="muted small" style="display:block" data-i="lp-by-es">Translated by Luis Salas</span></td><td><code>es</code></td><td><code>LANGES.BIN</code></td><td>0.3.2 r1</td><td><a href="https://github.com/hoangphi01/luxix/releases/download/lang-es-r1/LUXIX-0.3.2-lang-es-r1.zip">LUXIX-0.3.2-lang-es-r1.zip</a></td><td><code data-sha256="LUXIX-0.3.2-lang-es-r1.zip">-</code></td></tr>
                   </tbody>
                 </table>
               </div>
               <p class="small muted" style="margin-top:12px" data-i="lp-sha-note">The SHA-256 is the checksum of the zip. Inside each zip, <code>SHA256SUMS</code> lists the checksum of every file.</p>
-              <p data-i="lp-zip">Each zip holds the pack (<code>LUXIX/LANGJA.BIN</code> or <code>LUXIX/LANGZHS.BIN</code>), the font licence <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> and <code>SHA256SUMS</code>.</p>
+              <p data-i="lp-zip">Each zip holds the pack (<code>LUXIX/LANGJA.BIN</code>, <code>LUXIX/LANGZHS.BIN</code> or <code>LUXIX/LANGES.BIN</code>), the font licence <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> and <code>SHA256SUMS</code>.</p>
             </div>
           </div>
         <div class="prose">
@@ -111,6 +114,7 @@ LUXIX\          <b data-i="ft-luxix">LUXIX's own folder</b>
   LUXIXCFG.BIN  <b data-i="ft-cfg">your saved settings</b>
   LANGJA.BIN    <b data-i="ft-ja">the Japanese pack</b>
   LANGZHS.BIN   <b data-i="ft-zh">the Simplified Chinese pack</b>
+  LANGES.BIN    <b data-i="ft-es">the Spanish pack</b>
   OFLNOTO.TXT   <b data-i="ft-ofl">the font licence</b>
 GX9LDR.BIN      <b data-i="ft-runtime">the LUXIX runtime</b>
 NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
@@ -207,7 +211,7 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
     window.I18N = {
       en: {
         "meta-title":"Language packs - LUXIX for the LUMIX GX9",
-        "meta-desc":"LUXIX language packs for the LUMIX GX9: Japanese and Simplified Chinese, one zip per language and LUXIX version. English and Vietnamese are built in.",
+        "meta-desc":"LUXIX language packs for the LUMIX GX9: Japanese, Simplified Chinese and Spanish, one zip per language and LUXIX version. English and Vietnamese are built in.",
         "nav-home":"Home",
         "nav-start":"Get Started",
         "nav-install":"Install",
@@ -235,9 +239,11 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "lp-n-vi":"Vietnamese",
         "lp-n-ja":"Japanese",
         "lp-n-zh":"Simplified Chinese",
+        "lp-n-es":"Spanish",
+        "lp-by-es":"Translated by Luis Salas",
         "lp-builtin":"Built in",
         "lp-sha-note":"The SHA-256 is the checksum of the zip. Inside each zip, <code>SHA256SUMS</code> lists the checksum of every file.",
-        "lp-zip":"Each zip holds the pack (<code>LUXIX/LANGJA.BIN</code> or <code>LUXIX/LANGZHS.BIN</code>), the font licence <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> and <code>SHA256SUMS</code>.",
+        "lp-zip":"Each zip holds the pack (<code>LUXIX/LANGJA.BIN</code>, <code>LUXIX/LANGZHS.BIN</code> or <code>LUXIX/LANGES.BIN</code>), the font licence <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> and <code>SHA256SUMS</code>.",
         "lp-how-h":"Install a pack",
         "lp-how1":"Unzip the file on your computer.",
         "lp-how2-r2":"Copy the files from its <code>LUXIX</code> folder - the LANG file and <code>OFLNOTO.TXT</code> - into the <code>LUXIX</code> folder at the root of the card, next to <code>LUXIXCFG.BIN</code>. No <code>LUXIX</code> folder? Copy the one from the 0.3.2 kit first (it holds <code>LUXIXCFG.BIN</code>). Keep the file names.",
@@ -258,13 +264,14 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "ft-cfg":"your saved settings",
         "ft-ja":"the Japanese pack",
         "ft-zh":"the Simplified Chinese pack",
+        "ft-es":"the Spanish pack",
         "ft-ofl":"the font licence",
         "ft-runtime":"the LUXIX runtime",
         "ft-pack":"the film + LUT pack"
       },
       vi: {
         "meta-title":"Gói ngôn ngữ - LUXIX cho LUMIX GX9",
-        "meta-desc":"Gói ngôn ngữ LUXIX cho LUMIX GX9: tiếng Nhật và tiếng Trung giản thể, mỗi ngôn ngữ và mỗi phiên bản LUXIX một file zip. Tiếng Anh và tiếng Việt có sẵn.",
+        "meta-desc":"Gói ngôn ngữ LUXIX cho LUMIX GX9: tiếng Nhật, tiếng Trung giản thể và tiếng Tây Ban Nha, mỗi ngôn ngữ và phiên bản một file zip. Tiếng Anh và tiếng Việt có sẵn.",
         "nav-home":"Trang chủ",
         "nav-start":"Bắt đầu",
         "nav-install":"Cài đặt",
@@ -292,9 +299,11 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "lp-n-vi":"",
         "lp-n-ja":"tiếng Nhật",
         "lp-n-zh":"tiếng Trung giản thể",
+        "lp-n-es":"tiếng Tây Ban Nha",
+        "lp-by-es":"Người dịch: Luis Salas",
         "lp-builtin":"Có sẵn",
         "lp-sha-note":"SHA-256 là checksum của file zip. Bên trong mỗi file zip, <code>SHA256SUMS</code> liệt kê checksum của từng file.",
-        "lp-zip":"Mỗi file zip gồm gói ngôn ngữ (<code>LUXIX/LANGJA.BIN</code> hoặc <code>LUXIX/LANGZHS.BIN</code>), giấy phép phông chữ <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> và <code>SHA256SUMS</code>.",
+        "lp-zip":"Mỗi file zip gồm gói ngôn ngữ (<code>LUXIX/LANGJA.BIN</code>, <code>LUXIX/LANGZHS.BIN</code> hoặc <code>LUXIX/LANGES.BIN</code>), giấy phép phông chữ <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> và <code>SHA256SUMS</code>.",
         "lp-how-h":"Cài gói ngôn ngữ",
         "lp-how1":"Giải nén file trên máy tính.",
         "lp-how2-r2":"Chép các file trong thư mục <code>LUXIX</code> vừa giải nén - file LANG và <code>OFLNOTO.TXT</code> - vào thư mục <code>LUXIX</code> ở gốc thẻ, cạnh <code>LUXIXCFG.BIN</code>. Chưa có thư mục <code>LUXIX</code>? Hãy chép thư mục đó từ bộ cài 0.3.2 vào trước (nó chứa <code>LUXIXCFG.BIN</code>). Giữ nguyên tên file.",
@@ -315,13 +324,14 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "ft-cfg":"cài đặt đã lưu của bạn",
         "ft-ja":"gói tiếng Nhật",
         "ft-zh":"gói tiếng Trung giản thể",
+        "ft-es":"gói tiếng Tây Ban Nha",
         "ft-ofl":"giấy phép phông chữ",
         "ft-runtime":"runtime LUXIX",
         "ft-pack":"gói phim + LUT"
       },
       de: {
         "meta-title":"Sprachpakete - LUXIX für die LUMIX GX9",
-        "meta-desc":"LUXIX-Sprachpakete für die LUMIX GX9: Japanisch und vereinfachtes Chinesisch, als ZIP je Sprache und LUXIX-Version. Englisch und Vietnamesisch sind integriert.",
+        "meta-desc":"LUXIX-Sprachpakete für die LUMIX GX9: Japanisch, vereinfachtes Chinesisch, Spanisch; ein ZIP je Sprache und Version. Englisch und Vietnamesisch sind integriert.",
         "nav-home":"Start",
         "nav-start":"Erste Schritte",
         "nav-install":"Installation",
@@ -349,9 +359,11 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "lp-n-vi":"Vietnamesisch",
         "lp-n-ja":"Japanisch",
         "lp-n-zh":"Vereinfachtes Chinesisch",
+        "lp-n-es":"Spanisch",
+        "lp-by-es":"Übersetzung: Luis Salas",
         "lp-builtin":"Integriert",
         "lp-sha-note":"Der SHA-256-Wert ist die Prüfsumme der ZIP-Datei. In jeder ZIP-Datei listet <code>SHA256SUMS</code> die Prüfsumme jeder Datei auf.",
-        "lp-zip":"Jede ZIP-Datei enthält das Paket (<code>LUXIX/LANGJA.BIN</code> oder <code>LUXIX/LANGZHS.BIN</code>), die Schriftlizenz <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> und <code>SHA256SUMS</code>.",
+        "lp-zip":"Jede ZIP-Datei enthält das Paket (<code>LUXIX/LANGJA.BIN</code>, <code>LUXIX/LANGZHS.BIN</code> oder <code>LUXIX/LANGES.BIN</code>), die Schriftlizenz <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> und <code>SHA256SUMS</code>.",
         "lp-how-h":"Ein Paket installieren",
         "lp-how1":"Entpacken Sie die ZIP-Datei auf Ihrem Computer.",
         "lp-how2-r2":"Kopieren Sie die Dateien aus dem darin enthaltenen Ordner <code>LUXIX</code> - die LANG-Datei und <code>OFLNOTO.TXT</code> - in den Ordner <code>LUXIX</code> im Stammverzeichnis der Karte, neben <code>LUXIXCFG.BIN</code>. Kein Ordner <code>LUXIX</code>? Kopieren Sie zuerst den aus dem Kit von 0.3.2 (er enthält <code>LUXIXCFG.BIN</code>). Lassen Sie die Dateinamen unverändert.",
@@ -372,13 +384,14 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "ft-cfg":"Ihre gespeicherten Einstellungen",
         "ft-ja":"das Paket für Japanisch",
         "ft-zh":"das Paket für vereinfachtes Chinesisch",
+        "ft-es":"das Paket für Spanisch",
         "ft-ofl":"die Schriftlizenz",
         "ft-runtime":"die LUXIX-Laufzeit",
         "ft-pack":"das Film-LUT-Paket"
       },
       zh: {
         "meta-title":"语言包 - 适用于 LUMIX GX9 的 LUXIX",
-        "meta-desc":"适用于 LUMIX GX9 的 LUXIX 语言包：日语和简体中文，每种语言、每个 LUXIX 版本各一个 zip 文件。英语和越南语为内置语言。",
+        "meta-desc":"适用于 LUMIX GX9 的 LUXIX 语言包：日语、简体中文和西班牙语，每种语言、每个 LUXIX 版本各一个 zip 文件。英语和越南语为内置语言。",
         "nav-home":"首页",
         "nav-start":"快速上手",
         "nav-install":"安装",
@@ -406,9 +419,11 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "lp-n-vi":"越南语",
         "lp-n-ja":"日语",
         "lp-n-zh":"",
+        "lp-n-es":"西班牙语",
+        "lp-by-es":"译者：Luis Salas",
         "lp-builtin":"内置",
         "lp-sha-note":"SHA-256 是 zip 文件的校验和。每个 zip 中的 <code>SHA256SUMS</code> 列出了其中每个文件的校验和。",
-        "lp-zip":"每个 zip 中包含语言包（<code>LUXIX/LANGJA.BIN</code> 或 <code>LUXIX/LANGZHS.BIN</code>）、字体许可证 <code>LUXIX/OFLNOTO.TXT</code>、<code>README.txt</code> 和 <code>SHA256SUMS</code>。",
+        "lp-zip":"每个 zip 中包含语言包（<code>LUXIX/LANGJA.BIN</code>、<code>LUXIX/LANGZHS.BIN</code> 或 <code>LUXIX/LANGES.BIN</code>）、字体许可证 <code>LUXIX/OFLNOTO.TXT</code>、<code>README.txt</code> 和 <code>SHA256SUMS</code>。",
         "lp-how-h":"安装语言包",
         "lp-how1":"请在电脑上解压该文件。",
         "lp-how2-r2":"请将解压出的 <code>LUXIX</code> 文件夹中的文件（LANG 文件和 <code>OFLNOTO.TXT</code>）复制到卡的根目录下的 <code>LUXIX</code> 文件夹中，与 <code>LUXIXCFG.BIN</code> 放在一起。没有 <code>LUXIX</code> 文件夹？请先从 0.3.2 安装包中复制该文件夹（其中有 <code>LUXIXCFG.BIN</code>）。请保持文件名不变。",
@@ -429,13 +444,14 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "ft-cfg":"您保存的设置",
         "ft-ja":"日语语言包",
         "ft-zh":"简体中文语言包",
+        "ft-es":"西班牙语语言包",
         "ft-ofl":"字体许可证",
         "ft-runtime":"LUXIX 运行程序",
         "ft-pack":"胶卷 + LUT 包"
       },
       ja: {
         "meta-title":"言語パック - LUMIX GX9用LUXIX",
-        "meta-desc":"LUMIX GX9用LUXIXの言語パック：日本語と簡体字中国語。zipファイルは言語とLUXIXのバージョンごとに1つです。英語とベトナム語は内蔵されています。",
+        "meta-desc":"LUMIX GX9用LUXIXの言語パック：日本語、簡体字中国語、スペイン語。zipファイルは言語とLUXIXのバージョンごとに1つです。英語とベトナム語は内蔵されています。",
         "nav-home":"ホーム",
         "nav-start":"はじめに",
         "nav-install":"インストール",
@@ -463,9 +479,11 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "lp-n-vi":"ベトナム語",
         "lp-n-ja":"",
         "lp-n-zh":"簡体字中国語",
+        "lp-n-es":"スペイン語",
+        "lp-by-es":"翻訳：Luis Salas",
         "lp-builtin":"内蔵",
         "lp-sha-note":"SHA-256はzipファイルのチェックサムです。各zipの中の<code>SHA256SUMS</code>には、すべてのファイルのチェックサムが記載されています。",
-        "lp-zip":"各zipには、言語パック（<code>LUXIX/LANGJA.BIN</code>または<code>LUXIX/LANGZHS.BIN</code>）、フォントのライセンス<code>LUXIX/OFLNOTO.TXT</code>、<code>README.txt</code>、<code>SHA256SUMS</code>が入っています。",
+        "lp-zip":"各zipには、言語パック（<code>LUXIX/LANGJA.BIN</code>、<code>LUXIX/LANGZHS.BIN</code>または<code>LUXIX/LANGES.BIN</code>）、フォントのライセンス<code>LUXIX/OFLNOTO.TXT</code>、<code>README.txt</code>、<code>SHA256SUMS</code>が入っています。",
         "lp-how-h":"言語パックのインストール",
         "lp-how1":"パソコンでzipファイルを解凍してください。",
         "lp-how2-r2":"解凍してできた<code>LUXIX</code>フォルダー内のファイル（LANGファイルと<code>OFLNOTO.TXT</code>）を、カードのルートにある<code>LUXIX</code>フォルダーに、<code>LUXIXCFG.BIN</code>と並べてコピーしてください。<code>LUXIX</code>フォルダーがない場合は、先に0.3.2のキットに入っているものをコピーしてください（<code>LUXIXCFG.BIN</code>が入っています）。ファイル名は変更しないでください。",
@@ -486,13 +504,14 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "ft-cfg":"保存された設定",
         "ft-ja":"日本語パック",
         "ft-zh":"簡体字中国語パック",
+        "ft-es":"スペイン語パック",
         "ft-ofl":"フォントのライセンス",
         "ft-runtime":"LUXIXランタイム",
         "ft-pack":"フィルム＋LUTパック"
       },
       fr: {
         "meta-title":"Packs de langue - LUXIX pour le LUMIX GX9",
-        "meta-desc":"Packs de langue LUXIX pour le LUMIX GX9 : japonais et chinois simplifié, un ZIP par langue et par version de LUXIX. L'anglais et le vietnamien sont intégrés.",
+        "meta-desc":"Packs de langue LUXIX pour le LUMIX GX9 : japonais, chinois simplifié et espagnol, un ZIP par langue et par version. L'anglais et le vietnamien sont intégrés.",
         "nav-home":"Accueil",
         "nav-start":"Premiers pas",
         "nav-install":"Installation",
@@ -520,9 +539,11 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "lp-n-vi":"vietnamien",
         "lp-n-ja":"japonais",
         "lp-n-zh":"chinois simplifié",
+        "lp-n-es":"espagnol",
+        "lp-by-es":"Traduction : Luis Salas",
         "lp-builtin":"Intégré",
         "lp-sha-note":"La valeur SHA-256 est la somme de contrôle de l'archive ZIP. Dans chaque archive, <code>SHA256SUMS</code> donne la somme de contrôle de chaque fichier.",
-        "lp-zip":"Chaque archive ZIP contient le pack (<code>LUXIX/LANGJA.BIN</code> ou <code>LUXIX/LANGZHS.BIN</code>), la licence de la police <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> et <code>SHA256SUMS</code>.",
+        "lp-zip":"Chaque archive ZIP contient le pack (<code>LUXIX/LANGJA.BIN</code>, <code>LUXIX/LANGZHS.BIN</code> ou <code>LUXIX/LANGES.BIN</code>), la licence de la police <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> et <code>SHA256SUMS</code>.",
         "lp-how-h":"Installer un pack",
         "lp-how1":"Décompressez l'archive sur votre ordinateur.",
         "lp-how2-r2":"Copiez les fichiers du dossier <code>LUXIX</code> qu'elle contient - le fichier LANG et <code>OFLNOTO.TXT</code> - dans le dossier <code>LUXIX</code> à la racine de la carte, à côté de <code>LUXIXCFG.BIN</code>. Pas de dossier <code>LUXIX</code> ? Copiez d'abord celui du kit de la 0.3.2 (il contient <code>LUXIXCFG.BIN</code>). Gardez les noms de fichiers tels quels.",
@@ -543,13 +564,14 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "ft-cfg":"vos réglages enregistrés",
         "ft-ja":"le pack japonais",
         "ft-zh":"le pack chinois simplifié",
+        "ft-es":"le pack espagnol",
         "ft-ofl":"la licence de la police",
         "ft-runtime":"le runtime LUXIX",
         "ft-pack":"le pack de pellicules et de LUT"
       },
       it: {
         "meta-title":"Pacchetti lingua - LUXIX per la LUMIX GX9",
-        "meta-desc":"Pacchetti lingua LUXIX per la LUMIX GX9: giapponese e cinese semplificato, uno ZIP per lingua e versione di LUXIX. L'inglese e il vietnamita sono integrati.",
+        "meta-desc":"Pacchetti lingua LUXIX per la LUMIX GX9: giapponese, cinese semplificato e spagnolo, uno ZIP per lingua e versione. L'inglese e il vietnamita sono integrati.",
         "nav-home":"Home",
         "nav-start":"Per iniziare",
         "nav-install":"Installazione",
@@ -577,9 +599,11 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "lp-n-vi":"vietnamita",
         "lp-n-ja":"giapponese",
         "lp-n-zh":"cinese semplificato",
+        "lp-n-es":"spagnolo",
+        "lp-by-es":"Traduzione: Luis Salas",
         "lp-builtin":"Integrato",
         "lp-sha-note":"Il valore SHA-256 è il checksum dell'archivio ZIP. In ogni archivio, <code>SHA256SUMS</code> elenca il checksum di ogni file.",
-        "lp-zip":"Ogni archivio ZIP contiene il pacchetto (<code>LUXIX/LANGJA.BIN</code> o <code>LUXIX/LANGZHS.BIN</code>), la licenza del font <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> e <code>SHA256SUMS</code>.",
+        "lp-zip":"Ogni archivio ZIP contiene il pacchetto (<code>LUXIX/LANGJA.BIN</code>, <code>LUXIX/LANGZHS.BIN</code> o <code>LUXIX/LANGES.BIN</code>), la licenza del font <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> e <code>SHA256SUMS</code>.",
         "lp-how-h":"Installare un pacchetto",
         "lp-how1":"Estrai l'archivio sul tuo computer.",
         "lp-how2-r2":"Copia i file della sua cartella <code>LUXIX</code> - il file LANG e <code>OFLNOTO.TXT</code> - nella cartella <code>LUXIX</code> che si trova nella cartella principale della scheda, accanto a <code>LUXIXCFG.BIN</code>. Nessuna cartella <code>LUXIX</code>? Copia prima quella del kit della 0.3.2 (contiene <code>LUXIXCFG.BIN</code>). Lascia i nomi dei file come sono.",
@@ -600,13 +624,14 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "ft-cfg":"le tue impostazioni salvate",
         "ft-ja":"il pacchetto giapponese",
         "ft-zh":"il pacchetto cinese semplificato",
+        "ft-es":"il pacchetto spagnolo",
         "ft-ofl":"la licenza del font",
         "ft-runtime":"il runtime LUXIX",
         "ft-pack":"il pacchetto pellicole + LUT"
       },
       ru: {
         "meta-title":"Языковые пакеты - LUXIX для LUMIX GX9",
-        "meta-desc":"Языковые пакеты LUXIX для LUMIX GX9: японский и упрощённый китайский, по одному zip-архиву на язык и версию LUXIX. Английский и вьетнамский встроены.",
+        "meta-desc":"Языковые пакеты LUXIX для LUMIX GX9: японский, упрощённый китайский и испанский, по одному zip-архиву на язык и версию LUXIX. Английский и вьетнамский встроены.",
         "nav-home":"Главная",
         "nav-start":"Начало работы",
         "nav-install":"Установка",
@@ -634,9 +659,11 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "lp-n-vi":"вьетнамский",
         "lp-n-ja":"японский",
         "lp-n-zh":"упрощённый китайский",
+        "lp-n-es":"испанский",
+        "lp-by-es":"Перевод: Luis Salas",
         "lp-builtin":"Встроенный",
         "lp-sha-note":"SHA-256 - это контрольная сумма zip-архива. Внутри каждого архива файл <code>SHA256SUMS</code> содержит контрольные суммы всех файлов.",
-        "lp-zip":"В каждом архиве - пакет (<code>LUXIX/LANGJA.BIN</code> или <code>LUXIX/LANGZHS.BIN</code>), лицензия шрифта <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> и <code>SHA256SUMS</code>.",
+        "lp-zip":"В каждом архиве - пакет (<code>LUXIX/LANGJA.BIN</code>, <code>LUXIX/LANGZHS.BIN</code> или <code>LUXIX/LANGES.BIN</code>), лицензия шрифта <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> и <code>SHA256SUMS</code>.",
         "lp-how-h":"Установка пакета",
         "lp-how1":"Распакуйте файл на компьютере.",
         "lp-how2-r2":"Скопируйте файлы из папки <code>LUXIX</code> распакованного архива - файл LANG и <code>OFLNOTO.TXT</code> - в папку <code>LUXIX</code> в корне карты, рядом с <code>LUXIXCFG.BIN</code>. Нет папки <code>LUXIX</code>? Сначала скопируйте её из комплекта 0.3.2 (в ней лежит <code>LUXIXCFG.BIN</code>). Имена файлов не меняйте.",
@@ -657,13 +684,14 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "ft-cfg":"ваши сохранённые настройки",
         "ft-ja":"пакет японского языка",
         "ft-zh":"пакет упрощённого китайского языка",
+        "ft-es":"пакет испанского языка",
         "ft-ofl":"лицензия шрифта",
         "ft-runtime":"среда выполнения LUXIX",
         "ft-pack":"пакет плёнок и LUT"
       },
       uk: {
         "meta-title":"Мовні пакети - LUXIX для LUMIX GX9",
-        "meta-desc":"Мовні пакети LUXIX для LUMIX GX9: японська та спрощена китайська, по одному zip-архіву на мову й версію LUXIX. Англійська та в’єтнамська вбудовані.",
+        "meta-desc":"Мовні пакети LUXIX для LUMIX GX9: японська, спрощена китайська та іспанська, по одному zip-архіву на мову й версію LUXIX. Англійська та в’єтнамська вбудовані.",
         "nav-home":"Головна",
         "nav-start":"Початок роботи",
         "nav-install":"Встановлення",
@@ -691,9 +719,11 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "lp-n-vi":"в’єтнамська",
         "lp-n-ja":"японська",
         "lp-n-zh":"спрощена китайська",
+        "lp-n-es":"іспанська",
+        "lp-by-es":"Переклад: Luis Salas",
         "lp-builtin":"Вбудована",
         "lp-sha-note":"SHA-256 - це контрольна сума zip-архіву. Усередині кожного архіву файл <code>SHA256SUMS</code> містить контрольні суми всіх файлів.",
-        "lp-zip":"Кожен архів містить пакет (<code>LUXIX/LANGJA.BIN</code> або <code>LUXIX/LANGZHS.BIN</code>), ліцензію шрифту <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> і <code>SHA256SUMS</code>.",
+        "lp-zip":"Кожен архів містить пакет (<code>LUXIX/LANGJA.BIN</code>, <code>LUXIX/LANGZHS.BIN</code> або <code>LUXIX/LANGES.BIN</code>), ліцензію шрифту <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> і <code>SHA256SUMS</code>.",
         "lp-how-h":"Встановлення пакета",
         "lp-how1":"Розпакуйте файл на комп’ютері.",
         "lp-how2-r2":"Скопіюйте файли з папки <code>LUXIX</code> розпакованого архіву - файл LANG і <code>OFLNOTO.TXT</code> - у папку <code>LUXIX</code> у корені карти, поруч із <code>LUXIXCFG.BIN</code>. Немає папки <code>LUXIX</code>? Спершу скопіюйте її з комплекту 0.3.2 (у ній лежить <code>LUXIXCFG.BIN</code>). Імена файлів не змінюйте.",
@@ -714,13 +744,14 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "ft-cfg":"ваші збережені налаштування",
         "ft-ja":"пакет японської мови",
         "ft-zh":"пакет спрощеної китайської мови",
+        "ft-es":"пакет іспанської мови",
         "ft-ofl":"ліцензія шрифту",
         "ft-runtime":"програма LUXIX на карті",
         "ft-pack":"пакет плівок і LUT"
       },
       es: {
         "meta-title":"Paquetes de idioma - LUXIX para la LUMIX GX9",
-        "meta-desc":"Paquetes de idioma de LUXIX para la LUMIX GX9: japonés y chino simplificado, un zip por idioma y versión de LUXIX. El inglés y el vietnamita vienen integrados.",
+        "meta-desc":"Paquetes de idioma de LUXIX para la LUMIX GX9: japonés, chino simplificado y español, un zip por idioma y versión. El inglés y el vietnamita vienen integrados.",
         "nav-home":"Inicio",
         "nav-start":"Primeros pasos",
         "nav-install":"Instalación",
@@ -748,9 +779,11 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "lp-n-vi":"vietnamita",
         "lp-n-ja":"japonés",
         "lp-n-zh":"chino simplificado",
+        "lp-n-es":"",
+        "lp-by-es":"Traducción: Luis Salas",
         "lp-builtin":"Integrado",
         "lp-sha-note":"El SHA-256 es la suma de verificación del zip. Dentro de cada zip, <code>SHA256SUMS</code> indica la suma de verificación de cada archivo.",
-        "lp-zip":"Cada zip contiene el paquete (<code>LUXIX/LANGJA.BIN</code> o <code>LUXIX/LANGZHS.BIN</code>), la licencia de la fuente <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> y <code>SHA256SUMS</code>.",
+        "lp-zip":"Cada zip contiene el paquete (<code>LUXIX/LANGJA.BIN</code>, <code>LUXIX/LANGZHS.BIN</code> o <code>LUXIX/LANGES.BIN</code>), la licencia de la fuente <code>LUXIX/OFLNOTO.TXT</code>, <code>README.txt</code> y <code>SHA256SUMS</code>.",
         "lp-how-h":"Instalar un paquete",
         "lp-how1":"Descomprima el archivo en su PC.",
         "lp-how2-r2":"Copie los archivos de la carpeta <code>LUXIX</code> del zip descomprimido - el archivo LANG y <code>OFLNOTO.TXT</code> - en la carpeta <code>LUXIX</code> de la raíz de la tarjeta, junto a <code>LUXIXCFG.BIN</code>. ¿No hay carpeta <code>LUXIX</code>? Copie primero la del kit de la 0.3.2 (contiene <code>LUXIXCFG.BIN</code>). No cambie los nombres de archivo.",
@@ -771,6 +804,7 @@ NOVALUTS.BIN    <b data-i="ft-pack">the film + LUT pack</b></pre>
         "ft-cfg":"sus ajustes guardados",
         "ft-ja":"el paquete de japonés",
         "ft-zh":"el paquete de chino simplificado",
+        "ft-es":"el paquete de español",
         "ft-ofl":"la licencia de la fuente",
         "ft-runtime":"el programa de LUXIX",
         "ft-pack":"el paquete de películas + LUT"

@@ -13,6 +13,24 @@ No reverse-engineering addresses, loader/payload internals or keys live here. Wh
 **Current versions:** latest **0.3.2** (released 26 Dec 2026); stable **0.2.3** (the rollback). The one-time firmware
 stays in the 0.1.0 release.
 
+## Spanish language pack (2026-12-26)
+
+The first community camera-language pack: Spanish (`es`, card file `LANGES.BIN`, made for 0.3.2, r1), translated by
+Luis Salas (@Dreamspain-76, issue #25), on its own GitHub release `lang-es-r1` (`LUXIX-0.3.2-lang-es-r1.zip`), not the
+v0.3.2 release. In every site language:
+- `pages/languages.html`: a Spanish row like the ja / zh-Hans rows (Español, `lp-n-es`, `es`, `LANGES.BIN`, 0.3.2 r1,
+  the zip on `lang-es-r1`), with "Translated by Luis Salas" under the language (`lp-by-es`, the existing muted small
+  line); the meta description, the zip line (`lp-zip`) and the card tree (`ft-es`) name it.
+- `install.html#language`: a Spanish row (`lg-n-es`) linking the zip on its release; `lg-p1` names the packs so far
+  (Japanese, Simplified Chinese, Spanish); `lg-1v` and the card tree list `LANGES.BIN`. `lg-av-more` (the first two
+  packs came with 0.3.2) stays as it is: still true.
+- Home `n32-1p` and Get Started `gs-dl-lang` name Spanish beside Japanese and Simplified Chinese; so does the README
+  Status row.
+- `pages/tribute.html`: a new group, Translations (`lang`, icon `languages`), with @Dreamspain-76 (Luis Salas); the
+  JSON-LD ItemList (20 people) and the `<noscript>` list follow.
+- Unchanged on purpose: the 0.3.2 changelog entry (`cl-032-3`) and the "first two packs came with 0.3.2" lines
+  (Contribute `ct-lang-6`, CONTRIBUTING.md, TRANSLATING.md) say what 0.3.2 shipped.
+
 ## Install page by task (2026-12-26)
 
 Owner 2026-12-26: the install page asks "What do you want to do?" first. Under the title, 6 buttons (Install from
@@ -281,6 +299,8 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 ## NEXT / TODO
 
 - [ ] A tiny "watch / notify" call-to-action.
+- [ ] `pages/languages.html`: the Spanish row's SHA-256 (`data-sha256="LUXIX-0.3.2-lang-es-r1.zip"`, now `-`) from the
+      published `lang-es-r1` zip.
 - [x] 0.3.1 sweep (film DETAIL screen + FINE-TUNE), 2026-12-19.
 - [x] 0.3.2 sweep (the camera's menus in Vietnamese built in, Chinese and Japanese as language packs), 2026-12-26.
 - [x] Download/release live (0.1.0 one-time firmware; card runtime 0.3.2 latest, 0.2.3 stable).
