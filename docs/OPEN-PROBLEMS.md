@@ -60,6 +60,10 @@ addresses), the [developer guide](DEVELOPER.md), and
 - **Save recipes and the brand choice to the card.** Since 0.3.2 your favorites, the look in use, each look's
   fine-tune, the settings and the language are saved in `LUXIX\LUXIXCFG.BIN`, the one file LUXIX writes. Recipes and
   the brand choice are not saved yet: they stay until the battery comes out. No date yet.
+- **Save settings on exFAT cards ([#27](https://github.com/hoangphi01/luxix/issues/27),
+  [discussion #26](https://github.com/hoangphi01/luxix/discussions/26)).** 0.3.2 saves only on a FAT32 card (32 GB or
+  less, formatted in the camera); the camera formats any larger card as exFAT, where LUXIX reads but saves nothing.
+  No date yet.
 
 ## The hardest part: the display
 
@@ -68,8 +72,8 @@ Issues [#5](https://github.com/hoangphi01/luxix/issues/5), [#7](https://github.c
 several engines on the GPU. This is the deepest and riskiest work: a careless change there can trigger a reboot loop
 that actuates the in-body stabiliser (see the field notes). It is where LUXIX has spent the most effort; the map is
 now public in [GX9-DISPLAY.md](GX9-DISPLAY.md) (start with its hazards section). Open there right now: the AF
-half-press stretch ([#5](https://github.com/hoangphi01/luxix/issues/5)) and the film-menu freeze with some Olympus
-lenses ([#9](https://github.com/hoangphi01/luxix/issues/9)).
+half-press stretch ([#5](https://github.com/hoangphi01/luxix/issues/5)) and the film-menu freeze with some
+lenses ([#9](https://github.com/hoangphi01/luxix/issues/9); one report with a Panasonic 20mm f1.7).
 
 ## Before you dig in
 

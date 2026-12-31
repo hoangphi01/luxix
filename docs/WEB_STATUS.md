@@ -8,10 +8,22 @@ Living tracker for the public site (`github.com/hoangphi01/luxix`, served at
 <https://hoangphi01.github.io/luxix/>). This is the PUBLIC repo: the landing site + the release materials.
 No reverse-engineering addresses, loader/payload internals or keys live here. When in doubt, leave it out.
 
-**Last updated:** 2026-12-26
+**Last updated:** 2027-01-01
 
 **Current versions:** latest **0.3.2** (released 26 Dec 2026); stable **0.2.3** (the rollback). The one-time firmware
 stays in the 0.1.0 release.
+
+## Known issues: exFAT cards and some lenses (2027-01-01)
+
+Two user reports (discussion #26, issue #27) showed that 0.3.2 saves nothing on an exFAT card, and a report on #9
+showed the film-menu freeze with a Panasonic 20mm f1.7 on 0.3.1. In every site language:
+- `pages/limitations.html`: the new row `i23` (Not fixed; @sengE1009, @jsunny1998); `i8-notes` (the Panasonic
+  report, the 20mm out of the not-reproduced list, 0.3.1; @BrandonChang89 credited); `i1-notes` ("some lenses").
+- `faq.html`: `a-keep-r2` (FAT32 only, the About line) and `a-cardfull` (a camera-formatted card over 32 GB is exFAT).
+- `install.html` `in-prep` and `get-started.html` `gs-needs`: "32 GB or less, formatted in the camera".
+- `changelog.html` `cl-032-10`: "some lenses" and the card rule.
+- `pages/tribute.html`: @sengE1009 and @BrandonChang89 added, @jsunny1998 extended (CONTRIB, JSON-LD, noscript).
+- README (the Status rows), docs/OPEN-PROBLEMS.md (exFAT saving; the lens line), DOCS_GUIDE.md.
 
 ## Spanish language pack (2026-12-26)
 
